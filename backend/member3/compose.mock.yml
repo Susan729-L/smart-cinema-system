@@ -1,0 +1,32 @@
+services:
+  mock-orders:
+    profiles: [mock]
+    build:
+      context: .
+      dockerfile: deploy/docker/Dockerfile.app
+      args:
+        JAR_FILE: cinema-coordinator/target/cinema-coordinator-0.1.0-SNAPSHOT.jar
+    environment:
+      SPRING_PROFILES_ACTIVE: mock-orders
+      COORDINATOR_PORT: 8090
+      ORDER_RECONCILE_BEARER_TOKEN: ${ORDER_RECONCILE_BEARER_TOKEN:-}
+    ports:
+      - "127.0.0.1:${MOCK_ORDER_HTTP_PORT:-8090}:8090"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8090/actuator/health/readiness >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    mem_limit: 384m
+  coordinator-a:
+    environment:
+      RECONCILE_DRY_RUN: "false"
+      ORDER_RECONCILE_URL: http://mock-orders:8090/internal/orders/reconcile
+      ORDER_RECONCILE_BEARER_TOKEN: ${ORDER_RECONCILE_BEARER_TOKEN:-}
+      RECONCILE_INTERVAL_MS: 3000
+  coordinator-b:
+    environment:
+      RECONCILE_DRY_RUN: "false"
+      ORDER_RECONCILE_URL: http://mock-orders:8090/internal/orders/reconcile
+      ORDER_RECONCILE_BEARER_TOKEN: ${ORDER_RECONCILE_BEARER_TOKEN:-}
+      RECONCILE_INTERVAL_MS: 3000

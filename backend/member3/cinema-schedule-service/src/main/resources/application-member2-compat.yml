@@ -1,0 +1,11 @@
+# Compatibility experiment only: real member2 rules retain known public/CORS/internal blockers.
+# Requires the separate Maven -Pmember2-compat build and actual external components.
+cinema:
+  security-mode: member2-compat
+  admin-development-enabled: false
+  security:
+    jwt-secret: ${JWT_SECRET:}
+    issuer: ${JWT_ISSUER:cinema-auth}
+    audience: ${JWT_AUDIENCE:cinema-main-api}
+    token-ttl-seconds: ${JWT_TTL_SECONDS:1800}
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:8080}

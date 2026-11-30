@@ -1,0 +1,31 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: 0, display: 'flex', flexDirection: 'column' }}>
+  <Box style={{ height: 56, background: '#1E4FA8', padding: '12px 40px', display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 30, color: '#FFFFFF', fontWeight: 'bold' }}>Elasticsearch 最终一致检索</Text>
+    <Text style={{ fontSize: 16, color: '#E8EFF8' }}>成员5 · 李佳颖</Text>
+  </Box>
+  <Box style={{ height: 16, background: '#FFFFFF' }}></Box>
+  <Box style={{ height: 540, padding: '24px 40px', background: '#FFFFFF', display: 'flex', flexDirection: 'column' }}>
+
+    <Box style={{ flexDirection: 'row', height: 492, gap: 24 }}>
+      <Box style={{ width: 700, background: '#F2F6FC', border: '2px solid #D8E2F0', padding: '26px 28px', display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <Text style={{ fontSize: 26, color: '#0F2749', fontWeight: 'bold' }}>事件 → 索引</Text>
+        <Text style={{ fontSize: 21, color: '#1F2937', lineHeight: 1.6 }}>RabbitMQ 消费 ORDER_* / TICKET_CHECKED_IN 事件。</Text>
+        <Text style={{ fontSize: 21, color: '#1F2937', lineHeight: 1.6 }}>以业务主键作为 ES 文档 id 做 upsert，重复消息不重复建文档。</Text>
+        <Text style={{ fontSize: 21, color: '#1F2937', lineHeight: 1.6 }}>索引：cinema-order-v1、cinema-checkin-v1。</Text>
+        <Text style={{ fontSize: 21, color: '#5B6B80', lineHeight: 1.6 }}>字段：ticketCode / orderNo / showtimeId / checkedIn / checkedAt / operatorName。</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#E8EFF8', padding: '26px 26px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 30, color: '#0F2749', fontWeight: 'bold' }}>检索 ≠ 核销</Text>
+        <Text style={{ fontSize: 21, color: '#1F2937', lineHeight: 1.6, marginTop: 18 }}>ES 只用于历史检索，存在短暂延迟。</Text>
+        <Text style={{ fontSize: 21, color: '#1F2937', lineHeight: 1.6, marginTop: 12 }}>支付状态、票券有效性与检票资格必须回 MySQL 主库核验。</Text>
+        <Text style={{ fontSize: 20, color: '#5B6B80', lineHeight: 1.6, marginTop: 16 }}>响应带 indexMayLag 提示，避免误用索引结果。</Text>
+      </Box>
+    </Box>
+
+  </Box>
+  <Box style={{ height: 12, background: '#FFFFFF' }}></Box>
+  <Box style={{ height: 24, padding: '0px 40px', display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+    <Text style={{ fontSize: 14, color: '#8B97A8' }}>智慧影院 · 检票与搜索</Text>
+    <Text style={{ fontSize: 14, color: '#1E4FA8' }}>6/8</Text>
+  </Box>
+</Slide>

@@ -1,0 +1,19 @@
+# Prometheus 抓取配置片段（成员5：检票接口指标）
+# 本地演示可把 target 改为 localhost:18082；容器内使用服务名 checkin-service:18082。
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: cinema-checkin
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ['checkin-service:18082']
+        labels:
+          service: checkin
+          group: member5
+
+  # 可选：抓取 ES 暴露的指标（需安装 Elasticsearch exporter 后启用）
+  # - job_name: elasticsearch
+  #   static_configs:
+  #     - targets: ['elasticsearch-exporter:9114']

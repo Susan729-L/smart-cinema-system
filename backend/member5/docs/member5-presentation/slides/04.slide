@@ -1,0 +1,30 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: 0, display: 'flex', flexDirection: 'column' }}>
+  <Box style={{ height: 56, background: '#1E4FA8', padding: '12px 40px', display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 30, color: '#FFFFFF', fontWeight: 'bold' }}>并发验证：成功 1 次</Text>
+    <Text style={{ fontSize: 16, color: '#E8EFF8' }}>成员5 · 李佳颖</Text>
+  </Box>
+  <Box style={{ height: 16, background: '#FFFFFF' }}></Box>
+  <Box style={{ height: 540, padding: '24px 40px', background: '#FFFFFF', display: 'flex', flexDirection: 'column' }}>
+
+    <Box style={{ flexDirection: 'row', height: 492, gap: 32 }}>
+      <Box style={{ width: 420, background: '#0F2749', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 180, color: '#FFFFFF', fontWeight: 'bold', lineHeight: 1 }}>1</Text>
+        <Text style={{ fontSize: 28, color: '#E8EFF8', marginTop: 8 }}>20 线程中的成功次数</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#F2F6FC', padding: '32px 36px', display: 'flex', flexDirection: 'column', gap: 18 }}>
+        <Text style={{ fontSize: 28, color: '#0F2749', fontWeight: 'bold' }}>单元测试级并发验证</Text>
+        <Text style={{ fontSize: 22, color: '#1F2937', lineHeight: 1.6 }}>20 个线程同时用同一票券码调用检票服务；条件更新用原子闸门模拟。</Text>
+        <Text style={{ fontSize: 22, color: '#1F2937', lineHeight: 1.6 }}>结果：成功 1 次，ALREADY_CHECKED_IN 19 次，检票流水只保存 1 条。</Text>
+        <Box style={{ height: 122, background: '#FFFFFF', border: '2px solid #D8E2F0', padding: '18px 20px', marginTop: 10 }}>
+          <Text style={{ fontSize: 22, color: '#5B6B80', lineHeight: 1.6 }}>边界说明：这是设计层面的唯一性证明；端到端压测需在真实 MySQL + 应用环境下完成，未提供模拟数据。</Text>
+        </Box>
+      </Box>
+    </Box>
+
+  </Box>
+  <Box style={{ height: 12, background: '#FFFFFF' }}></Box>
+  <Box style={{ height: 24, padding: '0px 40px', display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+    <Text style={{ fontSize: 14, color: '#8B97A8' }}>智慧影院 · 检票与搜索</Text>
+    <Text style={{ fontSize: 14, color: '#1E4FA8' }}>4/8</Text>
+  </Box>
+</Slide>

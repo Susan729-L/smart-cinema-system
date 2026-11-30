@@ -1,0 +1,259 @@
+成员 2 交付：组员使用与统一集成说明
+【1.2.0最新修正】按成员五实际代码对齐后，以根目录“最终整合交接说明.txt”和docs/MEMBER5-ALIGNMENT.md为当前接入依据。
+已新增共享CHECKER受控初始化。成员五已有本地同名日志类/filter时不要再加日志JAR；如要换公共JAR须先移除副本。
+内部历史搜索目前无userId过滤，不能直接给普通用户透传；旧文的日志接入描述需结合此修正。
+最新测试为32项本地通过、3项外部跳过、18项HTTP通过；后文23/14数字属于原交付历史记录。
+整理日期：2026-11-29
+适用交付：member2-team-handoff-v1.2.0.zip，Java17 / Spring Boot3.3.5 / Maven3.9+
+
+一、先看结论：不是把 ZIP 复制过去，整个系统就自动接好了
+
+本包有三块：
+1. auth-service：注册/登录/当前身份的独立后台，需启动，默认端口 8081。
+2. cinema-security：主业务权限公共组件，需作为 Maven 依赖接入实际处理请求的后台。
+3. cinema-observability：日志公共组件；主业务安全组件已带它，独立 Shiro 后台只引入它。
+
+成员 2 不提供正式订单/排期/检票业务接口。测试中的模拟订单代码只用于本地测试，不会出现在正式 JAR 中。
+代码组合的方式是“运行认证服务 + 给相关业务服务引入组件 + 统一接口/数据/配置 + 配置访问路由”。不是把大家的 main 方法直接拼在一起。
+
+二、最简单的本地体验：先证明成员 2 的服务能启动
+
+完整包解压后进入 member2 目录，安装 Java17。
+已有 bin 目录时：
+  java -jar bin/auth-service-1.2.0.jar --spring.profiles.active=dev
+从源码运行时：
+  mvn clean verify
+  java -jar auth-service/target/auth-service-1.2.0.jar --spring.profiles.active=dev
+
+访问：http://localhost:8081/actuator/health
+开发账号：viewer、otheruser 为 USER；admin 为 ADMIN。
+以上开发账号密码统一为 CinemaDemo123!
+dev 使用 H2 内存数据库，重启数据消失；这些账号仅供本地演示。
+
+Windows PowerShell 请求示例：
+  $body = @{username='viewer'; password='CinemaDemo123!'} | ConvertTo-Json
+  $login = Invoke-RestMethod -Uri http://localhost:8081/api/auth/login -Method Post -ContentType application/json -Body $body
+  Invoke-RestMethod -Uri http://localhost:8081/api/auth/me -Headers @{Authorization="Bearer $($login.accessToken)"}
+
+三、成员 6 牵头：统一代码结构和依赖
+
+建议保留独立服务，不为合并而把所有代码放入认证服务。
+全组目录可以是：
+  项目根目录/
+    member2/                  本次三个模块，先保留自己的父 POM
+    frontend/                 成员1
+    schedule-service/         成员3
+    order-service/            成员4
+    ticket-service/           成员5，独立 Shiro
+    deploy/                   成员6及共同部署文件
+
+这种摆放方式不要求一次重写全组父 POM。先在 member2 执行：
+  mvn clean install
+它将父 POM 和公共模块安装到本机 Maven 仓库。
+随后在各自后台目录构建。每位组员的电脑或 CI 都要执行安装，或由集成人把模块发布到小组 Maven 仓库。
+仅在某一台电脑 install，不会自动同步到所有人的电脑。
+
+如改为统一 Maven 多模块工程，由集成人统一 parent/module/dependency 版本并整体构建；不要机械复制两个互相冲突的父 POM。
+
+主业务后台（例如排期、订单）pom.xml 添加：
+  <dependency>
+    <groupId>edu.cinema</groupId>
+    <artifactId>cinema-security</artifactId>
+    <version>1.2.0</version>
+  </dependency>
+
+独立 Shiro 检票后台仅添加：
+  <dependency>
+    <groupId>edu.cinema</groupId>
+    <artifactId>cinema-observability</artifactId>
+    <version>1.2.0</version>
+  </dependency>
+
+Boot 自动装配会加载组件，无需随意扩大 ComponentScan。
+如果原后台已有 SecurityFilterChain，必须先人工合并规则、明确替换，不能两套默认规则直接叠加。
+Boot2 的 javax 项目不能直接与本包 Boot3/Jakarta 混用。成员3的 Spring Cloud Alibaba 版本也须选兼容组合。
+
+四、全组必须对齐的接口和数据
+
+1. 认证接口：
+   POST /api/auth/register，输入 username/password，只创建 USER。
+   POST /api/auth/login，输入 username/password。
+   登录响应顶层字段：accessToken、tokenType、expiresIn、user。
+   user 包含 id、username、roles。
+   GET /api/auth/me，需携带登录 token。
+
+2. 所有受保护请求统一带请求头：
+   Authorization: Bearer <accessToken>
+   不要将完整 token 放 URL，不要由前端自报 role 或 userId 来获得权限。
+   当前 JSON 没有外层 data 包装；如全组改成 data 包装，必须同时改前端与外部测试。
+
+3. 角色约定：
+   USER 普通用户，ADMIN 管理员，CHECKER 检票员。
+   数据库/JWT roles 使用不带 ROLE_ 的名称，Spring Security 内部自动加 ROLE_。
+   ADMIN 不默认继承 USER，不替别人支付或取消。
+   检票员的独立登录/鉴权由成员5的 Shiro 服务实现。
+
+4. 账号表：
+   cinema_user(id,username,password_hash,role_code,enabled)。
+   username 唯一，密码只存 BCrypt 哈希。
+   如果全组已有其他表名，请改 UserRepository SQL/映射，不能各维护一套身份 ID。
+   MySQL8 主库建表脚本：auth-service/src/main/resources/db/schema.sql。
+   管理员/检票员由受控初始化流程建立；公开注册不得允许指定管理员身份。
+
+5. 订单约定：
+   POST /api/orders 输入 showtimeId、seatId，头部带 Idempotency-Key。
+   创建成功 200/201，返回顶层 orderNo。
+   GET /api/orders/{orderNo} 返回顶层 status。
+   状态：PENDING、PAID、CANCELLED。
+   POST /api/orders/{orderNo}/simulate-payment 与 /cancel：成功200，终态冲突409。
+   跨用户访问403，或为隐藏资源存在返回404。
+   同用户同幂等键同输入返回原订单；同键不同输入需拒绝，由成员4实现。
+
+6. 错误约定：
+   400 输入不合法；401 未登录或 token 无效；403 无权限；409 重复/状态冲突。
+   错误体：code、message、traceId。
+   完整安全路径清单见 docs/API.md。新增路径默认被拒绝，要同步规则和测试。
+
+五、配置必须统一，但服务名和端口可以不同
+
+认证、排期、订单等主业务验签服务必须使用相同的 JWT 密钥/issuer/audience。
+JWT 是临时通行证，不是“内容完全加密”；不要放密码。默认30分钟有效，无即时吊销。
+
+认证服务 application.yml 已配置这些自定义环境变量映射：
+  DB_URL       MySQL连接地址
+  DB_USERNAME  数据库用户名
+  DB_PASSWORD  数据库密码
+  JWT_SECRET   至少32字符的随机密钥，集成人生成一次并安全共享给可信后台
+  JWT_ISSUER   默认 cinema-auth
+  JWT_AUDIENCE 默认 cinema-main-api
+  JWT_TTL_SECONDS 默认1800
+  CORS_ALLOWED_ORIGINS 真实前端来源，含协议、域名和端口
+
+其他后台必须复制相应 YAML 映射，不能误以为设置 JWT_SECRET 会自动识别。
+可复制此配置段进订单/排期服务的 application.yml：
+  cinema:
+    security:
+      jwt-secret: ${JWT_SECRET}
+      issuer: ${JWT_ISSUER:cinema-auth}
+      audience: ${JWT_AUDIENCE:cinema-main-api}
+      token-ttl-seconds: ${JWT_TTL_SECONDS:1800}
+      allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:8080}
+
+各服务分别设置 spring.application.name、server.port；日志配置统一：
+  logging:
+    config: classpath:cinema-logback.xml
+
+真实联调应使用 MySQL 账号表，启动时不启用 dev。不能让每个 Pod 各用一份 H2 账号。
+现有认证服务默认不会自动建 MySQL 表，须先执行脚本。
+密钥不要放在前端、公开源码或小组截图中。密钥更换会影响旧 token 验证。
+
+六、按人分配具体接入工作
+
+【成员1：前端 + Nginx】
+1. 登录页面调用 /api/auth/login，读取 accessToken。
+2. 后续受保护请求携带 Bearer 头，401引导登录，403提示无权限。
+3. 下单携带 Idempotency-Key；重试同一请求不要随意更换键。
+4. 配合成员6配置 Nginx：/api/auth/** 到认证服务；订单和排期路径到对应后台；/ticket-admin/** 到独立检票服务。
+5. 透传 Authorization、Idempotency-Key、X-Trace-Id；收到 traceId 可显示给排错人员。
+6. 用真实页面测试，不能仅靠隐藏按钮代替后台鉴权。
+
+【成员3：排期与治理】
+1. 主业务排期服务引入 cinema-security 并配置相同 JWT 参数。
+2. 公开电影/场次只读接口按 API.md；维护接口放 /api/admin/** 或共同扩展规则。
+3. 保持 Nacos/Sentinel/ZooKeeper 的职责；与安全链一起验证，不只分别演示。
+4. 核对治理依赖与 Boot3.3.5 的兼容性。新增接口通知成员2补规则和测试。
+
+【成员4：订单与并发】
+1. 订单应用引入 cinema-security，并配置相同 JWT 参数。
+2. 服务层从登录身份读取用户，不能信前端 userId：
+   import edu.cinema.security.CurrentUser;
+   long userId = CurrentUser.id();
+3. 从主库按 orderNo 读取真实订单后检查：
+   查询：CurrentUser.requireOwnerOrAdmin(order.getUserId());
+   支付/取消：CurrentUser.requireOwner(order.getUserId());
+   order 是你自己查到的业务对象，getUserId() 按实际实体改名，不要复制成一个假订单。
+4. 归属检查通过后，仍需主库 WHERE status='PENDING' 条件更新和事务；安全组件不会替你防超卖。
+5. 实现真实 Redis占座、MQ超时、幂等、outbox、读写路由与数据库约束。
+6. 响应 orderNo/status 与外部测试对齐，再与成员2运行真实测试。
+
+【成员5：Shiro检票、搜索和监控】
+1. 独立检票服务只引入日志组件，保持 Shiro 鉴权，不再加载 cinema-security。
+2. 对齐账号表/角色，完成自己的检票员登录；不能仅解码主业务 JWT 就相信它。
+3. 普通用户历史搜索必须按可信身份强制限定本人数据。
+   若搜索在主业务应用，用主业务安全组件；若在 Shiro 应用，由 Shiro 校验。
+4. MySQL 主库核对已支付和未核销，重复/并发核销一次，ES不作实时核销依据。
+5. 本包未开放 Prometheus 抓取；与成员6实现独立管理访问和监控网络规则，不能把全部 actuator 对外放开。
+
+【成员6：总集成与部署】
+1. 管理合并分支和全组版本，先安装成员2父POM/模块，再构建主业务服务。
+2. 初始化 MySQL 账号表并统一真实 userId；准备开发/联调账号。
+3. 配置每个服务的数据库、JWT、CORS、服务地址和端口，统一时钟。
+4. 与成员1配置入口路由。容器里别把 localhost 当作另一个容器，用实际服务名。
+5. 认证服务健康检查 /actuator/health；多副本共享账号数据库和验签配置。
+6. 收集标准输出日志，与成员5共同限制监控端口；组织端到端验证和截图。
+
+【成员2：后续配合】
+维护登录接口、主业务权限规则、日志公共组件和测试；协助新增URL/表字段/响应格式变更；
+与成员4执行真实订单回归，和全组一起核对授权、归属与日志关联。
+
+七、所有人加业务日志时怎么写
+
+每个请求有 traceId；涉及真实订单后，可用：
+  try (var scope = org.slf4j.MDC.putCloseable("orderId", order.getOrderNo())) {
+      log.info("order_paid userId={} state=PAID", CurrentUser.id());
+  }
+以上 CurrentUser 只适用于主业务 Security 应用；Shiro 应从自身可信身份取操作人。
+不是每条日志都要有 orderId，例如登录没有订单。
+业务日志不要打印密码、Authorization、完整token或整个请求对象。
+使用注入的 RestClient.Builder 会自动透传 traceId；Feign、MQ、异步线程需要显式透传并清理 MDC。
+
+八、集成顺序：一次只增加一段，哪里失败就检查哪里
+
+第1步：成员6安装依赖，启动认证服务；成员1跑通 登录 → /me。
+第2步：成员3/4引入安全组件；不带token拒绝，正常token允许，有效但角色错误拒绝。
+第3步：成员4用两个不同用户验证订单隔离；核对数据库所有者，不是只看前端。
+第4步：接入真正下单/支付/取消；成员2和4跑外部测试。
+第5步：接入独立 Shiro 检票与日志传播；验证未授权、未支付、重复核销。
+第6步：全组跑 前端登录 → 查排期 → 选座 → 下单 → 支付 → 检票。
+第7步：再做并发/MQ重复/真实超时/多副本故障验证，保存实际报告和截图。
+
+九、运行真实订单测试
+
+默认 mvn verify 的结果：23项本地通过，3项外部测试因未配置环境而跳过。
+该结果与14项HTTP检查是2026-11-27的既有运行证据；2026-11-29整理本说明，没有重跑全系统。
+本地订单测试是测试夹具，不是组员4真实数据库实现。
+
+组员4服务接好后，准备两个不同USER与同场次至少三个可售座位，在 member2 目录设置：
+  $env:CINEMA_E2E_BASE_URL='http://localhost:8080'
+  $env:CINEMA_E2E_USERNAME='viewer'
+  $env:CINEMA_E2E_PASSWORD='CinemaDemo123!'
+  $env:CINEMA_E2E_OTHER_USERNAME='otheruser'
+  $env:CINEMA_E2E_OTHER_PASSWORD='CinemaDemo123!'
+  $env:CINEMA_E2E_SHOWTIME_ID='1'
+  $env:CINEMA_E2E_SEAT_IDS='101,102,103'
+  mvn verify
+以上账号、地址和座位ID必须替换为真实测试环境值。
+测试会产生订单和已售座位，重跑需重建/清理测试数据。
+外部测试验证支付与主动取消竞争，不代替真实RabbitMQ超时竞争。
+
+十、常见故障先检查这些
+
+找不到 edu.cinema 依赖：当前电脑先在 member2 执行 mvn clean install。
+401：是否带 Bearer、token是否过期、密钥/issuer/audience是否一致、时钟是否准确。
+403：角色不对、订单不是本人、路径没加入允许清单；不要直接取消所有安全规则。
+跨域失败：来源协议/主机/端口是否在白名单，是否允许相关请求头。
+页面登录成功但下单404：入口是不是把所有 /api 都发到了认证服务。
+数据库表不存在：真实模式不会自动建表；先执行schema脚本并对齐表名。
+检票被双重拦截：检查是否错误给Shiro服务加了cinema-security。
+日志没有订单号：是否在业务确认订单后设置MDC；登录日志没有订单号是正常的。
+dev重启账号数据没了：H2内存数据库特点，真实环境换MySQL且不启用dev。
+
+十一、应该发给组员的文件
+
+1. 原完整代码包 delivery/member2-team-handoff-v1.2.0.zip。
+2. 本TXT，说明如何接入和各人责任。
+3. 如需理解成员2在做什么，附“成员2_大白话情况说明.docx”。
+更详细的技术依据：包内 README.md、docs/API.md、docs/INTEGRATION.md、docs/TESTING.md。
+实际报告：evidence/TEST-REPORT.html、http-smoke.json、runtime.log、Surefire报告。
+
+本说明是可执行的接入约定和分工建议；由于尚未取得组员实际业务代码，不能宣称以上全组组合已完成。

@@ -1,0 +1,138 @@
+{
+  "suites": [
+    {
+      "module": "cinema-schedule-service",
+      "name": "cn.jjq.cinema.schedule.api.ServiceIdentityTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "cinema-schedule-service",
+      "name": "cn.jjq.cinema.schedule.FinalBusinessTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "cinema-schedule-service",
+      "name": "cn.jjq.cinema.schedule.LocalTransactionRetryTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "cinema-schedule-service",
+      "name": "cn.jjq.cinema.schedule.Member2ActualCompatibilityTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "cinema-schedule-service",
+      "name": "cn.jjq.cinema.schedule.OrderTraceTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "cinema-schedule-service",
+      "name": "cn.jjq.cinema.schedule.Round3BusinessTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "cinema-schedule-service",
+      "name": "cn.jjq.cinema.schedule.ScheduleServiceTest",
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "cinema-consumer-demo",
+      "name": "cn.jjq.cinema.consumer.CallCircuitTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "cinema-consumer-demo",
+      "name": "cn.jjq.cinema.consumer.ConsumerFailureTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "cinema-consumer-demo",
+      "name": "cn.jjq.cinema.consumer.TracePropagationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "cinema-coordinator",
+      "name": "cn.jjq.cinema.coordinator.CancellationCompensatorTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "cinema-coordinator",
+      "name": "cn.jjq.cinema.coordinator.CoordinatorReadinessTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "cinema-coordinator",
+      "name": "cn.jjq.cinema.coordinator.LeaderCoordinatorTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "cinema-coordinator",
+      "name": "cn.jjq.cinema.coordinator.Round2CoordinatorTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "cinema-coordinator",
+      "name": "cn.jjq.cinema.coordinator.Round3MockTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "cinema-coordinator",
+      "name": "cn.jjq.cinema.coordinator.TaskTraceTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "tests": 73,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "runtime": "Original member3 Boot3.2.9 + member2 1.2.0 optional profile",
+  "scope": "Actual app tests with H2; does not assert external middleware integration"
+}

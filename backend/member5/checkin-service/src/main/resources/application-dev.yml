@@ -1,0 +1,34 @@
+# 本地/演示环境：H2 内存库 + 自动建表 + 演示订单/票券 + 自动创建 CHECKER 账号。
+# 不得把该 profile 用于真实验收；真实验收请用 MySQL 并执行 db/schema.sql。
+spring:
+  datasource:
+    url: jdbc:h2:mem:cinema_checkin;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+    defer-datasource-initialization: true
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema-h2.sql
+      data-locations: classpath:data-h2.sql
+management:
+  health:
+    # 演示环境无真实 RabbitMQ，关闭其 health indicator 以免整体健康状态被判定 DOWN
+    rabbit:
+      enabled: false
+cinema:
+  checkin:
+    # 演示环境没有外部 RabbitMQ，关闭 outbox 转发避免无意义的重连日志
+    outbox-relay:
+      enabled: false
+    seed-checker:
+      enabled: true
+      username: checker01
+      password: CinemaDemo123!

@@ -1,0 +1,10 @@
+services:
+  schedule-b:
+    extends:
+      file: docker-compose.yml
+      service: schedule
+    profiles: [dual]
+    ports: !override
+      - "127.0.0.1:${SCHEDULE_B_HTTP_PORT:-8085}:8081"
+    environment:
+      SCHEDULE_INSTANCE_ID: schedule-b

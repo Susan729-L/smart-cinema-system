@@ -1,0 +1,38 @@
+# Private runtime/configuration
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+# Build outputs, local caches and editors
+**/target/
+**/node_modules/
+**/__pycache__/
+*.pyc
+.m2/
+_local_tools/
+_shared_packages/
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+.scratch/
+*.tmp
+*.bak
+*.zip
+*.tar
+*.gz
+# Keep only reviewed evidence logs
+*.log
+!docs/evidence/**/*.log
+# Newly generated raw backup reports contain private absolute backup paths.
+docs/evidence/**/preflight-backup-*.json
+
+# Local member3 independent deliveries and extraction workspaces
+/delivery/

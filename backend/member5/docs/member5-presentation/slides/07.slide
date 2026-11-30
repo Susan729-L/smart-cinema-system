@@ -1,0 +1,34 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: 0, display: 'flex', flexDirection: 'column' }}>
+  <Box style={{ height: 56, background: '#1E4FA8', padding: '12px 40px', display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 30, color: '#FFFFFF', fontWeight: 'bold' }}>Prometheus 指标闭环</Text>
+    <Text style={{ fontSize: 16, color: '#E8EFF8' }}>成员5 · 李佳颖</Text>
+  </Box>
+  <Box style={{ height: 16, background: '#FFFFFF' }}></Box>
+  <Box style={{ height: 540, padding: '24px 40px', background: '#FFFFFF', display: 'flex', flexDirection: 'column' }}>
+
+    <Text style={{ fontSize: 24, color: '#5B6B80', lineHeight: 1.5 }}>采集技术运行指标，不替代 Logback 业务日志。</Text>
+    <Box style={{ height: 24 }}></Box>
+    <Box style={{ flexDirection: 'row', height: 220, gap: 16 }}>
+      <Box style={{ flex: 1, background: '#F2F6FC', border: '2px solid #D8E2F0', padding: '20px 18px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 28, color: '#0F2749', fontWeight: 'bold' }}>cinema_checkin_total</Text>
+        <Text style={{ fontSize: 20, color: '#5B6B80', lineHeight: 1.5, marginTop: 12 }}>按 result 区分成功、重复、未支付、场次不匹配、异常。</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#F2F6FC', border: '2px solid #D8E2F0', padding: '20px 18px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 28, color: '#0F2749', fontWeight: 'bold' }}>duration / inflight</Text>
+        <Text style={{ fontSize: 20, color: '#5B6B80', lineHeight: 1.5, marginTop: 12 }}>P95 耗时直方图与在途请求数。</Text>
+      </Box>
+    </Box>
+    <Box style={{ height: 60, background: '#0F2749', padding: '14px 22px', marginTop: 24 }}>
+      <Text style={{ fontSize: 24, color: '#FFFFFF', fontWeight: 'bold' }}>管理端口 18082 独立暴露 /actuator/prometheus；/internal/** 仅集群内可达。</Text>
+    </Box>
+    <Box style={{ height: 120, background: '#FFFFFF', border: '2px solid #D8E2F0', padding: '18px 22px', marginTop: 20 }}>
+      <Text style={{ fontSize: 21, color: '#5B6B80', lineHeight: 1.6 }}>Grafana 面板：QPS、成功率、P95、在途请求、重复核销拦截。截图必须来自真实运行，不得用模拟数据。</Text>
+    </Box>
+
+  </Box>
+  <Box style={{ height: 12, background: '#FFFFFF' }}></Box>
+  <Box style={{ height: 24, padding: '0px 40px', display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+    <Text style={{ fontSize: 14, color: '#8B97A8' }}>智慧影院 · 检票与搜索</Text>
+    <Text style={{ fontSize: 14, color: '#1E4FA8' }}>7/8</Text>
+  </Box>
+</Slide>

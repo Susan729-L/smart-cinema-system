@@ -1,0 +1,135 @@
+{
+  "timestamp": "2026-11-30T10:01:05.910403+08:00",
+  "application": "actual packaged auth-service JAR, dev H2",
+  "result": "PASS",
+  "checks": [
+    {
+      "method": "GET",
+      "path": "/actuator/health",
+      "expected": 200,
+      "actual": 200,
+      "traceHeader": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "expected": 401,
+      "actual": 401,
+      "traceHeader": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "expected": 200,
+      "actual": 200,
+      "traceHeader": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "expected": 200,
+      "actual": 200,
+      "traceHeader": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "expected": 200,
+      "actual": 200,
+      "traceHeader": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "expected": 200,
+      "actual": 200,
+      "traceHeader": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "expected": 200,
+      "actual": 200,
+      "traceHeader": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "expected": 200,
+      "actual": 200,
+      "traceHeader": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/orders",
+      "expected": 403,
+      "actual": 403,
+      "traceHeader": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/ticket-admin/api/login",
+      "expected": 403,
+      "actual": 403,
+      "traceHeader": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "expected": 401,
+      "actual": 401,
+      "traceHeader": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "expected": 201,
+      "actual": 201,
+      "traceHeader": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "expected": 409,
+      "actual": 409,
+      "traceHeader": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "expected": 400,
+      "actual": 400,
+      "traceHeader": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "expected": 401,
+      "actual": 401,
+      "traceHeader": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/actuator/env",
+      "expected": 403,
+      "actual": 403,
+      "traceHeader": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/ticket-admin/api/checkin",
+      "expected": 403,
+      "actual": 403,
+      "traceHeader": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/orders",
+      "expected": 401,
+      "actual": 401,
+      "traceHeader": "PASS"
+    }
+  ],
+  "sensitiveLogCheck": "PASS",
+  "limitations": "No real order, MySQL, Redis, RabbitMQ, Shiro or cluster verification"
+}

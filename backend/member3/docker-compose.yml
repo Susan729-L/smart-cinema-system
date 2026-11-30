@@ -1,0 +1,209 @@
+name: smart-cinema-system
+services:
+  mysql:
+    image: mysql:8.4.13
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set in .env}
+      MYSQL_DATABASE: cinema_schedule
+      MYSQL_USER: ${MYSQL_USER:?set in .env}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?set in .env}
+      TZ: Asia/Shanghai
+    ports:
+      - "127.0.0.1:${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./database/init/01-schedule.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - ./database/migrations/V3__stable_seats_lifecycle.sql:/docker-entrypoint-initdb.d/02-v3.sql:ro
+      - ./database/migrations/V4__operation_results.sql:/docker-entrypoint-initdb.d/03-v4.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    mem_limit: 768m
+
+  nacos:
+    hostname: cinema-nacos
+    image: nacos/nacos-server:v2.4.3
+    environment:
+      MODE: standalone
+      PREFER_HOST_MODE: hostname
+      NACOS_AUTH_ENABLE: "false"
+      JVM_XMS: 256m
+      JVM_XMX: 512m
+    ports:
+      - "127.0.0.1:${NACOS_PORT:-8848}:8848"
+      - "127.0.0.1:${NACOS_GRPC_PORT:-9848}:9848"
+    volumes:
+      - nacos-data:/home/nacos/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8848/nacos/v1/console/health/readiness >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 20s
+    mem_limit: 768m
+
+  zookeeper:
+    image: zookeeper:3.9.7-jre-17
+    environment:
+      ZOO_4LW_COMMANDS_WHITELIST: ruok,stat
+    ports:
+      - "127.0.0.1:${ZK_PORT:-2181}:2181"
+    volumes:
+      - zk-data:/data
+      - zk-log:/datalog
+    healthcheck:
+      test: ["CMD-SHELL", "echo ruok | nc -w 2 127.0.0.1 2181 | grep -q imok"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    mem_limit: 384m
+
+  sentinel-dashboard:
+    build:
+      context: .
+      dockerfile: deploy/docker/Dockerfile.sentinel
+    environment:
+      SENTINEL_USERNAME: ${SENTINEL_USERNAME:?set in .env}
+      SENTINEL_PASSWORD: ${SENTINEL_PASSWORD:?set in .env}
+    ports:
+      - "127.0.0.1:${SENTINEL_PORT:-8858}:8858"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8858/ >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    mem_limit: 384m
+
+  schedule:
+    profiles: [apps, schedule]
+    build:
+      context: .
+      dockerfile: deploy/docker/Dockerfile.app
+      args:
+        JAR_FILE: cinema-schedule-service/target/cinema-schedule-service-0.1.0-SNAPSHOT.jar
+    environment:
+      SCHEDULE_PORT: 8081
+      SCHEDULE_INSTANCE_ID: schedule-a
+      CINEMA_SECURITY_MODE: ${CINEMA_SECURITY_MODE:-standalone}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173,http://localhost:8080}
+      SCHEDULE_ORDER_BEARER_TOKEN: ${SCHEDULE_ORDER_BEARER_TOKEN:-}
+      SCHEDULE_CHECKIN_BEARER_TOKEN: ${SCHEDULE_CHECKIN_BEARER_TOKEN:-}
+      SCHEDULE_COORDINATOR_BEARER_TOKEN: ${SCHEDULE_COORDINATOR_BEARER_TOKEN:-}
+      SCHEDULE_ALLOW_LEGACY_WITH_SCOPED: ${SCHEDULE_ALLOW_LEGACY_WITH_SCOPED:-false}
+      CINEMA_ORDERS_TRANSPORT: ${ORDER_TRANSPORT:-unconnected}
+      CINEMA_ORDERS_ALLOW_MOCK: ${ALLOW_MOCK_ORDERS:-false}
+      ORDER_SERVICE_NAME: ${ORDER_SERVICE_NAME:-cinema-order-service}
+      ORDER_SERVICE_BEARER_TOKEN: ${ORDER_SERVICE_BEARER_TOKEN:-}
+      SCHEDULE_SERVICE_BEARER_TOKEN: ${SCHEDULE_SERVICE_BEARER_TOKEN:-}
+      CINEMA_ADMIN_DEVELOPMENT_ENABLED: "true"
+      TZ: Asia/Shanghai
+      DB_URL: jdbc:mysql://mysql:3306/cinema_schedule?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+      DB_USER: ${MYSQL_USER:?set in .env}
+      DB_PASSWORD: ${MYSQL_PASSWORD:?set in .env}
+      NACOS_SERVER_ADDR: nacos:8848
+      SENTINEL_DASHBOARD: sentinel-dashboard:8858
+    ports:
+      - "127.0.0.1:${SCHEDULE_HTTP_PORT:-8081}:8081"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      nacos:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8081/actuator/health/readiness >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    mem_limit: 512m
+
+  consumer:
+    profiles: [apps, schedule]
+    build:
+      context: .
+      dockerfile: deploy/docker/Dockerfile.app
+      args:
+        JAR_FILE: cinema-consumer-demo/target/cinema-consumer-demo-0.1.0-SNAPSHOT.jar
+    environment:
+      CONSUMER_PORT: 8082
+      SPRING_PROFILES_ACTIVE: ${CONSUMER_PROFILES:-default}
+      SPRING_CLOUD_SENTINEL_TRANSPORT_DASHBOARD: sentinel-dashboard:8858
+      NACOS_SERVER_ADDR: nacos:8848
+    ports:
+      - "127.0.0.1:${CONSUMER_HTTP_PORT:-8082}:8082"
+    depends_on:
+      nacos:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8082/actuator/health/readiness >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    mem_limit: 384m
+
+  coordinator-a:
+    profiles: [apps, schedule]
+    build:
+      context: .
+      dockerfile: deploy/docker/Dockerfile.app
+      args:
+        JAR_FILE: cinema-coordinator/target/cinema-coordinator-0.1.0-SNAPSHOT.jar
+    environment:
+      COORDINATOR_PORT: 8083
+      COORDINATOR_INSTANCE_ID: A
+      CANCELLATION_COMPENSATION_ENABLED: ${CANCELLATION_COMPENSATION_ENABLED:-false}
+      SCHEDULE_INTERNAL_URL: http://schedule:8081
+      SCHEDULE_COORDINATOR_BEARER_TOKEN: ${SCHEDULE_COORDINATOR_BEARER_TOKEN:-}
+      SCHEDULE_SERVICE_BEARER_TOKEN: ${SCHEDULE_SERVICE_BEARER_TOKEN:-}
+      ZK_CONNECT: zookeeper:2181
+      RECONCILE_DRY_RUN: "true"
+    ports:
+      - "127.0.0.1:${COORDINATOR_A_HTTP_PORT:-8083}:8083"
+    depends_on:
+      zookeeper:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8083/actuator/health/readiness >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    mem_limit: 384m
+
+  coordinator-b:
+    profiles: [apps, schedule]
+    build:
+      context: .
+      dockerfile: deploy/docker/Dockerfile.app
+      args:
+        JAR_FILE: cinema-coordinator/target/cinema-coordinator-0.1.0-SNAPSHOT.jar
+    environment:
+      COORDINATOR_PORT: 8084
+      COORDINATOR_INSTANCE_ID: B
+      CANCELLATION_COMPENSATION_ENABLED: ${CANCELLATION_COMPENSATION_ENABLED:-false}
+      SCHEDULE_INTERNAL_URL: http://schedule:8081
+      SCHEDULE_COORDINATOR_BEARER_TOKEN: ${SCHEDULE_COORDINATOR_BEARER_TOKEN:-}
+      SCHEDULE_SERVICE_BEARER_TOKEN: ${SCHEDULE_SERVICE_BEARER_TOKEN:-}
+      ZK_CONNECT: zookeeper:2181
+      RECONCILE_DRY_RUN: "true"
+    ports:
+      - "127.0.0.1:${COORDINATOR_B_HTTP_PORT:-8084}:8084"
+    depends_on:
+      zookeeper:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8084/actuator/health/readiness >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    mem_limit: 384m
+
+volumes:
+  mysql-data:
+  nacos-data:
+  zk-data:
+  zk-log:

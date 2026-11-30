@@ -1,0 +1,34 @@
+server:
+  port: ${CONSUMER_PORT:8082}
+spring:
+  application:
+    name: cinema-consumer-demo
+  cloud:
+    loadbalancer:
+      cache:
+        enabled: false
+    nacos:
+      discovery:
+        server-addr: ${NACOS_SERVER_ADDR:localhost:8848}
+        username: ${NACOS_USERNAME:}
+        password: ${NACOS_PASSWORD:}
+        metadata:
+          module: consumer-demo
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      group:
+        readiness:
+          include: readinessState
+      probes:
+        enabled: true
+
+
+
+logging:
+  pattern:
+    level: "%5p traceId=%X{traceId:-none} operationId=%X{operationId:-none} requestId=%X{requestId:-none}"

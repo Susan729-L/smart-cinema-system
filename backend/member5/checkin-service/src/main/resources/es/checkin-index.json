@@ -1,0 +1,28 @@
+{
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 0,
+    "index": {
+      "max_result_window": 10000
+    }
+  },
+  "mappings": {
+    "properties": {
+      "ticketId": { "type": "long" },
+      "ticketCode": { "type": "keyword" },
+      "orderNo": { "type": "keyword" },
+      "showtimeId": { "type": "long" },
+      "movieTitle": {
+        "type": "text",
+        "fields": { "keyword": { "type": "keyword", "ignore_above": 256 } }
+      },
+      "cinemaName": { "type": "keyword" },
+      "seatLabel": { "type": "keyword" },
+      "checkedIn": { "type": "boolean" },
+      "checkedAt": { "type": "date" },
+      "checkinNo": { "type": "keyword" },
+      "operatorName": { "type": "keyword" },
+      "status": { "type": "keyword" }
+    }
+  }
+}

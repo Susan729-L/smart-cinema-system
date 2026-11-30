@@ -1,0 +1,33 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: 0, display: 'flex', flexDirection: 'column' }}>
+  <Box style={{ height: 56, background: '#1E4FA8', padding: '12px 40px', display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 30, color: '#FFFFFF', fontWeight: 'bold' }}>Shiro 独立检票端</Text>
+    <Text style={{ fontSize: 16, color: '#E8EFF8' }}>成员5 · 李佳颖</Text>
+  </Box>
+  <Box style={{ height: 16, background: '#FFFFFF' }}></Box>
+  <Box style={{ height: 540, padding: '24px 40px', background: '#FFFFFF', display: 'flex', flexDirection: 'column' }}>
+
+    <Box style={{ flexDirection: 'row', height: 492, gap: 24 }}>
+      <Box style={{ width: 330, background: '#0F2749', padding: '28px 24px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 44, color: '#FFFFFF', fontWeight: 'bold', lineHeight: 1.2 }}>不叠加</Text>
+        <Text style={{ fontSize: 22, color: '#E8EFF8', lineHeight: 1.6, marginTop: 24 }}>主业务：Spring Security + JWT</Text>
+        <Text style={{ fontSize: 22, color: '#E8EFF8', lineHeight: 1.6 }}>检票端：Shiro 独立会话</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#F2F6FC', padding: '28px 32px', display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <Text style={{ fontSize: 26, color: '#0F2749', fontWeight: 'bold' }}>账号与权限</Text>
+        <Text style={{ fontSize: 21, color: '#1F2937', lineHeight: 1.6 }}>读取成员2的 cinema_user；role_code = CHECKER / ADMIN；BCrypt(12)。</Text>
+        <Text style={{ fontSize: 21, color: '#1F2937', lineHeight: 1.6 }}>CHECKER → checkin:verify、search:history；USER 不能检票。</Text>
+        <Text style={{ fontSize: 26, color: '#0F2749', fontWeight: 'bold', marginTop: 8 }}>过滤器链</Text>
+        <Text style={{ fontSize: 21, color: '#1F2937', lineHeight: 1.6 }}>/ticket-admin/api/checkin → perms[checkin:verify]；未知路径 authc。</Text>
+        <Box style={{ height: 64, background: '#FFFFFF', border: '2px solid #D8E2F0', padding: '14px 18px', marginTop: 8 }}>
+          <Text style={{ fontSize: 22, color: '#1E4FA8', fontWeight: 'bold' }}>结论：不引入 cinema-security，避免同一请求链重复鉴权。</Text>
+        </Box>
+      </Box>
+    </Box>
+
+  </Box>
+  <Box style={{ height: 12, background: '#FFFFFF' }}></Box>
+  <Box style={{ height: 24, padding: '0px 40px', display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+    <Text style={{ fontSize: 14, color: '#8B97A8' }}>智慧影院 · 检票与搜索</Text>
+    <Text style={{ fontSize: 14, color: '#1E4FA8' }}>5/8</Text>
+  </Box>
+</Slide>

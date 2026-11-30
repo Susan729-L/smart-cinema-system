@@ -1,0 +1,44 @@
+{
+  "timestamp": "2026-11-30T10:02:12.988405+08:00",
+  "result": "PASS",
+  "checks": [
+    {
+      "phase": "created",
+      "check": "existing original password authenticates as CHECKER",
+      "result": "PASS"
+    },
+    {
+      "phase": "created",
+      "check": "explicit bootstrap created account",
+      "result": "PASS"
+    },
+    {
+      "phase": "unchanged",
+      "check": "existing original password authenticates as CHECKER",
+      "result": "PASS"
+    },
+    {
+      "phase": "unchanged",
+      "check": "bootstrap did not replace existing password",
+      "result": "PASS"
+    },
+    {
+      "phase": "unchanged",
+      "check": "restart reported EXISTS_UNCHANGED",
+      "result": "PASS"
+    },
+    {
+      "phase": "disabled",
+      "check": "existing original password authenticates as CHECKER",
+      "result": "PASS"
+    },
+    {
+      "phase": "disabled",
+      "check": "bootstrap is disabled by configuration",
+      "result": "PASS"
+    }
+  ],
+  "application": "auth-service 1.2.0 actual JAR, non-dev profile, persistent H2 across 3 starts",
+  "sensitiveLogCheck": "PASS",
+  "limitations": "Does not run MySQL, Shiro session HTTP, ES, RabbitMQ or frontend"
+}

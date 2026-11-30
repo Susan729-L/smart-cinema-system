@@ -1,0 +1,59 @@
+server:
+  port: ${SCHEDULE_PORT:8081}
+spring:
+  application:
+    name: cinema-schedule-service
+  cloud:
+    nacos:
+      discovery:
+        ip: ${NACOS_DISCOVERY_IP:}
+        port: ${NACOS_DISCOVERY_PORT:${server.port}}
+        server-addr: ${NACOS_SERVER_ADDR:localhost:8848}
+        username: ${NACOS_USERNAME:}
+        password: ${NACOS_PASSWORD:}
+        metadata:
+          module: schedule
+          api-version: v1
+    sentinel:
+      transport:
+        dashboard: ${SENTINEL_DASHBOARD:localhost:8858}
+        port: ${SENTINEL_CLIENT_PORT:8719}
+        client-ip: ${SENTINEL_CLIENT_IP:}
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  sql:
+    init:
+      mode: never
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      group:
+        readiness:
+          include: readinessState,db
+      probes:
+        enabled: true
+  info:
+    env:
+      enabled: true
+info:
+  module: cinema-schedule-service
+cinema:
+  security-mode: ${CINEMA_SECURITY_MODE:standalone}
+  admin-development-enabled: ${CINEMA_ADMIN_DEVELOPMENT_ENABLED:false}
+  demo-allow-update-without-order-check: ${CINEMA_DEMO_ALLOW_UPDATE_WITHOUT_ORDER_CHECK:false}
+  demo-allow-cancel-without-order-check: ${CINEMA_DEMO_ALLOW_CANCEL_WITHOUT_ORDER_CHECK:false}
+  sentinel:
+    showtime-qps: ${SHOWTIME_QUERY_QPS:5}
+    ticket-qps: ${TICKET_ENTRY_QPS:10}
+
+
+logging:
+  pattern:
+    level: "%5p traceId=%X{traceId:-none} operationId=%X{operationId:-none} requestId=%X{requestId:-none}"

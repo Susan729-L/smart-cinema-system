@@ -1,0 +1,40 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: 0, display: 'flex', flexDirection: 'column' }}>
+  <Box style={{ height: 56, background: '#1E4FA8', padding: '12px 40px', display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 30, color: '#FFFFFF', fontWeight: 'bold' }}>一次性核销：三层防线</Text>
+    <Text style={{ fontSize: 16, color: '#E8EFF8' }}>成员5 · 李佳颖</Text>
+  </Box>
+  <Box style={{ height: 16, background: '#FFFFFF' }}></Box>
+  <Box style={{ height: 540, padding: '24px 40px', background: '#FFFFFF', display: 'flex', flexDirection: 'column' }}>
+
+    <Text style={{ fontSize: 24, color: '#5B6B80', lineHeight: 1.5 }}>目标：同一票券并发提交多次，只有一次成功。</Text>
+    <Box style={{ height: 24 }}></Box>
+    <Box style={{ flexDirection: 'row', height: 300, gap: 16, alignItems: 'stretch' }}>
+      <Box style={{ width: 350, background: '#F2F6FC', border: '2px solid #D8E2F0', padding: '22px 20px', display: 'flex', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 26, color: '#0F2749', fontWeight: 'bold' }}>① 条件更新</Text>
+        <Text style={{ fontSize: 21, color: '#1F2937', lineHeight: 1.6, marginTop: 14 }}>UPDATE ticket ... WHERE checked_in = 0</Text>
+        <Text style={{ fontSize: 20, color: '#5B6B80', lineHeight: 1.6, marginTop: 14 }}>受影响行数为 1 才算成功；为 0 即已核销。</Text>
+      </Box>
+      <Box style={{ width: 60, display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: 40, color: '#3B6FC4' }}>→</Text></Box>
+      <Box style={{ width: 350, background: '#F2F6FC', border: '2px solid #D8E2F0', padding: '22px 20px', display: 'flex', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 26, color: '#0F2749', fontWeight: 'bold' }}>② 唯一索引</Text>
+        <Text style={{ fontSize: 21, color: '#1F2937', lineHeight: 1.6, marginTop: 14 }}>checkin_record.ticket_id UNIQUE</Text>
+        <Text style={{ fontSize: 20, color: '#5B6B80', lineHeight: 1.6, marginTop: 14 }}>即使并发穿透，数据库仍拒绝第二条流水。</Text>
+      </Box>
+      <Box style={{ width: 60, display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: 40, color: '#3B6FC4' }}>→</Text></Box>
+      <Box style={{ flex: 1, background: '#E8EFF8', border: '2px solid ' + '#1E4FA8', padding: '22px 20px', display: 'flex', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 26, color: '#0F2749', fontWeight: 'bold' }}>③ 事务 outbox</Text>
+        <Text style={{ fontSize: 21, color: '#1F2937', lineHeight: 1.6, marginTop: 14 }}>UPDATE + INSERT 流水 + INSERT 事件</Text>
+        <Text style={{ fontSize: 20, color: '#5B6B80', lineHeight: 1.6, marginTop: 14 }}>同生共死，事件交给 RabbitMQ 更新 ES。</Text>
+      </Box>
+    </Box>
+    <Box style={{ height: 60, background: '#0F2749', padding: '14px 22px', marginTop: 24 }}>
+      <Text style={{ fontSize: 24, color: '#FFFFFF', fontWeight: 'bold' }}>结论：唯一性由数据库保证，不依赖前端状态或 ES 索引。</Text>
+    </Box>
+
+  </Box>
+  <Box style={{ height: 12, background: '#FFFFFF' }}></Box>
+  <Box style={{ height: 24, padding: '0px 40px', display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+    <Text style={{ fontSize: 14, color: '#8B97A8' }}>智慧影院 · 检票与搜索</Text>
+    <Text style={{ fontSize: 14, color: '#1E4FA8' }}>3/8</Text>
+  </Box>
+</Slide>

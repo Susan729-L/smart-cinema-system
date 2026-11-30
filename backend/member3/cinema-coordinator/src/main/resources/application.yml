@@ -1,0 +1,30 @@
+server:
+  port: ${COORDINATOR_PORT:8083}
+spring:
+  application:
+    name: cinema-coordinator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      group:
+        readiness:
+          include: readinessState,zooKeeper
+      probes:
+        enabled: true
+cinema:
+  coordinator:
+    zk-connect: ${ZK_CONNECT:localhost:2181}
+    instance-id: ${COORDINATOR_INSTANCE_ID:${random.uuid}}
+    interval-ms: ${RECONCILE_INTERVAL_MS:30000}
+    batch-size: ${RECONCILE_BATCH_SIZE:100}
+    dry-run: ${RECONCILE_DRY_RUN:true}
+    order-url: ${ORDER_RECONCILE_URL:}
+
+
+logging:
+  pattern:
+    level: "%5p traceId=%X{traceId:-none} operationId=%X{operationId:-none} requestId=%X{requestId:-none}"

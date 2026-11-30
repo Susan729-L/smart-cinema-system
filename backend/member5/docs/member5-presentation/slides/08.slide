@@ -1,0 +1,15 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: 0, display: 'flex', flexDirection: 'column' }}>
+  <Box style={{ height: 160, background: '#0F2749', padding: '48px 60px', display: 'flex', flexDirection: 'row', alignItems: 'center' }}>
+    <Text style={{ fontSize: 40, color: '#FFFFFF', fontWeight: 'bold' }}>边界清楚，证据说话</Text>
+  </Box>
+  <Box style={{ height: 400, background: '#FFFFFF', padding: '70px 90px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+    <Text style={{ fontSize: 36, color: '#0F2749', fontWeight: 'bold', lineHeight: 1.5 }}>完成独立权限、一次性核销、</Text>
+    <Text style={{ fontSize: 36, color: '#0F2749', fontWeight: 'bold', lineHeight: 1.5 }}>历史检索与运行指标闭环。</Text>
+    <Box style={{ height: 6, width: 200, background: '#3B6FC4', marginTop: 32 }}></Box>
+    <Text style={{ fontSize: 26, color: '#5B6B80', lineHeight: 1.6, marginTop: 28 }}>不伪造截图；不编造性能数据；真实环境验收待补齐。</Text>
+  </Box>
+  <Box style={{ height: 160, background: '#F2F6FC', padding: '52px 60px', display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+    <Text style={{ fontSize: 24, color: '#0F2749', fontWeight: 'bold' }}>谢谢 · 请批评指正</Text>
+    <Text style={{ fontSize: 18, color: '#5B6B80' }}>成员5 · 李佳颖</Text>
+  </Box>
+</Slide>

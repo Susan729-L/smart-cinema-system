@@ -1,0 +1,51 @@
+成员3（蒋佳倩）独立模块交接说明，2026-11-29
+
+一、成员3提供了什么
+cinema-schedule-service管理电影、影院、影厅、稳定物理座位、场次和本地业务操作进度；JdbcTemplate写MySQL。cinema-consumer-demo经Nacos发现排期并负载均衡调用，包含Sentinel熔断实验。cinema-coordinator通过ZooKeeper LeaderLatch选出唯一主动任务实例，调用订单对账及排期取消补偿接口。它不直接更新订单、退款或票券表。Mock订单只在mock-orders profile中出现，不能当正式订单系统。
+
+二、如何独立运行
+安装Java17、Maven3.9.x、Python3和Docker Desktop（Linux容器/WSL2），确认docker version同时有Client和Server。在ZIP解压的member3目录执行：
+mvn clean verify
+python scripts/test_summary.py
+python scripts/setup_env.py --project-name member3-demo --port-offset 30000
+docker compose --profile apps up -d --build --wait
+python scripts/smoke.py --output evidence/smoke-new.json
+python scripts/measure_sentinel.py --count 20 --workers 20
+docker compose --profile apps stop
+最后一条只停止本次项目。不要用down -v。setup_env不会覆盖.env，生成的密码只保留本机。首次需要下载公开Maven依赖与Docker镜像。
+公共仓库根目录构建命令不同：mvn -f backend/pom.xml clean verify；不要移动公共backend目录。ZIP内README给出了完整Mock/双实例/故障测试命令，按其工作目录运行。
+
+三、成员6如何迁入公共工程
+保留三个现有模块及backend/pom.xml；固定Java17、Boot3.2.9、Cloud2023.0.3、Alibaba2023.0.3.4，不把成员2/5的独立Boot3.3.5父POM强行改成同一个BOM。数据库先备份，空库依次执行database/init/01-schedule.sql、V3__stable_seats_lifecycle.sql、V4__operation_results.sql；已有库按database-migration.md预检与校验和执行，不重复运行初始化种子覆盖既有厅布局。本轮无新DDL。部署文件在deploy/docker，Compose默认仅三个原应用和中间件。订单、认证、检票与前端最终部署由成员6新增，个人ZIP不包含它们。
+
+四、全组需要统一的接口和数据
+物理seatId是全局稳定BIGINT；seatCode/seatNo是厅内行-列编码，不能代替主键；showtimeSeatId属于订单模块的场次座位记录，不能直接等于seatId。占用状态由成员4提供，当前公众占用查询501；已取消、未开售、下架、停售后的场次先404。
+场次status：SCHEDULED/CANCELLING/CANCELLED/FINISHED；saleStatus：NOT_OPEN/OPEN/CLOSED。创建后NOT_OPEN，订单初始化有效且initializedVersion=version才可开售。MOCK不等于FORMAL。
+operationId根ID为8到64位字母数字下划线或短横线，推荐UUID。同ID不同请求409；订单阶段ID为根ID-场次ID-action，最多128位。保存X-Operation-Id和If-Match数字版本，202表示待处理，不是退款成功。进度GET /internal/operations/{id}，重试POST同路径/retry。未知ID404，非法ID400。
+时间按Asia/Shanghai解释，JSON不带时区后缀；不要按UTC或浏览器本地时区擅自转换。金额十进制元。成员3错误code为int，成员2为String，需成员6统一规范后再兼容迁移。
+
+五、配置及端口
+无偏移默认宿主机/容器端口：MySQL3306、Nacos8848及gRPC9848、Sentinel8858、ZooKeeper2181、排期8081、消费者8082、协调器A8083/B8084、排期B宿主8085到容器8081、Mock8090。所有宿主绑定回环。偏移只改宿主端口，容器内仍使用原端口。服务名cinema-schedule-service；订单暂定cinema-order-service。
+私有.env设置MYSQL_ROOT_PASSWORD、MYSQL_USER、MYSQL_PASSWORD、SENTINEL_PASSWORD。DB_URL/DB_USER/DB_PASSWORD供Java直连；Compose使用内部mysql地址。NACOS_SERVER_ADDR、SENTINEL_DASHBOARD、ZK_CONNECT控制中间件。CINEMA_ADMIN_DEVELOPMENT_ENABLED只允许standalone隔离演示。
+CINEMA_SECURITY_MODE默认standalone；member2-compat需额外Maven构建、实际组件、私有JWT_SECRET、JWT_ISSUER及JWT_AUDIENCE。
+内部身份SCHEDULE_ORDER_BEARER_TOKEN、SCHEDULE_CHECKIN_BEARER_TOKEN、SCHEDULE_COORDINATOR_BEARER_TOKEN须不同的至少32字符随机值，禁止使用JWT。订单可读场次与物理座位，检票只读场次，协调器只查进度与重试。配置任一分调用方值后默认不再接受旧共享SCHEDULE_SERVICE_BEARER_TOKEN；迁移期可显式SCHEDULE_ALLOW_LEGACY_WITH_SCOPED=true，完成后关闭。没有分调用方值时旧凭据兼容原实验。ORDER_SERVICE_BEARER_TOKEN与ORDER_RECONCILE_BEARER_TOKEN保留，分别用于排期调用订单、协调器对账。
+
+六、各成员对接事项
+成员1：公开GET /api/movies、/api/movies/{id}、/api/cinemas、/api/halls、/api/halls/{id}/seats、/api/showtimes、/api/showtimes/{id}、/api/showtimes/{id}/seats。管理都在/api/admin。原成功响应不加统一外壳；查询全部历史用管理员接口。勿将物理座位当可售座位。
+成员2：真实cinema-security/observability 1.0.0在Boot3.2.9可验证JWT/ADMIN和TraceFilter。CinemaSecurityAutoConfiguration固定白名单遗漏/api/cinemas、/api/halls、/api/halls/*/seats、/api/showtimes/*；anyRequest.denyAll与JWT解析也阻挡合法不透明服务凭据。需你提供可配置规则或受信服务身份专用链，校验身份及路径权限后放行，不能对/internal/**直接permitAll。CORS需加X-Operation-Id、If-Match并Expose X-Operation-Id，开发可Expose X-Schedule-Instance。修改后成员6联合复测，本轮不修改你的源码。
+成员4：实现initialize/freeze/cancel/unfreeze四动作、阶段进度GET /internal/orders/operations/{stageId}、reconcile及真实座位占用查询。冻结须协调在途订单；取消待付、全额模拟退已付未核销、作废票券和幂等回执必须在你自己的事务里完成。已核销返回异常，不可伪造成功；无真实订单接入前不得标记FORMAL。
+成员5：保持独立Shiro，不加cinema-security；用检票凭据调用GET /internal/showtimes/{id}。现CheckinService仅检查订单PAID，TicketRepository.checkIn仅按checked_in=0更新，尚无场次状态/检票窗/退款作废判断。建议CANCELLING/CANCELLED/FINISHED拒绝，停止售票不等于停止检票；建议开场前30分钟到后15分钟（待全组确认并配置）。PAID且有效未核销才通过，REFUNDING/REFUNDED/VOIDED拒绝。与成员4商定showtime→orders→ticket锁序；先查HTTP状态不能保证与退款事务原子一致。Shiro内部anon规则、未知账号401问题也需你确认。
+成员6：统一构建、网络、端口、库归属、迁移编号、密钥和最终部署。保留各成员进程边界；解决上述安全链阻塞及错误码格式，完成真实订单与检票并发联合验收。本轮不提供全组full部署或最终Kubernetes。
+
+七、推荐联合集成顺序
+先统一ID/状态/时间/表归属和API合同；成员2开放可配置安全扩展点；成员4实现冻结和持久幂等、初始化及占用查询；排期真实适配验证；成员4/5联合退款核销事务；最后成员1前端和成员6完整部署。不要先让Mock结果冒充真实业务再接UI。
+
+八、测试与验收
+公共仓库默认mvn -f backend/pom.xml clean verify，联合加-Pteam-handoff；真实组件实验加-Pteam-handoff,member2-compat。ZIP默认mvn clean verify。基线成员3 36项，联合68项含4跳过；本轮65项独立通过，可选安全实验另5项。最终联合与真实Docker、ZIP记录以docs/evidence/member3-final-20261129和最终验收记录为准。
+round3_acceptance验证真实MySQL+HTTP Mock+Leader补偿；round2_acceptance nacos验证共享MySQL双实例及停恢复，circuit验证异常/熔断/探测，dashboard验证动态规则及重启，mock验证主动扫描、强制接管、断连停扫。H2单元测试不代表共享库一致性，Mock不代表正式退款。
+
+九、常见故障
+503管理：直接Java默认关闭，显式隔离开发或先解决正式安全集成；401内部：凭据未配置/错误或用了用户JWT；403内部：调用方超范围。404公众：未开售/下架/取消/停售，不要用内部接口绕过售票条件。501座位：真实订单占用查询未接入。409：版本、订单、清场间隔、ID复用冲突；503锁冲突：按原operationId重试。202：查进度，MANUAL_REVIEW必须人工处理。无Nacos实例：检查容器网络、注册IP与健康状态；ZooKeeper断连时readiness503并停止新任务。端口冲突换独立偏移，镜像下载失败先排查代理，不删除已有卷。
+
+十、限制
+本包不含用户前端、真实认证服务、订单/支付/退款系统、检票服务及最终部署。5QPS是每排期实例限制，不是全局集群或生产容量。ticket-entry只预留。Mock状态在内存中，重启会丢失；正式订单必须持久化冻结、订单、退款、票券、回执和服务身份。本轮仅个人分支交付，不自动合并main或替成员6最终集成。

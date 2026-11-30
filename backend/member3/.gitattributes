@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.png binary
+# Console evidence intentionally preserves tool banners and trailing spaces.
+docs/evidence/**/*.log whitespace=-blank-at-eol,-blank-at-eof

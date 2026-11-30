@@ -1,0 +1,6 @@
+# Only used by the isolated registration/contract acceptance script.
+services:
+  schedule:
+    environment:
+      ORDER_SERVICE_URL: ""
+      ORDER_SERVICE_NAME: cinema-order-service

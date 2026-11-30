@@ -1,0 +1,195 @@
+{
+  "suites": [
+    {
+      "name": "edu.cinema.auth.ExternalBusinessTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 3,
+      "cases": [
+        {
+          "name": "actualConcurrentPaymentAndCancellationHaveOneWinner",
+          "status": "SKIPPED"
+        },
+        {
+          "name": "actualPaidOrderCannotBeCancelled",
+          "status": "SKIPPED"
+        },
+        {
+          "name": "actualOrderIsIdempotentAndProtectedFromOtherUsers",
+          "status": "SKIPPED"
+        }
+      ]
+    },
+    {
+      "name": "edu.cinema.auth.LoggingTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "traceAndOrderAreCorrelatedWithoutLoggingSecrets",
+          "status": "PASS"
+        },
+        {
+          "name": "reusedThreadDoesNotLeakPreviousTrace",
+          "status": "PASS"
+        },
+        {
+          "name": "invalidTraceIsReplacedAndMdcRestoredOnFailure",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "edu.cinema.auth.Member5AccountCompatibilityTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "provisionedCheckerUsesBcrypt12AndMember5ReadsSameIdentity",
+          "status": "PASS"
+        },
+        {
+          "name": "invalidUsernameCannotCreateAccount",
+          "status": "PASS"
+        },
+        {
+          "name": "member5RecognizesAdminAndRejectsUnknownAccount",
+          "status": "PASS"
+        },
+        {
+          "name": "disabledCheckerIsNotReactivatedAndMember5RejectsIt",
+          "status": "PASS"
+        },
+        {
+          "name": "invalidPasswordCannotCreatePrivilegedAccount(String)[1]",
+          "status": "PASS"
+        },
+        {
+          "name": "invalidPasswordCannotCreatePrivilegedAccount(String)[2]",
+          "status": "PASS"
+        },
+        {
+          "name": "invalidPasswordCannotCreatePrivilegedAccount(String)[3]",
+          "status": "PASS"
+        },
+        {
+          "name": "userCannotBeSilentlyPromotedToChecker",
+          "status": "PASS"
+        },
+        {
+          "name": "bootstrapRepeatNeverResetsExistingPassword",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "edu.cinema.auth.SecurityIntegrationTest",
+      "tests": 23,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "creationReadsUserFromPrincipalAndRequiresIdempotencyKey",
+          "status": "PASS"
+        },
+        {
+          "name": "scheduleCorsAcceptsOperationVersionHeadersAndExposesCorrelation",
+          "status": "PASS"
+        },
+        {
+          "name": "anonymousCannotCreateOrder",
+          "status": "PASS"
+        },
+        {
+          "name": "schedulePublicReadsAreOpenButWritesStayProtected",
+          "status": "PASS"
+        },
+        {
+          "name": "publicReadDoesNotMakeWritesPublic",
+          "status": "PASS"
+        },
+        {
+          "name": "healthOnlyPublicAndUnknownPathsDenied",
+          "status": "PASS"
+        },
+        {
+          "name": "fixturePaymentAndCancelRespectTerminalStates",
+          "status": "PASS"
+        },
+        {
+          "name": "fixtureConcurrentPaymentAndCancelHasSingleWinner",
+          "status": "PASS"
+        },
+        {
+          "name": "loginAndCurrentUserUseRealSignedJwt",
+          "status": "PASS"
+        },
+        {
+          "name": "invalidSignedClaimsAreRejected(String)[1]",
+          "status": "PASS"
+        },
+        {
+          "name": "invalidSignedClaimsAreRejected(String)[2]",
+          "status": "PASS"
+        },
+        {
+          "name": "invalidSignedClaimsAreRejected(String)[3]",
+          "status": "PASS"
+        },
+        {
+          "name": "invalidSignedClaimsAreRejected(String)[4]",
+          "status": "PASS"
+        },
+        {
+          "name": "invalidSignedClaimsAreRejected(String)[5]",
+          "status": "PASS"
+        },
+        {
+          "name": "disabledAccountCannotLogin",
+          "status": "PASS"
+        },
+        {
+          "name": "invalidJsonAndPasswordAreRejected",
+          "status": "PASS"
+        },
+        {
+          "name": "rolesHaveSeparateBoundaries",
+          "status": "PASS"
+        },
+        {
+          "name": "wrongAndUnknownCredentialsReturnSameError",
+          "status": "PASS"
+        },
+        {
+          "name": "corsAllowsConfiguredOriginAndRejectsUnknownOrigin",
+          "status": "PASS"
+        },
+        {
+          "name": "registrationHashesPasswordAndCannotChooseRole",
+          "status": "PASS"
+        },
+        {
+          "name": "malformedAndTamperedTokensAreRejected",
+          "status": "PASS"
+        },
+        {
+          "name": "internalPathsDenyAllWithoutExplicitTrustedBridge",
+          "status": "PASS"
+        },
+        {
+          "name": "ordersRequireRealOwnerAndAllowAdminReadOnly",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "total": 38,
+  "skipped": 3,
+  "passed": 35
+}

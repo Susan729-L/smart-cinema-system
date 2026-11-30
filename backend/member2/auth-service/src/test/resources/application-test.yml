@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:cinema_test;MODE=MySQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/schema.sql
+cinema:
+  security:
+    jwt-secret: junit-only-secret-at-least-32-characters-long
+    issuer: cinema-test
+    audience: cinema-main-api
+    token-ttl-seconds: 1800
+    allowed-origins:
+      - http://localhost:5173

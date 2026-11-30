@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:cinema_dev;MODE=MySQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/schema.sql
+cinema:
+  security:
+    jwt-secret: dev-only-cinema-secret-change-before-integration-2026

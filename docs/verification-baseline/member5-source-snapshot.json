@@ -1,0 +1,17 @@
+[
+  {
+    "source": "member5-team-handoff-v1.0.0\\member5\\checkin-service\\src\\main\\java\\edu\\cinema\\checkin\\config\\JdbcCheckinUserProvider.java",
+    "testCopy": "auth-service\\src\\test\\java\\edu\\cinema\\checkin\\config\\JdbcCheckinUserProvider.java",
+    "sha256": "443334c2b42144e8d9be2ade10a0ab21b808e403a9d932fc12cc577687e6b65e"
+  },
+  {
+    "source": "member5-team-handoff-v1.0.0\\member5\\checkin-service\\src\\main\\java\\edu\\cinema\\checkin\\config\\CheckinUserProvider.java",
+    "testCopy": "auth-service\\src\\test\\java\\edu\\cinema\\checkin\\config\\CheckinUserProvider.java",
+    "sha256": "c9acfbd0fa9f2654a9807ee67b411549326846dabc610d0ac65555b71450e3dd"
+  },
+  {
+    "source": "member5-team-handoff-v1.0.0\\member5\\checkin-service\\src\\main\\java\\edu\\cinema\\checkin\\model\\CheckinUser.java",
+    "testCopy": "auth-service\\src\\test\\java\\edu\\cinema\\checkin\\model\\CheckinUser.java",
+    "sha256": "fb3486aa9696e4a5f77a87c385298960565fa1e28b2c6a0b37897f7071890095"
+  }
+]

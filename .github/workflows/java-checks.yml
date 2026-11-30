@@ -1,0 +1,28 @@
+name: Java module checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Member 2 auth and common libraries
+        run: mvn -B -f backend/member2/pom.xml clean install
+      - name: Member 3 optional real security compatibility
+        run: mvn -B -f backend/member3/pom.xml -Pmember2-compat clean verify
+      - name: Member 5 independent Shiro service
+        run: mvn -B -f backend/member5/pom.xml clean verify
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: junit-reports
+          path: '**/target/surefire-reports/'

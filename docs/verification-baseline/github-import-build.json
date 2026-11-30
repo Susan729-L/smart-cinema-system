@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-30",
+  "scope": "Fresh Maven build from final GitHub directory layout; H2/local tests, no remote GitHub Actions run yet",
+  "modules": {
+    "member2": {
+      "tests": 38,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 3
+    },
+    "member3": {
+      "tests": 73,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "member5": {
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    }
+  }
+}

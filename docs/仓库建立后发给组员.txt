@@ -1,0 +1,23 @@
+小组GitHub协作通知
+
+仓库名：smart-cinema-system（私有）。具体链接以创建成功后拥有者发送的链接为准。
+
+第一步：请每个人把GitHub用户名发给成员2。仓库拥有者在Settings → Collaborators添加，收到邀请后点接受。
+仅有仓库链接不能自动加入私有仓库，也不能替代邀请。
+
+第二步：安装Git、Java17、Maven3.9+，clone仓库，从main创建各自分支。
+成员1 feat/member1-frontend：提交frontend源码、登录接入、页面、图表和Nginx。
+成员2 feat/member2-security：维护认证、权限、日志、自动化测试和安全接入。
+成员3 feat/member3-schedule：接管backend/member3，核对1.2.0兼容桥，完成治理平台真实验证和订单协调协议。
+成员4 feat/member4-orders：提交backend/member4真实订单，完成Redis/MQ/幂等/事务/读写分离，和2/3/5对齐。
+成员5 feat/member5-checkin：维护独立Shiro检票/ES/监控，验证共享CHECKER账号，补用户搜索归属过滤。
+成员6 feat/member6-deploy：提交deploy统一部署配置，负责PR整合、环境联调、多副本和最终验收。
+
+第三步：每次只提交自己的相关修改，push分支后在GitHub创建Pull Request到main。
+写清改了什么、执行了什么测试、接口配置是否变化。成员6组织审核；安全相关请成员2检查。
+不要覆盖别人整个目录，不要直接把ZIP、JAR、缓存或包含密码的.env传上来。
+
+第四步：先跑通登录/排期，再接真实订单，之后支付/检票/搜索，最后做治理与部署全链路。
+当前仓库只有成员2/3/5源码，1/4/6目录预留。已有本地测试通过不等于全组真实环境已经验收。
+
+详细说明见docs/TEAM-WORKFLOW.md和docs/INTEGRATION.md，构建命令见根README。

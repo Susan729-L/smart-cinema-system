@@ -1,0 +1,30 @@
+{
+  "original": "<local-workspace-path>",
+  "workingCopy": "<local-workspace-path>",
+  "member2Version": "1.2.0",
+  "changes": [
+    {
+      "path": "cinema-schedule-service/pom.xml",
+      "originalSha256": "22fd06403b52795f78cfb6816b594ac0970ef38be9e2209d4a379cc10db5e437"
+    },
+    {
+      "path": "cinema-schedule-service/src/member2-compat/java/cn/jjq/cinema/schedule/member2compat/Member2InternalServiceAccess.java",
+      "originalSha256": null,
+      "overlaySha256": "1ed4763ee7717cb7a05e6ed6f805736296c7229a615ce0ae53d5950492e8f12e"
+    },
+    {
+      "path": "cinema-schedule-service/src/member2-compat-test/java/cn/jjq/cinema/schedule/Member2ActualCompatibilityTest.java",
+      "originalSha256": "d7268b10ccb34a6674ab73de5538f25f0685b393f7186986a77b21874c502275",
+      "overlaySha256": "8d2da88334fb542322ef1710a5d2a8c7e91655447e6a570eb84d2620b7db00c4"
+    },
+    {
+      "path": "cinema-consumer-demo/pom.xml",
+      "originalSha256": "01876091c7c69c3119248ef3ae6cf92ad2caaabcf8520d50bcee44271d9c138d"
+    },
+    {
+      "path": "cinema-coordinator/pom.xml",
+      "originalSha256": "ffe0148865efe476c61f3e60e1ba3609dce00137f7f637990769a0c28bfdc07f"
+    }
+  ],
+  "limits": "Only scoped internal authorization bridge, dependency bump and compatibility acceptance test updated. No business changes."
+}

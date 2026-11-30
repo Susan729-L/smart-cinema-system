@@ -1,0 +1,5 @@
+FROM eclipse-temurin:17.0.20.1_1-jre
+WORKDIR /app
+ADD https://github.com/alibaba/Sentinel/releases/download/1.8.8/sentinel-dashboard-1.8.8.jar /app/sentinel-dashboard.jar
+EXPOSE 8858
+ENTRYPOINT ["sh", "-c", "exec java -Xms128m -Xmx256m -Dserver.port=8858 -Dsentinel.dashboard.auth.username=$SENTINEL_USERNAME -Dsentinel.dashboard.auth.password=$SENTINEL_PASSWORD -jar /app/sentinel-dashboard.jar"]

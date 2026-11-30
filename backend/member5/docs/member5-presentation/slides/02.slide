@@ -1,0 +1,33 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: 0, display: 'flex', flexDirection: 'column' }}>
+  <Box style={{ height: 56, background: '#1E4FA8', padding: '12px 40px', display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 30, color: '#FFFFFF', fontWeight: 'bold' }}>任务边界：做什么、不做什么</Text>
+    <Text style={{ fontSize: 16, color: '#E8EFF8' }}>成员5 · 李佳颖</Text>
+  </Box>
+  <Box style={{ height: 16, background: '#FFFFFF' }}></Box>
+  <Box style={{ height: 540, padding: '24px 40px', background: '#FFFFFF', display: 'flex', flexDirection: 'column' }}>
+
+    <Box style={{ flexDirection: 'row', height: 492, gap: 24 }}>
+      <Box style={{ width: 340, background: '#0F2749', padding: '28px 24px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 48, color: '#FFFFFF', fontWeight: 'bold', lineHeight: 1.2 }}>3 项交付</Text>
+        <Text style={{ fontSize: 22, color: '#E8EFF8', lineHeight: 1.6, marginTop: 24 }}>检票权限</Text>
+        <Text style={{ fontSize: 22, color: '#E8EFF8', lineHeight: 1.6 }}>一次性核销</Text>
+        <Text style={{ fontSize: 22, color: '#E8EFF8', lineHeight: 1.6 }}>检索与监控</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#F2F6FC', padding: '28px 32px', display: 'flex', flexDirection: 'column', gap: 18 }}>
+        <Text style={{ fontSize: 26, color: '#0F2749', fontWeight: 'bold' }}>负责</Text>
+        <Text style={{ fontSize: 22, color: '#1F2937', lineHeight: 1.6 }}>Shiro 独立检票端；票券核销；ES 历史检索；Prometheus 指标埋点。</Text>
+        <Text style={{ fontSize: 26, color: '#0F2749', fontWeight: 'bold', marginTop: 12 }}>不负责</Text>
+        <Text style={{ fontSize: 22, color: '#1F2937', lineHeight: 1.6 }}>不改订单/座位/支付逻辑（成员4）；不做前端页面（成员1）；不把 Shiro 挂到主业务 API（成员2）。</Text>
+        <Box style={{ height: 64, background: '#FFFFFF', border: '2px solid #D8E2F0', padding: '14px 18px', marginTop: 8 }}>
+          <Text style={{ fontSize: 22, color: '#1E4FA8', fontWeight: 'bold' }}>结论：边界清楚，避免两套鉴权叠加。</Text>
+        </Box>
+      </Box>
+    </Box>
+
+  </Box>
+  <Box style={{ height: 12, background: '#FFFFFF' }}></Box>
+  <Box style={{ height: 24, padding: '0px 40px', display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+    <Text style={{ fontSize: 14, color: '#8B97A8' }}>智慧影院 · 检票与搜索</Text>
+    <Text style={{ fontSize: 14, color: '#1E4FA8' }}>2/8</Text>
+  </Box>
+</Slide>

@@ -1,0 +1,115 @@
+成员二最终整合交接说明：1.2.0（按成员三、成员五交付补齐）
+日期：2026-11-30
+
+一、本次交付用哪份
+使用1.2.0，不要再把旧1.0.0/1.1.0源码混入同一次构建。
+原发出ZIP和收到的成员三/五原包均保留。
+最终组合目录包括：
+member2/              本人认证、安全、日志、测试及说明
+member3-compatible/   以成员三原包生成的可审查安全兼容副本
+00-START-HERE.txt      本说明
+SHA256SUMS.txt         交付文件完整性校验
+
+如果只更新成员二，可发member2-team-handoff-v1.2.0.zip；
+若成员六希望直接使用本次已验证的二/三组合，发member2-member3-integration-v1.2.0.zip。
+两个包中的member2相同；组合包另附成员三兼容副本。无需两份都重复合并。
+成员五仍使用她的原交付，按上一轮共享账号与日志边界接入。
+
+二、本次具体修复
+1. 放行明确的公开GET：影院、影厅、物理座位布局和场次详情；不放开写操作或所有/api。
+2. CORS允许X-Operation-Id、If-Match，并暴露X-Operation-Id、X-Schedule-Instance、X-Trace-Id。
+3. 内部/internal/**使用独立安全链，不再误把成员三的服务随机凭据解析成JWT。
+4. 显式桥接成员三前置InternalAccessFilter已确认的ORDERS/CHECKIN/COORDINATOR枚举身份。
+   没有桥接就拒绝；不接受用户/ADMIN JWT；不接受客户端伪造header；不接受LEGACY/开发身份。
+5. 排期可选cinema-security、消费者与协调器可选cinema-observability统一升级1.2.0。
+6. 更新成员三原兼容测试：从“断言旧规则阻塞”改为实际验证公开路径、CORS、管理员与服务scope互不越权。
+7. 保留成员五上轮要求的CHECKER初始化、BCrypt12、共享表和独立Shiro会话边界。
+
+三、先构建再启动，两个profile别混淆
+在最终组合目录执行：
+  mvn -f member2/pom.xml clean install
+  mvn -f member3-compatible/pom.xml -Pmember2-compat clean verify
+
+排期运行还要加：
+  --spring.profiles.active=member2-compat
+前一个是Maven编译开关，后一个是Spring运行配置，两者都要有。
+不是仅在配置里写个profile，就自动安装了依赖。
+
+只有原成员三源码时，可以生成新副本：
+  python member2/scripts/prepare-member3-integration.py --source <原member3目录> --output <不存在的新目录>
+脚本拒绝覆盖已有目录，不改变原交付，来源哈希保存于evidence。
+现成组合副本已经应用此操作，无需再次运行脚本。
+
+四、集成人务必处理的三个配置差异
+1. 认证与排期默认都8081，建议认证8081、排期8083、检票8082/18082。
+   认证变量SERVER_PORT；排期变量SCHEDULE_PORT；为各服务分别设置。
+2. 认证/检票用DB_USERNAME；排期用DB_USER。不能用同一份变量名不做映射。
+3. 认证与检票必须共用cinema_user真实库；排期cinema_schedule库按其schema部署，不能乱覆盖。
+   两个dev H2同名表不是共享数据库。
+
+版本：成员二保留Boot3.3.5；成员三保留Boot3.2.9/Cloud2023.0.3/Alibaba2023.0.3.4。
+本次按原版本实际验证，不强行统一父POM，不代表任意Boot版本都保证兼容。
+
+五、服务内部凭据和JWT要分开
+认证与主业务验签端JWT_SECRET、JWT_ISSUER、JWT_AUDIENCE保持一致。
+排期接收三种不同的至少32字符随机凭据：
+  SCHEDULE_ORDER_BEARER_TOKEN        订单：GET内部场次和物理座位
+  SCHEDULE_CHECKIN_BEARER_TOKEN      检票：仅GET内部场次
+  SCHEDULE_COORDINATOR_BEARER_TOKEN  协调器：pending/操作进度和POST retry
+设置SCHEDULE_SERVICE_BEARER_TOKEN为空，SCHEDULE_ALLOW_LEGACY_WITH_SCOPED=false。
+三个凭据不能相同，不能是用户JWT，也不能直接复用JWT_SECRET。
+仅分发给相应后台调用方，不能发给前端。调用端读取什么变量须与成员三实际客户端配置匹配。
+保持CINEMA_ADMIN_DEVELOPMENT_ENABLED=false。
+模板：integration/member3.env.example；完整操作：docs/MEMBER3-ALIGNMENT.md。
+
+六、路由怎么组合
+/api/auth/** → 认证服务
+/api/movies、/api/cinemas、/api/halls、/api/showtimes及相关/api/admin/** → 排期
+订单路径 → 成员四后台
+/ticket-admin/api/** → 独立Shiro检票服务
+/internal/** → 集群内部，禁止公网入口代理
+检票18082管理端口 → 仅授权监控网络
+
+前端登录主业务用JSON，拿JWT后带Authorization Bearer。
+检票登录用表单POST /ticket-admin/api/login，后续携带Shiro会话cookie，不能用JWT代替。
+主业务Security仍拒绝/ticket-admin/**，因此一定要转到正确服务。
+成员三业务code为数字，成员二安全code为字符串。前端按HTTP状态并结合message/traceId处理，不假设code同类型。
+排期202表示受理中，不是退款/取消全部成功，必须保存operationId查询进度。
+
+七、成员五上一轮要求继续有效
+真实库执行member2/auth-service/src/main/resources/db/schema.sql。
+设置DB_URL/DB_USERNAME/DB_PASSWORD/JWT_SECRET后，在member2运行：
+  ./scripts/start-with-checker-bootstrap.ps1
+隐藏输入checker01密码；首次CREATED，再次EXISTS_UNCHANGED不改旧密码。
+同名USER/ADMIN或禁用账号会报错，不自动升权或启用。
+核对integration/verify-shared-accounts.sql，初始化后关闭开关。
+检票端用同一MySQL账号表。真实环境不启用dev。
+
+成员五当前自带同名TraceFilter、日志XML和filter注册；保留她的副本时不要再加公共日志JAR。
+若换成公共cinema-observability，先由五移除同名类/重复注册/重复资源。
+成员三自己的trace fallback已识别成员二上下文，可保留，不同于五的同名副本冲突。
+
+八、仍需其他人完成的业务，不要当成本版已做完
+成员四：真实订单、事务、座位占用、防超卖、支付、退款、outbox及MQ幂等；与三/五对齐协议。
+成员五：内部搜索当前没有强制userId过滤，不能把全量结果直接转发给普通用户。
+本版没有新增不安全的/api/search/orders代理；需要先统一owner字段，再由后台可信身份强制过滤。
+成员六：真实MySQL、Nacos、Sentinel、ZooKeeper、全链路、网络隔离、多副本和截图验收。
+成员一：前端操作ID/版本请求头、两套登录、实际路由、HTTP和业务status提示。
+成员二：本版安全/日志兼容和相关测试，继续协助联调。
+
+九、测试证据怎么读
+本轮实际：成员二35通过/3项真实订单测试跳过；成员三73项全部通过（含8项新兼容验收）；
+认证HTTP18项通过；初始化7项通过；两服务真实HTTP22项通过。失败均为0。
+member2/evidence/TEST-REPORT.html：成员二本地JUnit，含成员五原始provider兼容测试。
+member2/evidence/http-smoke.json：真实认证JAR检查。
+member2/evidence/checker-bootstrap-smoke.json：三次启动验证初始化与不改密码。
+member2/evidence/member3-integration-tests.json：本轮成员三实际全模块测试汇总。
+member2/evidence/member3-http-smoke.json：本轮两个真实JAR、真实认证JWT跨服务HTTP验证。
+member2/evidence/member3-surefire/：本轮原始报告；build.log为构建记录。
+成员三原有docs/evidence是对方提供的历史记录，不冒充本次执行结果。
+本轮H2/关闭Nacos的兼容验证不等于真实MySQL/治理平台/正式订单/Shiro系统级验收。
+未收到成员四真实模块，3项真实订单测试保留跳过。
+
+十、结论用这句话对组员说明
+“成员二已按成员三与五交付完成1.2.0整合补充，修正排期公开路径、CORS和服务身份共存。
+请用新组合目录构建，依照证据核对本地验证；真实业务和治理平台全链路继续由全组环境验收。”

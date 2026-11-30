@@ -1,0 +1,17 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: 0, display: 'flex', flexDirection: 'column' }}>
+  <Box style={{ height: 120, background: '#1E4FA8', padding: '30px 60px', display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 26, color: '#FFFFFF', fontWeight: 'bold' }}>智慧影院高并发订票与检票系统</Text>
+    <Text style={{ fontSize: 16, color: '#E8EFF8' }}>课程设计 · 小组分工答辩</Text>
+  </Box>
+  <Box style={{ height: 470, padding: '70px 80px 30px 80px', background: '#FFFFFF', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+    <Text style={{ fontSize: 76, color: '#0F2749', fontWeight: 'bold', lineHeight: 1.15 }}>成员5</Text>
+    <Text style={{ fontSize: 56, color: '#1F2937', fontWeight: 'bold', lineHeight: 1.25 }}>检票与搜索模块</Text>
+    <Box style={{ height: 6, width: 180, background: '#3B6FC4', marginTop: 28 }}></Box>
+    <Text style={{ fontSize: 28, color: '#5B6B80', lineHeight: 1.6, marginTop: 24 }}>Shiro · Elasticsearch · Prometheus</Text>
+    <Text style={{ fontSize: 20, color: '#8B97A8', lineHeight: 1.6, marginTop: 18 }}>独立权限 · 一次性核销 · 历史检索 · 运行指标</Text>
+  </Box>
+  <Box style={{ height: 130, background: '#F2F6FC', padding: '40px 60px', display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+    <Text style={{ fontSize: 22, color: '#0F2749', fontWeight: 'bold' }}>汇报人：李佳颖</Text>
+    <Text style={{ fontSize: 18, color: '#5B6B80' }}>2026-11-29</Text>
+  </Box>
+</Slide>
