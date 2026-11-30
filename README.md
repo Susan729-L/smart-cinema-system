@@ -4,7 +4,7 @@
 
 | 路径 | 负责人 | 内容 |
 | --- | --- | --- |
-| frontend/ | 成员1 | Uni-app、ECharts、Nginx |
+| frontend/ | 成员1 吕美玲 | Uni-app、ECharts、Nginx |
 | backend/member2/ | 成员2 卢钰钰 | Spring Security、JUnit、Logback；认证和公共模块 |
 | backend/member3/ | 成员3 蒋佳倩 | 排期、Nacos、Sentinel、ZooKeeper；已应用1.2.0安全桥 |
 | backend/member4/ | 成员4 代光金 | 真实订单、Redis、RabbitMQ、读写分离，待提交 |
