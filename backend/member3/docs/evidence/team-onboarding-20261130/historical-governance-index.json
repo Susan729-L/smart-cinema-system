@@ -1,0 +1,56 @@
+{
+  "status": "HISTORICAL_PASS",
+  "date": "2026-11-29",
+  "environment": "Original member3 standalone / real isolated MySQL and Docker Nacos/Sentinel/ZooKeeper / explicit HTTP order MOCK",
+  "records": [
+    {
+      "file": "final-business.json",
+      "sha256": "1eab53f68676a575c019b95fc28c64427e52ce29f4446558625ece229cd7082c",
+      "status": "PASS",
+      "sourceUrl": "https://github.com/jiaqianjiaqianjiang-svg/smart-cinema-system/blob/441ccddaecfc553a91588fc5647e62459ede7471/docs/evidence/member3-final-20261129/final-business.json"
+    },
+    {
+      "file": "nacos-175512.json",
+      "sha256": "68ae75f9d7a4ae8d722f37c26fc7da7f5b8a346e52ffc52863496e08fcdfb103",
+      "status": "PASS",
+      "sourceUrl": "https://github.com/jiaqianjiaqianjiang-svg/smart-cinema-system/blob/441ccddaecfc553a91588fc5647e62459ede7471/docs/evidence/member3-final-20261129/nacos-175512.json"
+    },
+    {
+      "file": "circuit-175529.json",
+      "sha256": "2173540d741e01249b2bccaac50b9f8cafedca15bfcf6cd048eb061993b12e41",
+      "status": "PASS",
+      "sourceUrl": "https://github.com/jiaqianjiaqianjiang-svg/smart-cinema-system/blob/441ccddaecfc553a91588fc5647e62459ede7471/docs/evidence/member3-final-20261129/circuit-175529.json"
+    },
+    {
+      "file": "dashboard-175526.json",
+      "sha256": "602f5d27ac25fc4b7718d3384cfb714d60ee773f93d508545eeb406d82d64096",
+      "status": "PASS",
+      "sourceUrl": "https://github.com/jiaqianjiaqianjiang-svg/smart-cinema-system/blob/441ccddaecfc553a91588fc5647e62459ede7471/docs/evidence/member3-final-20261129/dashboard-175526.json"
+    },
+    {
+      "file": "mock-175618.json",
+      "sha256": "3e2a1e74133c692cb4f343dc3808b23c54232274efb698a5ea6c4ad486b4b087",
+      "status": "PASS",
+      "sourceUrl": "https://github.com/jiaqianjiaqianjiang-svg/smart-cinema-system/blob/441ccddaecfc553a91588fc5647e62459ede7471/docs/evidence/member3-final-20261129/mock-175618.json"
+    },
+    {
+      "file": "compensation-trace.json",
+      "sha256": "a9f6370eb52673768802559aa0911514fe47bf44cb0862fdda6a535deb7ba93d",
+      "status": "PASS",
+      "sourceUrl": "https://github.com/jiaqianjiaqianjiang-svg/smart-cinema-system/blob/441ccddaecfc553a91588fc5647e62459ede7471/docs/evidence/member3-final-20261129/compensation-trace.json"
+    },
+    {
+      "file": "migration-repeat.json",
+      "sha256": "5f9854cdfb880c801964cef96c5694e06f911986e58d16f2ff6c6a68ed0862b6",
+      "status": "PASS",
+      "sourceUrl": "https://github.com/jiaqianjiaqianjiang-svg/smart-cinema-system/blob/441ccddaecfc553a91588fc5647e62459ede7471/docs/evidence/member3-final-20261129/migration-repeat.json"
+    },
+    {
+      "file": "zip-acceptance.json",
+      "sha256": "0d978af456545a0c538f914d6116fe91496eac1db2be46c843d311c1b1dd5c0a",
+      "status": "PASS",
+      "sourceUrl": "https://github.com/jiaqianjiaqianjiang-svg/smart-cinema-system/blob/441ccddaecfc553a91588fc5647e62459ede7471/docs/evidence/member3-final-20261129/zip-acceptance.json"
+    }
+  ],
+  "limits": "Historical unchanged member3 business/governance evidence. Not a new test of 1.2.0 security with Docker, not real orders/refunds. No raw logs copied."
+}

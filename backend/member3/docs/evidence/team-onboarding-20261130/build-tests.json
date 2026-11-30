@@ -1,0 +1,170 @@
+{
+  "date": "2026-11-30 Asia/Shanghai",
+  "status": "PASS",
+  "environment": "Java17 / Maven3.9.11; member2 Boot3.3.5 v1.2.0; member3 Boot3.2.9/Cloud2023.0.3/Alibaba2023.0.3.4; H2, MockMvc, local HTTP, Curator TestingServer",
+  "commands": [
+    "mvn -f backend/member2/pom.xml clean install",
+    "mvn -f backend/member3/pom.xml -Pmember2-compat clean verify"
+  ],
+  "member2Prerequisite": {
+    "suites": [
+      {
+        "suite": "edu.cinema.auth.ExternalBusinessTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 3
+      },
+      {
+        "suite": "edu.cinema.auth.LoggingTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "edu.cinema.auth.Member5AccountCompatibilityTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "edu.cinema.auth.SecurityIntegrationTest",
+        "tests": 23,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "totals": {
+      "tests": 38,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 3
+    }
+  },
+  "member3": {
+    "suites": [
+      {
+        "suite": "cn.jjq.cinema.consumer.CallCircuitTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "cn.jjq.cinema.consumer.ConsumerFailureTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "cn.jjq.cinema.consumer.TracePropagationTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "cn.jjq.cinema.coordinator.CancellationCompensatorTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "cn.jjq.cinema.coordinator.CoordinatorReadinessTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "cn.jjq.cinema.coordinator.LeaderCoordinatorTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "cn.jjq.cinema.coordinator.Round2CoordinatorTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "cn.jjq.cinema.coordinator.Round3MockTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "cn.jjq.cinema.coordinator.TaskTraceTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "cn.jjq.cinema.schedule.api.ServiceIdentityTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "cn.jjq.cinema.schedule.FinalBusinessTest",
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "cn.jjq.cinema.schedule.LocalTransactionRetryTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "cn.jjq.cinema.schedule.Member2ActualCompatibilityTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "cn.jjq.cinema.schedule.OrderTraceTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "cn.jjq.cinema.schedule.Round3BusinessTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "cn.jjq.cinema.schedule.ScheduleServiceTest",
+        "tests": 15,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "totals": {
+      "tests": 73,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "limits": "Not a fresh MySQL/Docker/Nacos/Sentinel Dashboard/real-order deployment validation; raw logs private and not committed"
+}

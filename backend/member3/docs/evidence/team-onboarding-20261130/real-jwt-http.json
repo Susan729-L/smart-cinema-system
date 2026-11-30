@@ -1,0 +1,163 @@
+{
+  "timestamp": "2026-11-30T20:29:57.937419+08:00",
+  "result": "PASS",
+  "checks": [
+    {
+      "service": "auth",
+      "method": "GET",
+      "path": "/actuator/health",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "service": "auth",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "service": "auth",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "service": "schedule",
+      "method": "GET",
+      "path": "/actuator/health",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "service": "schedule",
+      "method": "GET",
+      "path": "/api/movies",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "service": "schedule",
+      "method": "GET",
+      "path": "/api/cinemas",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "service": "schedule",
+      "method": "GET",
+      "path": "/api/halls",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "service": "schedule",
+      "method": "GET",
+      "path": "/api/halls/1/seats",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "service": "schedule",
+      "method": "GET",
+      "path": "/api/showtimes/999999",
+      "status": 404,
+      "result": "PASS"
+    },
+    {
+      "service": "schedule",
+      "method": "GET",
+      "path": "/api/admin/movies",
+      "status": 401,
+      "result": "PASS"
+    },
+    {
+      "service": "schedule",
+      "method": "GET",
+      "path": "/api/admin/movies",
+      "status": 403,
+      "result": "PASS"
+    },
+    {
+      "service": "schedule",
+      "method": "GET",
+      "path": "/api/admin/movies",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "service": "schedule",
+      "method": "OPTIONS",
+      "path": "/api/admin/showtimes/1",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "service": "schedule",
+      "method": "GET",
+      "path": "/internal/showtimes/1",
+      "status": 401,
+      "result": "PASS"
+    },
+    {
+      "service": "schedule",
+      "method": "GET",
+      "path": "/internal/showtimes/1",
+      "status": 401,
+      "result": "PASS"
+    },
+    {
+      "service": "schedule",
+      "method": "GET",
+      "path": "/internal/cancellations/pending",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "service": "schedule",
+      "method": "GET",
+      "path": "/internal/halls/1/seats",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "service": "schedule",
+      "method": "GET",
+      "path": "/internal/halls/1/seats",
+      "status": 403,
+      "result": "PASS"
+    },
+    {
+      "service": "schedule",
+      "method": "GET",
+      "path": "/internal/showtimes/999999",
+      "status": 404,
+      "result": "PASS"
+    },
+    {
+      "service": "schedule",
+      "method": "GET",
+      "path": "/internal/showtimes/1",
+      "status": 403,
+      "result": "PASS"
+    },
+    {
+      "service": "schedule",
+      "method": "GET",
+      "path": "/internal/cancellations/pending",
+      "status": 401,
+      "result": "PASS"
+    },
+    {
+      "service": "schedule",
+      "method": "GET",
+      "path": "/api/admin/movies",
+      "status": 401,
+      "result": "PASS"
+    }
+  ],
+  "setup": "Actual auth-service1.2.0 Boot3.3.5 and actual member3 schedule Boot3.2.9 with reviewed overlay; TCP HTTP; H2; Nacos disabled",
+  "sensitiveLogCheck": "PASS",
+  "limits": "No MySQL/Nacos/Sentinel-console/ZooKeeper/real order or Shiro/ES/MQ integration verified here"
+}

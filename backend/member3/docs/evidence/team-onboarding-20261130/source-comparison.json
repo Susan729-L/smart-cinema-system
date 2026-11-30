@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "teamBase": "4fb03736aedbd46e1bd748ed3c163633585361fb",
+  "personalSourceCommit": "441ccddaecfc553a91588fc5647e62459ede7471",
+  "originalDeliverySha256": "70d6a3e3222959eb8fdc4cb16be8ff5daf1aafbbcc7466fb61df011554e49a62",
+  "normalization": "CRLF -> LF only",
+  "identicalCommonFiles": 119,
+  "preexistingTeamChangesPreserved": [
+    "README.md",
+    "cinema-consumer-demo/pom.xml",
+    "cinema-coordinator/pom.xml",
+    "cinema-schedule-service/pom.xml",
+    "cinema-schedule-service/src/member2-compat-test/java/cn/jjq/cinema/schedule/Member2ActualCompatibilityTest.java"
+  ],
+  "preexistingTeamAddedFilePreserved": [
+    "cinema-schedule-service/src/member2-compat/java/cn/jjq/cinema/schedule/member2compat/Member2InternalServiceAccess.java"
+  ],
+  "sourceBusinessCodeIndependentTestsAndSqlAlreadyImported": true,
+  "noWholeDirectoryOverwrite": true,
+  "peerSourceChanges": false,
+  "oldZipManifestNotReintroduced": true,
+  "note": "Pre-change comparison; historical result files intentionally not bulk copied as current validation"
+}

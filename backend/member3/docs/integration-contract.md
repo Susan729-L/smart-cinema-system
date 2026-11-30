@@ -1,3 +1,5 @@
+> 2026-11-30小组副本说明：本文保留2026-11-29个人交付历史。当前已使用成员2公共组件1.2.0修复原公开GET/CORS/内部身份阻塞，见[当前接入说明](member3/小组接入说明-20261130.md)及本轮测试JSON；历史1.0.0阻塞不是当前结论，真实订单和最终全链路仍待对应成员。
+
 > 第四阶段公共工程说明（2026-11-28）：当前模块位于 `backend/`，构建使用 `mvn clean verify`；初始化脚本为 `database/init/01-schedule.sql`，Dockerfile位于 `deploy/docker/`。第三轮历史验收结论保留，实际新工程验证见 [test-record.md](https://github.com/jiaqianjiaqianjiang-svg/smart-cinema-system/blob/feat/jjq-schedule/docs/test-record.md)，协作入口见 [development-guide.md](https://github.com/jiaqianjiaqianjiang-svg/smart-cinema-system/blob/feat/jjq-schedule/docs/development-guide.md)。正式订单/认证/检票尚未集成。
 
 # 小组内部接口契约 v1（第三轮暂定版）
