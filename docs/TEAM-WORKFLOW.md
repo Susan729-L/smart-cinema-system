@@ -11,7 +11,7 @@
 安装Git、Java17、Maven3.9+；登录GitHub并接受邀请，复制本仓库Code中的HTTPS地址执行：
 
 ```powershell
-git clone <仓库HTTPS地址>
+git clone https://github.com/Susan729-L/smart-cinema-system.git
 cd smart-cinema-system
 git switch -c feat/member1-frontend # 改为你自己的分支
 ```

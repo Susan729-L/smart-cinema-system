@@ -1,6 +1,7 @@
 小组GitHub协作通知
 
-仓库名：smart-cinema-system（私有）。具体链接以创建成功后拥有者发送的链接为准。
+仓库： https://github.com/Susan729-L/smart-cinema-system （私有）
+仓库拥有者的协作者邀请入口： https://github.com/Susan729-L/smart-cinema-system/settings/access
 
 第一步：请每个人把GitHub用户名发给成员2。仓库拥有者在Settings → Collaborators添加，收到邀请后点接受。
 仅有仓库链接不能自动加入私有仓库，也不能替代邀请。
