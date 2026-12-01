@@ -91,7 +91,7 @@ public class CinemaSecurityAutoConfiguration {
                 .requestMatchers("/ticket-admin/**", "/actuator/**").denyAll()
                 .requestMatchers("/api/admin/**", "/api/statistics/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.POST, "/api/orders", "/api/orders/*/simulate-payment", "/api/orders/*/cancel").hasRole("USER")
-                .requestMatchers(HttpMethod.GET, "/api/orders/*", "/api/search/orders").hasAnyRole("USER", "ADMIN")
+                .requestMatchers(HttpMethod.GET, "/api/orders", "/api/orders/*", "/api/search/orders").hasAnyRole("USER", "ADMIN")
                 .requestMatchers(HttpMethod.GET, "/api/auth/me").authenticated()
                 .anyRequest().denyAll())
             .exceptionHandling(e -> e

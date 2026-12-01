@@ -1,5 +1,7 @@
 # 接口与身份契约（供全组确认合并）
 
+2026-12-01订单列表补充：`GET /api/orders?limit=50&offset=0`现允许USER/ADMIN，匿名401、CHECKER403。成员四cb913ce实现顶层JSON数组，USER按凭证userId强制本人过滤，ADMIN可查全量；limit限制1–200、offset最小0。此处角色放行不替代服务层过滤，客户端不能指定可信owner。仅扩展GET，不开放同路径PUT/DELETE，也不改变POST仅USER的规则。
+
 1.2.0补充：公开GET增加 /api/cinemas、/api/halls、/api/halls/{id}/seats、/api/showtimes/{id}；CORS允许X-Operation-Id/If-Match并暴露操作和实例头。/internal/**使用独立安全链，仅可信InternalServiceAccess桥放行已由业务前置filter验证的服务身份；无桥默认拒绝，不接受USER/ADMIN JWT。成员三具体桥接与scope见MEMBER3-ALIGNMENT.md。
 
 ## 通用约定
