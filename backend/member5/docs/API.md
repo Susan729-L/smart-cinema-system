@@ -1,5 +1,7 @@
 # 成员5 API 清单
 
+2026-12-01更新：新增POST `/ticket-admin/api/logout`退出Shiro会话，返回`{"authenticated":false}`。每次POST login会验证所提交密码并替换旧会话；错误凭据/无检票角色401 JSON，缺参400。仅CHECKER/ADMIN登录，普通USER不能作为检票员登录。保护接口匿名访问仍302，检票业务状态仍HTTP200+status，未改变。
+
 ## 检票管理端（Shiro 会话，端口 8082）
 
 | 方法 | 路径 | 权限 | 请求 | 成功响应 |
@@ -21,22 +23,44 @@
 
 系统异常返回 5xx；参数校验失败返回 400。
 
-### 示例
+### 登录 / 核销请求示例（真实探测，2026-12-01）
 
 ```bash
-# 登录（dev 默认账号）
-curl -c cookies.txt -X POST 'http://localhost:8082/ticket-admin/api/login' \
-  -d 'username=checker01&password=CinemaDemo123!'
+BASE=http://localhost:8082
 
-# 核销
-curl -b cookies.txt -X POST 'http://localhost:8082/ticket-admin/api/checkin' \
+# 1) 登录：表单参数，保存会话 Cookie
+curl -c cookies.txt -X POST "$BASE/ticket-admin/api/login" \
+  -H 'Content-Type: application/x-www-form-urlencoded' \
+  -d 'username=checker01&password=CinemaDemo123!'
+# -> HTTP 200，响应体：
+# {"authenticated":true,"username":"checker01","roles":["CHECKER"],
+#  "permissions":["checkin:verify","search:history"]}
+# 并下发 Set-Cookie: JSESSIONID=...; Path=/; HttpOnly
+
+# 2) 核销（带 JSESSIONID）
+curl -b cookies.txt -X POST "$BASE/ticket-admin/api/checkin" \
+  -H 'Content-Type: application/json' \
+  -d '{"ticketCode":"TKT-DEMO-0001","showtimeId":9}'
+# -> HTTP 200 {"status":"SUCCESS","message":"检票成功","ticketCode":"TKT-DEMO-0001",
+#             "checkinNo":"CK...","checkedAt":"..."}
+
+# 3) 重复核销：HTTP 200 + status=ALREADY_CHECKED_IN（幂等，不是错误码）
+curl -b cookies.txt -X POST "$BASE/ticket-admin/api/checkin" \
   -H 'Content-Type: application/json' \
   -d '{"ticketCode":"TKT-DEMO-0001","showtimeId":9}'
 
-# 重复核销：返回 status=ALREADY_CHECKED_IN
-# 历史检索
-curl -b cookies.txt 'http://localhost:8082/ticket-admin/api/search?keyword=TKT-DEMO-0001&checkedIn=true'
+# 4) 历史检索
+curl -b cookies.txt "$BASE/ticket-admin/api/search?keyword=TKT-DEMO-0001&checkedIn=true"
+# -> HTTP 200 {"total":0,"hits":[],"tookMillis":0,"indexMayLag":true}
 ```
+
+### 会话使用方式（Shiro Session，非 JWT）
+
+- **Cookie**：登录成功后服务端下发 `JSESSIONID`（`Path=/`、`HttpOnly`）；后续所有 `/ticket-admin/api/**`（除 login/denied）必须携带它。curl 用 `-b cookies.txt`；浏览器 fetch 用 `credentials: 'include'`（同源），跨域需后端允许 `Access-Control-Allow-Credentials: true` 且 `Allow-Origin` 不为 `*`。
+- **未登录访问**：受保护接口返回 **HTTP 302**，Location = `/ticket-admin/api/login;jsessionid=...`（真实探测）。AJAX 需拦截 302 跳登录页，不要按 401 处理。
+- **权限**：`CHECKER` = `checkin:verify` + `search:history`；`ADMIN` 再加 `metrics:read`；`USER` 无检票权限。过滤器与 Controller 双重校验。
+- **退出**：当前无独立 logout 端点；前端清理会话即可，服务端随容器会话超时失效。
+- **不要混用**：主业务 JWT 不要发到 `/ticket-admin/**`，JSESSIONID 不要发到主业务 `/api/**`。
 
 ## 集群内部端点（端口 8082，仅内网）
 

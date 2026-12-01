@@ -1,0 +1,138 @@
+{
+  "timestamp": "2026-12-01T18:51:18.693746+08:00",
+  "result": "PASS",
+  "checks": [
+    {
+      "method": "GET",
+      "path": "/ticket-admin/api/search",
+      "expected": 302,
+      "actual": 302,
+      "result": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/ticket-admin/api/login",
+      "expected": 401,
+      "actual": 401,
+      "result": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/ticket-admin/api/login",
+      "expected": 400,
+      "actual": 400,
+      "result": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/ticket-admin/api/login",
+      "expected": 200,
+      "actual": 200,
+      "result": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/ticket-admin/api/search",
+      "expected": 200,
+      "actual": 200,
+      "result": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/ticket-admin/api/login",
+      "expected": 401,
+      "actual": 401,
+      "result": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/ticket-admin/api/search",
+      "expected": 302,
+      "actual": 302,
+      "result": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/ticket-admin/api/login",
+      "expected": 200,
+      "actual": 200,
+      "result": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/ticket-admin/api/checkin",
+      "expected": 200,
+      "actual": 200,
+      "result": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/ticket-admin/api/checkin",
+      "expected": 200,
+      "actual": 200,
+      "result": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/ticket-admin/api/logout",
+      "expected": 200,
+      "actual": 200,
+      "result": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/ticket-admin/api/search",
+      "expected": 302,
+      "actual": 302,
+      "result": "PASS"
+    }
+  ],
+  "sensitiveLogCheck": "PASS",
+  "scope": "Actual packaged JAR/Shiro/session cookie/transactional H2 checkin; ES unavailable fallback; no real MySQL/ES/Rabbit or browser/proxy verification",
+  "junitSuites": [
+    {
+      "name": "edu.cinema.checkin.service.CheckinAuthenticationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "edu.cinema.checkin.service.CheckinConcurrencyTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "edu.cinema.checkin.service.CheckinServiceTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "edu.cinema.checkin.service.ExternalBusinessTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    {
+      "name": "edu.cinema.checkin.service.OutboxRelayTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "edu.cinema.checkin.service.SearchCompatibilityTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "passed": 20,
+  "skipped": 1
+}

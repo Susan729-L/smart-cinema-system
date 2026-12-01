@@ -13,6 +13,10 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.util.Map;
+import org.springframework.amqp.rabbit.connection.CorrelationData;
+import java.util.concurrent.TimeUnit;
 
 /**
  * 兜底 outbox 发布器：默认关闭。
@@ -28,13 +32,15 @@ public class OutboxRelayPublisher {
     private final OutboxEventRepository repository;
     private final RabbitTemplate rabbit;
     private final String exchange;
+    private final ObjectMapper mapper;
 
     public OutboxRelayPublisher(OutboxEventRepository repository,
                                 RabbitTemplate rabbit,
-                                @Value("${cinema.mq.exchange:cinema.topic}") String exchange) {
+                                @Value("${cinema.mq.exchange:cinema.topic}") String exchange, ObjectMapper mapper) {
         this.repository = repository;
         this.rabbit = rabbit;
         this.exchange = exchange;
+        this.mapper = mapper;
     }
 
     @Scheduled(fixedDelayString = "${cinema.checkin.outbox-relay.delay-ms:2000}")
@@ -42,13 +48,30 @@ public class OutboxRelayPublisher {
     public void publishPending() {
         List<OutboxEvent> events = repository.findByStatusOrderByCreatedAtAsc("PENDING");
         for (OutboxEvent event : events) {
-            rabbit.convertAndSend(exchange, routingKey(event.eventType), event.payload, message -> {
+            // Relay only this service's own event; unified order publisher owns order events.
+            if (!"TICKET_CHECKED_IN".equals(event.eventType)) continue;
+            try {
+            String body = mapper.writeValueAsString(Map.of("eventId",event.eventId,"eventType",event.eventType,
+                    "aggregateId",event.aggregateId,"payload",mapper.readTree(event.payload)));
+            CorrelationData confirmation = new CorrelationData(event.eventId);
+            rabbit.setMandatory(true);
+            rabbit.convertAndSend(exchange, routingKey(event.eventType), body, message -> {
                 message.getMessageProperties().setMessageId(event.eventId);
+                message.getMessageProperties().setContentType("application/json");
+                message.getMessageProperties().setDeliveryMode(org.springframework.amqp.core.MessageDeliveryMode.PERSISTENT);
                 return message;
-            });
+            }, confirmation);
+            var confirm = confirmation.getFuture().get(5,TimeUnit.SECONDS);
+            if (!confirm.isAck() || confirmation.getReturned() != null)
+                throw new IllegalStateException("Event publish not confirmed or unroutable");
             event.status = "SENT";
             event.sentAt = LocalDateTime.now();
             log.info("outbox.published eventId={} type={}", event.eventId, event.eventType);
+            } catch (Exception failure) {
+                // Leave original row PENDING. A later scan may safely publish the same business id again.
+                log.warn("outbox.pending eventId={} reason={}",event.eventId,failure.getClass().getSimpleName());
+                if (failure instanceof InterruptedException) { Thread.currentThread().interrupt();return; }
+            }
         }
     }
 

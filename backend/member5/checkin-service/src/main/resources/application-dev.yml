@@ -23,6 +23,7 @@ management:
     # 演示环境无真实 RabbitMQ，关闭其 health indicator 以免整体健康状态被判定 DOWN
     rabbit:
       enabled: false
+spring.rabbitmq.listener.simple.auto-startup: false
 cinema:
   checkin:
     # 演示环境没有外部 RabbitMQ，关闭 outbox 转发避免无意义的重连日志
