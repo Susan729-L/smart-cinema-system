@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-01 Asia/Shanghai",
+  "result": "PASS",
+  "reviewedBranches": {
+    "main": "4fb0373",
+    "member1": "f22fab2",
+    "member3": "95c5777",
+    "member6": "d2a718c"
+  },
+  "productionVersion": "1.2.0",
+  "productionCodeChanged": false,
+  "suites": [
+    {
+      "name": "edu.cinema.auth.ExternalBusinessTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 3
+    },
+    {
+      "name": "edu.cinema.auth.FrontendOriginCompatibilityTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "edu.cinema.auth.LoggingTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "edu.cinema.auth.Member5AccountCompatibilityTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "edu.cinema.auth.SecurityIntegrationTest",
+      "tests": 23,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "tests": 44,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 3,
+  "passed": 41,
+  "command": "mvn -f backend/member2/pom.xml -B clean verify",
+  "scope": "Real Spring Security chain + H2; 6 new frontend exact-origin/CORS cases. No browser, Nginx, Docker/MySQL, real order or Shiro full-stack verification in this run."
+}

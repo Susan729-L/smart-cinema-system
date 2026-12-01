@@ -1,5 +1,11 @@
 # 成员 2：认证、测试与日志
 
+订单列表最新同步：`GET /api/orders`已按成员四cb913ce约定加入USER/ADMIN允许清单；补角色边界测试，USER本人过滤仍由真实订单服务执行。组件继续1.2.0，集成前重新`mvn clean install`并重建订单镜像/进程。
+
+最新：成员四真实订单已上传，本轮修复非Web测试误加载HTTP安全链，补可重复的双服务JWT/订单联调和外部JUnit独立认证地址；见[订单兼容修复说明](docs/MEMBER4-ALIGNMENT-20261201.md)。请先重新mvn clean install更新本地1.2.0构件。之前“未收到订单”属于历史基线。
+
+2026-12-01同步入口：[按最新团队分支的核对与接入说明](docs/TEAM-SYNC-20261201.md)。公开认证接口与组件版本继续1.2.0；本轮补前端8088精确来源回归及前端/部署交接，不直接扩大默认白名单。
+
 **1.2.0 最新接入入口：[成员三对齐指南](docs/MEMBER3-ALIGNMENT.md)。已补公开排期路径、操作/版本CORS头及默认拒绝的内部服务身份桥。`integration/member3-overlay` 与准备脚本供成员三原包生成可审查整合副本。成员五上一轮CHECKER能力保留。**
 
 对应原方案成员 2 的 **Spring Security / JUnit / Logback**，Java 17、Spring Boot 3.3.5、Maven 3.9+。本目录是可独立构建的交付单元，不包含其他成员的 Redis、RabbitMQ、排期和 Shiro 业务实现。

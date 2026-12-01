@@ -126,6 +126,17 @@ class SecurityIntegrationTest {
         mvc.perform(post("/ticket-admin/api/checkin").header("Authorization","Bearer "+admin)).andExpect(status().isForbidden());
         mvc.perform(get("/actuator/prometheus").header("Authorization","Bearer "+admin)).andExpect(status().isForbidden());
     }
+    @Test void orderListAllowsUserAndAdminButRejectsAnonymousAndChecker() throws Exception {
+        mvc.perform(get("/api/orders")).andExpect(status().isUnauthorized());
+        for (String token : List.of(viewer, admin))
+            mvc.perform(get("/api/orders").param("limit", "20").param("offset", "0")
+                    .header("Authorization", "Bearer " + token))
+                    .andExpect(status().isOk()).andExpect(jsonPath("$[0].fixture").value(true));
+        mvc.perform(get("/api/orders").header("Authorization", "Bearer " + checker))
+                .andExpect(status().isForbidden());
+        mvc.perform(put("/api/orders").header("Authorization", "Bearer " + admin))
+                .andExpect(status().isForbidden());
+    }
     @Test void ordersRequireRealOwnerAndAllowAdminReadOnly() throws Exception {
         mvc.perform(get("/api/orders/ORDER-1").header("Authorization","Bearer "+viewer)).andExpect(status().isOk());
         mvc.perform(get("/api/orders/ORDER-1").header("Authorization","Bearer "+other)).andExpect(status().isForbidden());
@@ -197,6 +208,10 @@ class SecurityIntegrationTest {
         final AtomicReference<String> state=new AtomicReference<>("PENDING");
         @GetMapping({"/api/movies","/api/cinemas","/api/halls","/api/halls/{id}/seats","/api/showtimes/{id}","/api/showtimes/{id}/seats","/api/statistics/dashboard"})
         Map<String,Object> read() { return Map.of("fixture",true); }
+        @GetMapping("/api/orders") List<Map<String,Object>> list() {
+            // Fixture checks the HTTP role boundary only; real ownership filtering stays in member4.
+            return List.of(Map.of("fixture", true));
+        }
         @GetMapping("/api/orders/{orderNo}") Map<String,Object> order() {
             CurrentUser.requireOwnerOrAdmin(owner);return Map.of("status",state.get());
         }

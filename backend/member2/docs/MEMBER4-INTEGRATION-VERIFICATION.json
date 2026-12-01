@@ -1,0 +1,298 @@
+{
+  "timestamp": "2026-12-01T17:57:59.906052+08:00",
+  "result": "PASS_WITH_KNOWN_PEER_ISSUES",
+  "knownPeerIssues": [
+    {
+      "owner": "member4",
+      "case": "missing Idempotency-Key",
+      "expected": 400,
+      "actual": 500,
+      "reason": "MissingRequestHeaderException falls into generic 500 exception handler; no peer code changed"
+    }
+  ],
+  "peerBranch": "feat/member4-orders",
+  "peerCommit": "d758ddd",
+  "checks": [
+    {
+      "service": "auth",
+      "method": "GET",
+      "path": "/actuator/health",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "service": "auth",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "service": "auth",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "service": "auth",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "service": "auth",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "service": "order",
+      "method": "GET",
+      "path": "/actuator/health",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "service": "order",
+      "method": "POST",
+      "path": "/api/orders",
+      "status": 401,
+      "result": "PASS"
+    },
+    {
+      "service": "order",
+      "method": "POST",
+      "path": "/api/orders",
+      "status": 403,
+      "result": "PASS"
+    },
+    {
+      "service": "order",
+      "method": "POST",
+      "path": "/api/orders",
+      "status": 403,
+      "result": "PASS"
+    },
+    {
+      "service": "order",
+      "method": "POST",
+      "path": "/api/orders",
+      "status": 500,
+      "result": "KNOWN_PEER_CONTRACT_MISMATCH",
+      "expected": 400
+    },
+    {
+      "service": "order",
+      "method": "POST",
+      "path": "/api/orders",
+      "status": 201,
+      "result": "PASS"
+    },
+    {
+      "service": "auth",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "service": "order",
+      "method": "GET",
+      "path": "/api/orders/O20261201175752B8K63VJQ",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "service": "order",
+      "method": "GET",
+      "path": "/api/orders/O20261201175752B8K63VJQ",
+      "status": 404,
+      "result": "PASS"
+    },
+    {
+      "service": "order",
+      "method": "POST",
+      "path": "/api/orders/O20261201175752B8K63VJQ/simulate-payment",
+      "status": 403,
+      "result": "PASS"
+    },
+    {
+      "service": "order",
+      "method": "POST",
+      "path": "/api/orders",
+      "status": 409,
+      "result": "PASS"
+    },
+    {
+      "service": "order",
+      "method": "POST",
+      "path": "/api/orders/O20261201175752B8K63VJQ/cancel",
+      "status": 403,
+      "result": "PASS"
+    },
+    {
+      "service": "order",
+      "method": "POST",
+      "path": "/api/orders/O20261201175752B8K63VJQ/cancel",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "service": "order",
+      "method": "POST",
+      "path": "/internal/orders/reconcile",
+      "status": 401,
+      "result": "PASS"
+    },
+    {
+      "service": "order",
+      "method": "POST",
+      "path": "/internal/orders/reconcile",
+      "status": 401,
+      "result": "PASS"
+    },
+    {
+      "service": "order",
+      "method": "POST",
+      "path": "/internal/orders/reconcile",
+      "status": 401,
+      "result": "PASS"
+    },
+    {
+      "service": "order",
+      "method": "POST",
+      "path": "/internal/orders/reconcile",
+      "status": 401,
+      "result": "PASS"
+    },
+    {
+      "service": "order",
+      "method": "POST",
+      "path": "/internal/orders/reconcile",
+      "status": 401,
+      "result": "PASS"
+    },
+    {
+      "service": "order",
+      "method": "POST",
+      "path": "/internal/orders/reconcile",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "service": "order",
+      "method": "GET",
+      "path": "/internal/orders/operations/unknown-operation-123",
+      "status": 404,
+      "result": "PASS"
+    },
+    {
+      "service": "order",
+      "method": "GET",
+      "path": "/internal/orders/operations/unknown-operation-123",
+      "status": 401,
+      "result": "PASS"
+    },
+    {
+      "service": "order",
+      "method": "GET",
+      "path": "/api/orders/O20261201175752B8K63VJQ",
+      "status": 401,
+      "result": "PASS"
+    },
+    {
+      "service": "order",
+      "method": "GET",
+      "path": "/api/showtimes/1/seats",
+      "status": 200,
+      "result": "PASS"
+    }
+  ],
+  "externalJUnit": {
+    "tests": 3,
+    "passed": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "actualConcurrentPaymentAndCancellationHaveOneWinner",
+      "actualPaidOrderCannotBeCancelled",
+      "actualOrderIsIdempotentAndProtectedFromOtherUsers"
+    ]
+  },
+  "scope": "Actual auth JWT + peer order Boot3.2.9 JAR with -Pmember2, local+member2 profiles, H2 real order transactions, in-memory locks, stub schedule, MQ disabled",
+  "sensitiveLogCheck": "PASS",
+  "notVerified": [
+    "real MySQL/replica",
+    "Redis Lua",
+    "RabbitMQ timeout",
+    "real schedule lifecycle",
+    "Shiro ticket redemption",
+    "browser/Nginx/Docker"
+  ],
+  "member2JUnitSuites": [
+    {
+      "name": "edu.cinema.auth.ExternalBusinessTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "edu.cinema.auth.FrontendOriginCompatibilityTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "edu.cinema.auth.LoggingTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "edu.cinema.auth.Member5AccountCompatibilityTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "edu.cinema.auth.NonWebSecurityAutoConfigurationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "edu.cinema.auth.SecurityIntegrationTest",
+      "tests": 23,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "peerJUnitSuites": [
+    {
+      "name": "edu.cinema.order.ConcurrencyTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "edu.cinema.order.OrderFlowTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "member2PassedIncludingOptIn": 45,
+  "peerPassed": 11
+}

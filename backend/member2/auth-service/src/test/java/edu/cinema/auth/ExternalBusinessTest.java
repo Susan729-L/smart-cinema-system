@@ -14,9 +14,11 @@ import static org.assertj.core.api.Assertions.*;
 class ExternalBusinessTest {
     final ObjectMapper json=new ObjectMapper();
     final HttpClient http=HttpClient.newBuilder().connectTimeout(java.time.Duration.ofSeconds(10)).build();
-    String base, viewer, other;
+    String base, authBase, viewer, other;
     @BeforeEach void login() throws Exception {
         base=env("CINEMA_E2E_BASE_URL").replaceAll("/$","");
+        // A unified gateway remains the default; direct two-service verification needs no proxy.
+        authBase=System.getenv().getOrDefault("CINEMA_E2E_AUTH_BASE_URL", base).replaceAll("/$","");
         viewer=loginAs(env("CINEMA_E2E_USERNAME"),env("CINEMA_E2E_PASSWORD"));
         other=loginAs(env("CINEMA_E2E_OTHER_USERNAME"),env("CINEMA_E2E_OTHER_PASSWORD"));
         assertThat(env("CINEMA_E2E_USERNAME")).isNotEqualTo(env("CINEMA_E2E_OTHER_USERNAME"));
@@ -27,7 +29,7 @@ class ExternalBusinessTest {
         return v;
     }
     HttpResponse<String> send(String method,String path,String token,String body,String key) throws Exception {
-        var b=HttpRequest.newBuilder(URI.create(base+path)).timeout(java.time.Duration.ofSeconds(20)).header("Content-Type","application/json");
+        var b=HttpRequest.newBuilder(URI.create((path.startsWith("/api/auth/")?authBase:base)+path)).timeout(java.time.Duration.ofSeconds(20)).header("Content-Type","application/json");
         if(token!=null)b.header("Authorization","Bearer "+token);
         if(key!=null)b.header("Idempotency-Key",key);
         return http.send(b.method(method,body==null?HttpRequest.BodyPublishers.noBody():HttpRequest.BodyPublishers.ofString(body)).build(),HttpResponse.BodyHandlers.ofString());

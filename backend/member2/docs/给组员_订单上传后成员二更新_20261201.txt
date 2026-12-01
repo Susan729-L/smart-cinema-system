@@ -1,0 +1,39 @@
+订单服务上传后，成员二最新同步（2026-12-01）
+
+已检查：订单d758ddd、排期915a98b、前端f22fab2、部署d2a718c。
+成员五分支当前仍指向原始基线，没有新的实现改动；各分支尚未因此自动合入main。
+
+我确实需要改的地方已修复：
+成员四服务层测试不启动Web环境，而成员二自动装配原本无条件创建HttpSecurity，导致11项测试启动失败。
+现将安全装配限制为Servlet Web应用，并加非Web回归；正式HTTP鉴权规则未放松。
+组件继续1.2.0，大家必须先在最新backend/member2执行mvn clean install，再重建订单/排期，刷新本地缓存JAR。
+
+测试补充：
+ExternalBusinessTest支持可选CINEMA_E2E_AUTH_BASE_URL，可直接分别访问真实认证和订单，不强制搭临时网关。
+新脚本backend/member2/scripts/member4-integration-smoke.py可启动两个实际JAR，验证JWT角色、订单归属、幂等和服务凭据。
+本轮已运行：成员二42项本地通过；三项原外部订单测试也实际通过、零跳过，合计45项。
+成员四原样源码在-Pmember2下11项测试通过。28次HTTP观察中27次符合契约，1次发现对方错误（下文）。
+使用H2、内存锁座、桩排期、关闭MQ；没有伪装成真实Redis/MySQL主从/MQ/检票全链路。
+
+成员四需处理：
+1. 缺Idempotency-Key返回500，应400。MissingRequestHeaderException被通用处理器当内部错误；请补具体异常处理和回归。
+2. 本地TraceIdFilter与公共TraceFilter重复管理MDC；member2模式建议由公共filter负责，独立模式fallback校验trace格式。
+3. 内部错误生成的traceId应与同次请求头/日志一致。
+这些问题如实写入结果JSON，没有被当成全部通过；本分支没有替改成员四业务代码。
+
+成员六需处理：
+当前Compose仍未加入真实订单构建/服务、Redis、订单主从数据源和/api/orders路由。
+GET /api/showtimes/{id}/seats必须明确转到订单真实占用接口，不能被普通排期路由先匹配返回501。
+继续补/api/admin/operations进度/重试路由；明确受控ADMIN账号初始化。
+整合需同时Maven -Pmember2和订单运行member2 profile，关闭local匿名内部放行并配置独立动作/对账凭据。
+
+成员五需处理：
+共同核对ticket/outbox及订单退款/核销一致性；本次核心字段核对相符，没有要求改成员二账号表。
+用户历史搜索仍无owner过滤，禁止把内部全量搜索直接给USER。
+
+成员一：目前还是Mock页面，需接真实登录和订单；与六处理统一入口，而非依赖前端本地改PAID。
+成员三：当前安全1.2.0桥可保持，与四/六完成真实生命周期和路由配置。
+
+详细说明：backend/member2/docs/MEMBER4-ALIGNMENT-20261201.md
+本轮结果：backend/member2/docs/MEMBER4-INTEGRATION-VERIFICATION.json
+PR仍在成员二分支更新，由集成人审核合并；未自动合并别人分支或部署。
