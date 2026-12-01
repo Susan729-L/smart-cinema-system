@@ -1,4 +1,4 @@
-# Compatibility experiment only: real member2 rules retain known public/CORS/internal blockers.
+# Optional real member2 1.2.0 security; public GET/CORS/internal scopes are covered by compatibility tests.
 # Requires the separate Maven -Pmember2-compat build and actual external components.
 cinema:
   security-mode: member2-compat

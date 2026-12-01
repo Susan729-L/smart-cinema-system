@@ -1,0 +1,252 @@
+{
+  "status": "PASS",
+  "date": "2026-12-01 Asia/Shanghai",
+  "reviewedFrontend": "origin/feat/member1-frontend f22fab2",
+  "scope": "member3 frontend handoff docs; one outdated resource comment corrected; no runtime rule change",
+  "documentExamples": {
+    "parsedJsonBlocks": 4,
+    "fieldsMatchCurrentRecords": {
+      "Movie": [
+        "id",
+        "title",
+        "duration",
+        "genre",
+        "description",
+        "posterUrl",
+        "status",
+        "createdAt"
+      ],
+      "Showtime": [
+        "id",
+        "movieId",
+        "cinemaId",
+        "hallId",
+        "startTime",
+        "endTime",
+        "price",
+        "status",
+        "createdAt",
+        "saleStatus",
+        "version",
+        "initializationMode",
+        "initializedVersion",
+        "saleCutoff",
+        "operationId"
+      ],
+      "Seat": [
+        "seatId",
+        "seatCode",
+        "seatNo",
+        "row",
+        "number"
+      ]
+    },
+    "samplesAreIllustrativeNotLiveDatabaseRecords": true,
+    "physicalSeatsDoNotPretendOccupancy": true
+  },
+  "cors": {
+    "configuredExactOrigins": [
+      "http://127.0.0.1:8088",
+      "http://localhost:8088"
+    ],
+    "unconfiguredOrigin": "http://127.0.0.1:8089",
+    "unconfiguredStatus": 403,
+    "productionDefaultsExpanded": false,
+    "testAuthPort": 26183,
+    "testSchedulePort": 26184
+  },
+  "actualHttp": {
+    "timestamp": "2026-12-01T12:59:13.002728+08:00",
+    "result": "PASS",
+    "checks": [
+      {
+        "service": "auth",
+        "method": "GET",
+        "path": "/actuator/health",
+        "status": 200,
+        "result": "PASS"
+      },
+      {
+        "service": "auth",
+        "method": "POST",
+        "path": "/api/auth/login",
+        "status": 200,
+        "result": "PASS"
+      },
+      {
+        "service": "auth",
+        "method": "POST",
+        "path": "/api/auth/login",
+        "status": 200,
+        "result": "PASS"
+      },
+      {
+        "service": "schedule",
+        "method": "GET",
+        "path": "/actuator/health",
+        "status": 200,
+        "result": "PASS"
+      },
+      {
+        "service": "schedule",
+        "method": "GET",
+        "path": "/api/movies",
+        "status": 200,
+        "result": "PASS"
+      },
+      {
+        "service": "schedule",
+        "method": "GET",
+        "path": "/api/cinemas",
+        "status": 200,
+        "result": "PASS"
+      },
+      {
+        "service": "schedule",
+        "method": "GET",
+        "path": "/api/halls",
+        "status": 200,
+        "result": "PASS"
+      },
+      {
+        "service": "schedule",
+        "method": "GET",
+        "path": "/api/halls/1/seats",
+        "status": 200,
+        "result": "PASS"
+      },
+      {
+        "service": "schedule",
+        "method": "GET",
+        "path": "/api/showtimes/999999",
+        "status": 404,
+        "result": "PASS"
+      },
+      {
+        "service": "schedule",
+        "method": "GET",
+        "path": "/api/admin/movies",
+        "status": 401,
+        "result": "PASS"
+      },
+      {
+        "service": "schedule",
+        "method": "GET",
+        "path": "/api/admin/movies",
+        "status": 403,
+        "result": "PASS"
+      },
+      {
+        "service": "schedule",
+        "method": "GET",
+        "path": "/api/admin/movies",
+        "status": 200,
+        "result": "PASS"
+      },
+      {
+        "service": "schedule",
+        "method": "OPTIONS",
+        "path": "/api/admin/showtimes/1",
+        "status": 200,
+        "result": "PASS"
+      },
+      {
+        "service": "auth",
+        "method": "OPTIONS",
+        "path": "/api/auth/login",
+        "status": 200,
+        "result": "PASS"
+      },
+      {
+        "service": "schedule",
+        "method": "OPTIONS",
+        "path": "/api/admin/showtimes/1",
+        "status": 200,
+        "result": "PASS"
+      },
+      {
+        "service": "schedule",
+        "method": "OPTIONS",
+        "path": "/api/admin/showtimes/1",
+        "status": 403,
+        "origin": "http://127.0.0.1:8089",
+        "result": "PASS"
+      },
+      {
+        "service": "schedule",
+        "method": "GET",
+        "path": "/internal/showtimes/1",
+        "status": 401,
+        "result": "PASS"
+      },
+      {
+        "service": "schedule",
+        "method": "GET",
+        "path": "/internal/showtimes/1",
+        "status": 401,
+        "result": "PASS"
+      },
+      {
+        "service": "schedule",
+        "method": "GET",
+        "path": "/internal/cancellations/pending",
+        "status": 200,
+        "result": "PASS"
+      },
+      {
+        "service": "schedule",
+        "method": "GET",
+        "path": "/internal/halls/1/seats",
+        "status": 200,
+        "result": "PASS"
+      },
+      {
+        "service": "schedule",
+        "method": "GET",
+        "path": "/internal/halls/1/seats",
+        "status": 403,
+        "result": "PASS"
+      },
+      {
+        "service": "schedule",
+        "method": "GET",
+        "path": "/internal/showtimes/999999",
+        "status": 404,
+        "result": "PASS"
+      },
+      {
+        "service": "schedule",
+        "method": "GET",
+        "path": "/internal/showtimes/1",
+        "status": 403,
+        "result": "PASS"
+      },
+      {
+        "service": "schedule",
+        "method": "GET",
+        "path": "/internal/cancellations/pending",
+        "status": 401,
+        "result": "PASS"
+      },
+      {
+        "service": "schedule",
+        "method": "GET",
+        "path": "/api/admin/movies",
+        "status": 401,
+        "result": "PASS"
+      }
+    ],
+    "setup": "Actual auth-service1.2.0 Boot3.3.5 and actual member3 schedule Boot3.2.9 with reviewed overlay; TCP HTTP; H2; Nacos disabled",
+    "sensitiveLogCheck": "PASS",
+    "limits": "No MySQL/Nacos/Sentinel-console/ZooKeeper/real order or Shiro/ES/MQ integration verified here"
+  },
+  "recoveryRecord": {
+    "firstProbe": "403 because the reused official probe still explicitly set allowed-origin 5173 and overrode the parent environment",
+    "correction": "private probe changed to both exact 8088 origins; added auth/schedule preflights and 8089 rejection",
+    "firstPrivateLogSha256": "5abc1fd8b34270451afeccace1c8432cb818b862d4ce3bce57fcdd525881f312",
+    "productionBackendFixNeeded": false,
+    "rawLogsRemainPrivate": true
+  },
+  "baseline": "Previous 73 JUnit and 22 HTTP on 2026-11-30 retained, not rerun or counted as new tests",
+  "limits": "Direct real-JAR HTTP with H2 and Nacos disabled. No browser/Nginx/MySQL/real-order full integration claimed; temporary JVMs shut down."
+}

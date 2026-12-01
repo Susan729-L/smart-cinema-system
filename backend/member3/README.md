@@ -4,6 +4,8 @@
 
 先读[当前接入说明](docs/member3/小组接入说明-20261130.md)和[成员2适配指南](../member2/docs/MEMBER3-ALIGNMENT.md)。在小组仓库根目录执行（根目录无聚合POM）：
 
+成员1前端接入新增：[三份查询示例、字段映射及8088联调说明](docs/member3/给成员1_排期接口与三份查询示例.md)。其中明确物理布局与真实占用的区别，不以Mock下单代替正式订单。
+
 ```powershell
 # 独立模式，不依赖其他成员
 mvn -f backend/member3/pom.xml clean verify
