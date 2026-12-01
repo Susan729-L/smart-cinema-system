@@ -22,7 +22,12 @@ def main():
     evidence=ROOT/'evidence'
     evidence.mkdir(exist_ok=True)
     reports=sorted((ROOT/'auth-service/target/surefire-reports').glob('TEST-*.xml'))
-    assert len(reports)==4, 'Run mvn clean verify first (including member5 account compatibility tests)'
+    required={'TEST-edu.cinema.auth.SecurityIntegrationTest.xml',
+              'TEST-edu.cinema.auth.LoggingTest.xml',
+              'TEST-edu.cinema.auth.ExternalBusinessTest.xml',
+              'TEST-edu.cinema.auth.Member5AccountCompatibilityTest.xml',
+              'TEST-edu.cinema.auth.FrontendOriginCompatibilityTest.xml'}
+    assert required.issubset({p.name for p in reports}), 'Run mvn clean verify first (including frontend and member5 compatibility tests)'
     suites=[]
     for p in reports:
         r=ET.parse(p).getroot()

@@ -1,0 +1,28 @@
+成员二同步更新（2026-12-01）
+
+已检查成员1前端f22fab2、成员3排期95c5777、成员6部署d2a718c。
+这些内容仍在各人分支，并不代表已合入main。
+
+结论：我的认证/权限公共模块继续1.2.0，目前不需要改登录接口或扩大默认白名单。
+本次补了8088来源、错端口/协议/域名拒绝、操作ID/版本头的6项CORS安全链回归，及详细登录接入说明。
+报告在backend/member2/docs/TEAM-SYNC-20261201.md和team-sync-20261201-verification.json。
+本轮实际mvn clean verify：41项通过、3项真实订单测试跳过、0失败；新6项全部通过。
+
+成员1：页面目前还是Mock，没有真实登录调用。本地8088的Nginx还把/api/返回503，须与6对齐代理。
+登录POST /api/auth/login用JSON username/password；返回顶层accessToken/user/expiresIn，无data包装。
+GET /api/auth/me带Authorization: Bearer token。401重登、403无权限，别发空Bearer。
+若使用8088直连后端，认证和排期分别设置CORS_ALLOWED_ORIGINS为真实localhost/127.0.0.1:8088来源后重启。
+默认8080/5173不自动包括8088，不用通配符解决。
+
+成员3：已确认你的1.2.0适配说明，无新增安全协议改动；操作进度路径需和6路由对齐。
+
+成员6：你的Compose认证参数/共享CHECKER流程与当前代码一致。
+首次建号成功后关闭CHECKER_BOOTSTRAP_ENABLED；已有CHECKER密码不会被.env的新密码覆盖。
+真实模式不会创建dev的viewer/admin；USER可注册，ADMIN需另约定受控建号，不能前端注册role=ADMIN。
+Nginx需补/api/admin/operations/{id}及/retry的排期路由，当前会落兜底404。
+请将部署分支提交PR。Docker构建跳过测试时不要当验收；真实Compose和smoke另存证据。
+
+成员4：仍待真实订单上传，三项外部订单测试不能代跑或假通过。
+成员5：检票是独立Shiro表单登录和cookie，不用主业务JWT代替；用户历史搜索仍需owner过滤。
+
+本次只提交成员二测试与文档，不改其他成员源码、不自动合并或部署。

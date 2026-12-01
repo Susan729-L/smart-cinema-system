@@ -1,5 +1,7 @@
 # 成员 2：认证、测试与日志
 
+2026-12-01同步入口：[按最新团队分支的核对与接入说明](docs/TEAM-SYNC-20261201.md)。公开认证接口与组件版本继续1.2.0；本轮补前端8088精确来源回归及前端/部署交接，不直接扩大默认白名单。
+
 **1.2.0 最新接入入口：[成员三对齐指南](docs/MEMBER3-ALIGNMENT.md)。已补公开排期路径、操作/版本CORS头及默认拒绝的内部服务身份桥。`integration/member3-overlay` 与准备脚本供成员三原包生成可审查整合副本。成员五上一轮CHECKER能力保留。**
 
 对应原方案成员 2 的 **Spring Security / JUnit / Logback**，Java 17、Spring Boot 3.3.5、Maven 3.9+。本目录是可独立构建的交付单元，不包含其他成员的 Redis、RabbitMQ、排期和 Shiro 业务实现。
