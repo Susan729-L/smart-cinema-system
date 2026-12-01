@@ -26,7 +26,8 @@ def main():
               'TEST-edu.cinema.auth.LoggingTest.xml',
               'TEST-edu.cinema.auth.ExternalBusinessTest.xml',
               'TEST-edu.cinema.auth.Member5AccountCompatibilityTest.xml',
-              'TEST-edu.cinema.auth.FrontendOriginCompatibilityTest.xml'}
+              'TEST-edu.cinema.auth.FrontendOriginCompatibilityTest.xml',
+              'TEST-edu.cinema.auth.NonWebSecurityAutoConfigurationTest.xml'}
     assert required.issubset({p.name for p in reports}), 'Run mvn clean verify first (including frontend and member5 compatibility tests)'
     suites=[]
     for p in reports:
