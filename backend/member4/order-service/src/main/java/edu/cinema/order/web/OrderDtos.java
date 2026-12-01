@@ -26,7 +26,8 @@ public final class OrderDtos {
             String status,
             BigDecimal amount,
             LocalDateTime createdAt,
-            LocalDateTime expireAt) {
+            LocalDateTime expireAt,
+            String ticketCode) {
     }
 
     public record PingResponse(String status, long userId, String profile, String route) {

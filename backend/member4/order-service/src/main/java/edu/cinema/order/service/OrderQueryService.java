@@ -1,6 +1,8 @@
 package edu.cinema.order.service;
 
 import edu.cinema.order.domain.OrderRow;
+
+import java.util.List;
 import edu.cinema.order.port.CurrentUserPort;
 import edu.cinema.order.repo.OrderRepository;
 import edu.cinema.order.web.BizException;
@@ -19,6 +21,20 @@ public class OrderQueryService {
     public OrderQueryService(CurrentUserPort currentUser, OrderRepository orders) {
         this.currentUser = currentUser;
         this.orders = orders;
+    }
+
+    /**
+     * 当前用户订单列表（P5-G 扩展，前端对接）：USER 强制本人过滤；ADMIN 可看全部
+     * （成员2契约：ADMIN 不默认继承 USER，管理范围由全组策略限定，此处 ADMIN=全量）。
+     * 历史列表允许短暂延迟，走只读副本（P3-02）。
+     */
+    public List<OrderRow> listOrders(int limit, int offset) {
+        int safeLimit = Math.min(Math.max(limit, 1), 200);
+        int safeOffset = Math.max(offset, 0);
+        if (currentUser.isAdmin()) {
+            return orders.findAll(safeLimit, safeOffset);
+        }
+        return orders.findByUserId(currentUser.id(), safeLimit, safeOffset);
     }
 
     public OrderRow getByOrderNo(String orderNo, boolean hideNotFound) {

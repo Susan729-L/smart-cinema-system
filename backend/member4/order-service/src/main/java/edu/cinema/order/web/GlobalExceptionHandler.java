@@ -44,6 +44,15 @@ public class GlobalExceptionHandler {
                 .body(new ApiError("INVALID_INPUT", "invalid path parameter", traceId()));
     }
 
+    /** 缺少必填请求头（如 Idempotency-Key）→ 400，而不是 500。 */
+    @ExceptionHandler(org.springframework.web.bind.MissingRequestHeaderException.class)
+    public ResponseEntity<ApiError> missingHeader(org.springframework.web.bind.MissingRequestHeaderException e) {
+        String code = "Idempotency-Key".equals(e.getHeaderName())
+                ? "IDEMPOTENCY_KEY_REQUIRED" : "MISSING_HEADER";
+        return ResponseEntity.badRequest()
+                .body(new ApiError(code, "required header missing: " + e.getHeaderName(), traceId()));
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiError> unexpected(Exception e) {
         log.error("internal_error {}", e.getMessage(), e);

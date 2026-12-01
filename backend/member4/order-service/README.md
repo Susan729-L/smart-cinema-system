@@ -47,6 +47,24 @@ curl -X POST http://127.0.0.1:8080/api/orders \
 - ⏳ 成员5：ticket 写入契约已对齐，检票联调待 checkin-service 启动。
 - ⚠️ 本机主库 `max_connections` 已从 20 改为 150（my.ini，备份 `my.ini.bak-20261201`），需管理员重启 MySQL 服务生效。
 
+## 前端联调（成员1）
+
+| 服务 | 地址（本机） | 说明 |
+|---|---|---|
+| 订单服务 | `http://127.0.0.1:8080` | 生产由 Nginx 路由 `/api/orders`、`/api/showtimes/*/seats` 到本服务 |
+| 认证服务 | `http://127.0.0.1:8081` | 成员2 auth-service：`POST /api/auth/login` 取 JWT |
+
+**JWT 鉴权默认未启用**（local profile 用调试头 X-Debug-User-Id）。启用成员2 JWT：
+
+```bash
+mvn -Pmember2 -DskipTests package   # 先 backend/member2 mvn clean install
+java -jar target/order-service.jar --spring.profiles.active=local,member2
+```
+
+启用后：登录拿 `accessToken` → 请求带 `Authorization: Bearer <token>`；下单必带 `Idempotency-Key`（缺失 400，重试不换键）。
+接口：`POST /api/orders`、`GET /api/orders`（列表，需成员2扩展 allowlist）、`GET /api/orders/{orderNo}`、
+`POST /api/orders/{orderNo}/simulate-payment`（响应含 ticketCode）、`POST /api/orders/{orderNo}/cancel`、`GET /api/showtimes/{id}/seats`。
+
 ## 测试
 
 ```bash

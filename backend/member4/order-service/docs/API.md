@@ -14,30 +14,38 @@
 - 金额取主库场次票价快照（创建时价格），**不信任前端金额**；
 - 流程：校验场次(SCHEDULED/OPEN/已初始化/未过停售) → Redis Lua 原子占座(`seat_lock:{showtimeId}:{seatId}`) → MySQL 主库事务（`showtime_seat` AVAILABLE→HELD 条件更新 + 插入 PENDING 订单 + outbox `OrderCreated`/`OrderTimeoutCheck`）→ 返回订单号。不以消息发送成功替代订单落库成功。
 
-响应 `201`：
+响应 `201`（所有订单响应统一含 `ticketCode` 字段：支付成功后为票券码，未支付为 null）：
 
 ```json
 {"orderNo":"O20261201154426UGJGT0K2","userId":1,"showtimeId":1,"seatId":101,
  "seatCode":"1-1","status":"PENDING","amount":35.00,
- "createdAt":"2026-12-01T15:44:26","expireAt":"2026-12-01T15:59:26"}
+ "createdAt":"2026-12-01T15:44:26","expireAt":"2026-12-01T15:59:26","ticketCode":null}
 ```
 
 | 状态码 | 含义 |
 |---|---|
 | 201 | 创建成功 |
-| 400 | 参数非法 / SEAT_NOT_FOUND / 缺少 Idempotency-Key |
+| 400 | 参数非法 / SEAT_NOT_FOUND / 缺少 Idempotency-Key（IDEMPOTENCY_KEY_REQUIRED） |
 | 409 | SEAT_TAKEN（座位已被占用）/ IDEMPOTENCY_CONFLICT（同 key 不同输入）/ SHOWTIME_*（未开售、冻结、过停售） |
 | 201(重放) | 同用户同 key 同输入 → 返回原订单（不重复建单） |
+
+### GET /api/orders —— 当前登录用户订单列表（USER/ADMIN）
+
+- USER 强制按本人过滤；ADMIN 可查全部（管理范围由全组策略限定，当前 ADMIN=全量）。
+- 参数 `limit`（默认 50，最大 200）、`offset`（默认 0）；按创建时间倒序。
+- 历史列表允许短暂延迟，走只读副本（P3-02）。
+- 响应为订单响应数组（字段同详情，含 `ticketCode`）。
+- **注意**：该路径需成员2扩展 allowlist（当前 `GET /api/orders` 不在成员2固定白名单）。
 
 ### GET /api/orders/{orderNo} —— 订单查询（USER/ADMIN）
 
 先按 orderNo 从**主库**加载真实订单，再归属检查（本人或 ADMIN）；跨用户 403 或隐藏资源 404。
-响应顶层 `status`：`PENDING/PAID/CANCELLED`。
+响应顶层 `status`：`PENDING/PAID/CANCELLED`；`ticketCode`：支付成功后返回票券码（前端票券展示用）。
 
 ### POST /api/orders/{orderNo}/simulate-payment —— 模拟支付（USER，仅本人）
 
 同一主库事务：`orders` PENDING→PAID 条件更新 + `showtime_seat` HELD→SOLD + 写 `ticket`（`ticket_code` 唯一、`checked_in=0`）+ outbox `OrderPaid`；随后按 token 释放 Redis 占座。
-成功 200；终态冲突 409（已支付/已取消）；跨用户 403。
+成功 200，响应含 `ticketCode`（前端支付成功后直接拿票券码）；终态冲突 409（已支付/已取消）；跨用户 403。
 
 ### POST /api/orders/{orderNo}/cancel —— 取消（USER，仅本人）
 

@@ -26,6 +26,12 @@ public class TicketRepository {
                 ticketCode, orderId, orderNo, showtimeId, showtimeSeatId, seatLabel, price);
     }
 
+    /** 按订单查票券码（支付成功后存在；前端展示用，主库读）。 */
+    public java.util.Optional<String> findTicketCodeByOrderNo(String orderNo) {
+        return jdbc.queryForList("SELECT ticket_code FROM ticket WHERE order_no = ?",
+                String.class, orderNo).stream().findFirst();
+    }
+
     public int voidByOrder(String orderNo) {
         // 模拟退款作废券：物理删除未核销票券并记 refund_record 留痕（扩展行为，需全组确认）
         return jdbc.update("DELETE FROM ticket WHERE order_no = ? AND checked_in = 0", orderNo);

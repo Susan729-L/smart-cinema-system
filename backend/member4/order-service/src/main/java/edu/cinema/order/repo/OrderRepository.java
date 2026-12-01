@@ -127,4 +127,18 @@ public class OrderRepository {
                 "SELECT * FROM orders WHERE status = 'PENDING' AND expire_at < ? ORDER BY expire_at LIMIT ?",
                 MAPPER, Timestamp.valueOf(now), limit);
     }
+
+    /** 本人历史订单列表（允许短暂延迟，副本读）。 */
+    public List<OrderRow> findByUserId(long userId, int limit, int offset) {
+        return edu.cinema.order.config.DataSourceRoute.replica(() -> jdbc.query(
+                "SELECT * FROM orders WHERE user_id = ? ORDER BY created_at DESC, id DESC LIMIT ? OFFSET ?",
+                MAPPER, userId, limit, offset));
+    }
+
+    /** ADMIN 全量订单列表（管理视角，允许短暂延迟，副本读）。 */
+    public List<OrderRow> findAll(int limit, int offset) {
+        return edu.cinema.order.config.DataSourceRoute.replica(() -> jdbc.query(
+                "SELECT * FROM orders ORDER BY created_at DESC, id DESC LIMIT ? OFFSET ?",
+                MAPPER, limit, offset));
+    }
 }
