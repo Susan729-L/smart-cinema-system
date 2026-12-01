@@ -119,8 +119,9 @@ public class SearchService {
         try {
             rest.exchange(url, HttpMethod.PUT, jsonEntity(sourceJson), String.class);
         } catch (RestClientException e) {
-            // 索引写入失败不应影响检票主流程；事件重放/统一 outbox 会最终补齐 ES 索引
-            log.warn("index.es_unavailable url={} reason={}", url, e.getClass().getSimpleName());
+            // Asynchronous writes must fail the consumer instead of acknowledging a lost index update.
+            log.warn("index.es_unavailable reason={}", e.getClass().getSimpleName());
+            throw new IllegalStateException("Search index write failed", e);
         }
     }
 

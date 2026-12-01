@@ -34,6 +34,9 @@ public class CheckinRealm extends AuthorizingRealm {
         if (!userProvider.verifyPassword(username, String.valueOf(upToken.getPassword()))) {
             throw new IncorrectCredentialsException("密码错误");
         }
+        if (!user.roles().contains("CHECKER") && !user.roles().contains("ADMIN")) {
+            throw new org.apache.shiro.authc.DisabledAccountException("Account has no check-in role");
+        }
         // principal 中只放身份信息，不放密码
         return new SimpleAuthenticationInfo(user, upToken.getPassword(), getName());
     }

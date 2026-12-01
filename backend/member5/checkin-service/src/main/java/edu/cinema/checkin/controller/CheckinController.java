@@ -40,14 +40,22 @@ public class CheckinController {
     @PostMapping("/login")
     public Map<String, Object> login(@RequestParam String username, @RequestParam String password) {
         Subject subject = SecurityUtils.getSubject();
-        if (!subject.isAuthenticated()) {
-            subject.login(new UsernamePasswordToken(username, password));
-        }
+        // A new login must check the submitted credentials, never return a cached old identity.
+        subject.logout();
+        UsernamePasswordToken token = new UsernamePasswordToken(username, password);
+        try { subject.login(token); }
+        finally { token.clear(); }
         CheckinUser user = (CheckinUser) subject.getPrincipal();
         return Map.of("authenticated", true,
                 "username", user.username(),
                 "roles", user.roles(),
                 "permissions", user.permissions());
+    }
+
+    @PostMapping("/logout")
+    public Map<String, Boolean> logout() {
+        SecurityUtils.getSubject().logout();
+        return Map.of("authenticated", false);
     }
 
     @GetMapping("/denied")

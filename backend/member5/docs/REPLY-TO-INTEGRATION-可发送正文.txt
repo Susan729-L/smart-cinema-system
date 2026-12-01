@@ -1,0 +1,13 @@
+集成负责人你好，反馈收到。成员5这边的缺口已经补齐，其余问题按归属说明如下：
+
+1）成员5已闭环：检票登录路径 POST /ticket-admin/api/login（表单 username/password，checker01/CinemaDemo123! 仅 dev 演示），登录/核销 curl 示例、JSESSIONID 会话用法已写入《TEAM-HANDOFF.md》第3章和《API.md》。真实 HTTP 探测证据见 evidence/session-probe.json：登录 200 返回 JSESSIONID(HttpOnly)，未登录访问 302 跳登录页，核销成功/重复核销/ES 降级响应均有原始记录。smoke 6/6 PASS，JUnit 5 通过 1 跳过。另修复了 checker01 依赖启动 runner 导致偶发登录 500 的问题，现由 data-h2.sql 固定种子保证可复现。
+
+2）Nginx：确认当前全量 /api/ 返回 503 需要改。成员5不碰主业务 /api/**，只占用 /ticket-admin/api/**（业务端口 8082）、/internal/search/orders（仅内网）与 /actuator/**（管理端口 18082）。检票段建议：location /ticket-admin/api/ proxy_pass 到成员5服务，透传 Host/X-Real-IP/X-Forwarded-For/X-Forwarded-Proto/X-Trace-Id 和 Cookie，保留 JSESSIONID 的 Path=/，不要改写 302 的 Location。完整片段在交付包 docs/REPLY-TO-INTEGRATION.md。认证/排期/订单三段 upstream 请对应负责人给地址后再填，我不猜端口。
+
+3）8081 冲突：同意先由林宇航定认证与排期最终端口，再写 Nginx。成员5默认 8082/18082，与 8081 不冲突，需要时可用 SERVER_PORT、MANAGEMENT_PORT 覆盖。排期安全白名单属成员2/3 后端规则；成员5侧只按 JSESSIONID + checkin:verify/search:history 权限放行，合法请求被拒请先看 Cookie 是否漏带，再请成员2/3 修规则。
+
+4）统计接口/ECharts：成员5不产出业务统计接口，只提供 Prometheus 指标 cinema_checkin_total / cinema_checkin_duration_seconds / cinema_checkin_inflight 和 Grafana 面板，数据来自 18082/actuator/prometheus。真实统计返回格式请统计或订单负责人给出；拿到结构后 ECharts 可直接换数据源，不需要改核销逻辑。若需要我补“检票统计”只读接口，请先明确口径（按场次/时间窗/操作员）。
+
+5）按“登录 → 电影与场次 → 真实选座与订单 → 检票 → 统计”推进，成员5还缺三样输入：卢钰钰的认证服务代码包或可访问地址（用于替换 dev 本地 checker01，未拿到前不要用演示账号验收）；蒋佳倩的电影/场次/订单三份查询响应示例（用于校验 ES 映射，当前 ES 不可用时我返回 indexMayLag=true，不能算检索验收通过）；代光金的订单交接说明（ticketCode、showtimeId、支付状态字段口径，核销要求 paid=true 且场次匹配）。
+
+这次我只完成成员5资料与代码对照、补齐交接文档和交付包，未修改其他成员项目。
