@@ -1,0 +1,9 @@
+# 单元/集成测试：关闭 MQ 与 Redis，使用内存桩 + H2，短扫描间隔
+cinema:
+  mq:
+    enabled: false
+  order:
+    timeout: PT1H
+    timeout-grace: PT0S
+  internal:
+    dev-allow-anonymous-internal: true

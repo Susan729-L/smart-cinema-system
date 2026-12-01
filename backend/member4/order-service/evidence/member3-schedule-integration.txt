@@ -1,0 +1,8 @@
+=== member3 schedule integration evidence (2026-12-01) ===
+[initialize via member3 admin -> order internal] FORMAL initializedVersion=1
+[re-initialize after restart] seatCount=40 SUCCEEDED
+[create order on real showtime] O20261201163022RV5QFA2S amount=35.00 expireAt=+15min
+[pay] PAID
+[freeze] SUCCEEDED pending=0 paid=1; create blocked 409 SHOWTIME_FROZEN
+[unfreeze] SUCCEEDED
+[404 mapping] GET /api/showtimes/999/seats -> 404 SHOWTIME_NOT_FOUND

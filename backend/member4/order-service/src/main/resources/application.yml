@@ -1,0 +1,55 @@
+spring:
+  application:
+    name: cinema-order-service
+  rabbitmq:
+    host: ${RABBITMQ_HOST:127.0.0.1}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+    virtual-host: ${RABBITMQ_VHOST:/}
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    listener:
+      simple:
+        acknowledge-mode: manual
+        default-requeue-rejected: false
+
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+
+cinema:
+  order:
+    # 订单超时与 Redis 占座 TTL、OrderTimeoutCheck 消息延迟保持一致（P2-04）
+    timeout: ${ORDER_TIMEOUT:PT15M}
+    timeout-grace: ${ORDER_TIMEOUT_GRACE:PT5S}
+    outbox-poll-interval: ${OUTBOX_POLL_INTERVAL:PT0.5S}
+    outbox-batch-size: 50
+    timeout-retry-max-attempts: 3
+    # 独立实验才允许 MOCK 当正式完成（默认拒绝，成员3契约）
+    allow-mock: ${ORDER_ALLOW_MOCK:false}
+  mq:
+    enabled: ${MQ_ENABLED:true}
+  internal:
+    # 内部服务身份 token：动作类接口/对账接口，与用户 JWT 无关（附录A.2）
+    order-service-bearer-token: ${ORDER_SERVICE_BEARER_TOKEN:}
+    order-reconcile-bearer-token: ${ORDER_RECONCILE_BEARER_TOKEN:}
+    schedule-order-bearer-token: ${SCHEDULE_ORDER_BEARER_TOKEN:}
+    dev-allow-anonymous-internal: ${DEV_ALLOW_ANONYMOUS_INTERNAL:false}
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] [%X{traceId:-}] [%X{orderId:-}] %logger{36} - %msg%n"
+  level:
+    edu.cinema.order: INFO

@@ -1,0 +1,27 @@
+# 本地独立开发：H2 内存库 + 内存占座桩 + 排期桩 + 用户桩
+# replica 复用同一 H2 地址（本地无真实副本）；读写路由代码路径照常执行并打日志
+# local 不接 Redis：排除 Redis 自动装配（避免健康检查连 6379）
+spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisReactiveAutoConfiguration
+cinema:
+  datasource:
+    master:
+      url: jdbc:h2:mem:cinema;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE;DB_CLOSE_DELAY=-1
+      username: sa
+      password: ""
+      driver-class-name: org.h2.Driver
+    replica:
+      url: jdbc:h2:mem:cinema;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE;DB_CLOSE_DELAY=-1
+      username: sa
+      password: ""
+      driver-class-name: org.h2.Driver
+  order:
+    # 本地演示用短超时：订单 15s 未支付自动取消（MQ TTL 20s = 15s + 5s 宽限）
+    timeout: ${ORDER_TIMEOUT:PT15S}
+    timeout-grace: PT5S
+  internal:
+    # 本地联调放行内部接口（生产/集成必须配置真实 token）
+    dev-allow-anonymous-internal: true
