@@ -1,0 +1,14 @@
+**
+!backend/
+!backend/member2/
+!backend/member2/**
+!backend/member3/
+!backend/member3/**
+!backend/member5/
+!backend/member5/**
+**/target/
+**/.env
+**/.env.*
+**/*.log
+**/*.jar
+**/*.zip

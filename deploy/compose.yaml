@@ -1,0 +1,247 @@
+name: cinema-member6
+
+x-java-healthcheck: &java-healthcheck
+  interval: 10s
+  timeout: 5s
+  retries: 12
+  start_period: 30s
+
+x-java-service: &java-service
+  init: true
+  stop_grace_period: 30s
+  mem_limit: 512m
+
+services:
+  mysql:
+    image: mysql:8.4.13
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in deploy/.env}
+      MYSQL_DATABASE: cinema
+      MYSQL_USER: cinema
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in deploy/.env}
+      TZ: Asia/Shanghai
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - type: bind
+        source: ../backend/member2/auth-service/src/main/resources/db/schema.sql
+        target: /docker-entrypoint-initdb.d/01-auth.sql
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ../backend/member5/checkin-service/src/main/resources/db/schema.sql
+        target: /docker-entrypoint-initdb.d/02-checkin.sql
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ../backend/member3/database/init/01-schedule.sql
+        target: /docker-entrypoint-initdb.d/03-schedule.sql
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ../backend/member3/database/migrations/V3__stable_seats_lifecycle.sql
+        target: /docker-entrypoint-initdb.d/04-schedule-v3.sql
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ../backend/member3/database/migrations/V4__operation_results.sql
+        target: /docker-entrypoint-initdb.d/05-schedule-v4.sql
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./mysql/schedule-grants.sql
+        target: /docker-entrypoint-initdb.d/06-schedule-grants.sql
+        read_only: true
+        bind: {create_host_path: false}
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          MYSQL_PWD="$$MYSQL_PASSWORD" mysql --protocol=TCP -h 127.0.0.1 -u "$$MYSQL_USER"
+          -e 'SELECT 1 FROM cinema.cinema_user LIMIT 1; SELECT 1 FROM cinema.checkin_record LIMIT 1; SELECT 1 FROM cinema_schedule.operation_result LIMIT 1;'
+          >/dev/null
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  nacos:
+    image: nacos/nacos-server:v2.4.3
+    hostname: cinema-nacos
+    environment:
+      MODE: standalone
+      PREFER_HOST_MODE: hostname
+      NACOS_AUTH_ENABLE: "false"
+      JVM_XMS: 256m
+      JVM_XMX: 512m
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8848/nacos/v1/console/health/readiness"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 20s
+
+  rabbitmq:
+    image: rabbitmq:4.2-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: cinema
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?Set RABBITMQ_PASSWORD in deploy/.env}
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_running"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 20s
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    hostname: cinema-rabbitmq
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.19.26
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      node.store.allow_mmap: "false"
+      ES_JAVA_OPTS: "-Xms512m -Xmx512m"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:9200/_cluster/health?wait_for_status=yellow&timeout=5s"]
+      interval: 10s
+      timeout: 7s
+      retries: 20
+      start_period: 30s
+    volumes:
+      - elasticsearch-data:/usr/share/elasticsearch/data
+
+  auth-service:
+    <<: *java-service
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: auth-service
+    environment:
+      SERVER_PORT: "8081"
+      DB_URL: jdbc:mysql://mysql:3306/cinema?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+      DB_USERNAME: cinema
+      DB_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in deploy/.env}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in deploy/.env}
+      CORS_ALLOWED_ORIGINS: http://localhost:${GATEWAY_PORT:-8080},http://127.0.0.1:${GATEWAY_PORT:-8080}
+      MANAGEMENT_ENDPOINT_HEALTH_PROBES_ENABLED: "true"
+      MANAGEMENT_ENDPOINT_HEALTH_GROUP_READINESS_INCLUDE: readinessState,db
+      CHECKER_BOOTSTRAP_ENABLED: ${CHECKER_BOOTSTRAP_ENABLED:-true}
+      CHECKER_USERNAME: ${CHECKER_USERNAME:-checker01}
+      CHECKER_PASSWORD: ${CHECKER_PASSWORD:-}
+    depends_on:
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      <<: *java-healthcheck
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8081/actuator/health/readiness"]
+
+  schedule-service:
+    <<: *java-service
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: schedule-service
+    environment:
+      SCHEDULE_PORT: "8083"
+      SPRING_PROFILES_ACTIVE: member2-compat
+      DB_URL: jdbc:mysql://mysql:3306/cinema_schedule?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+      DB_USER: cinema
+      DB_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in deploy/.env}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in deploy/.env}
+      CORS_ALLOWED_ORIGINS: http://localhost:${GATEWAY_PORT:-8080},http://127.0.0.1:${GATEWAY_PORT:-8080}
+      NACOS_SERVER_ADDR: nacos:8848
+      SENTINEL_DASHBOARD: ""
+      CINEMA_ORDERS_TRANSPORT: unconnected
+      SCHEDULE_ORDER_BEARER_TOKEN: ${SCHEDULE_ORDER_BEARER_TOKEN:?Set SCHEDULE_ORDER_BEARER_TOKEN in deploy/.env}
+      SCHEDULE_CHECKIN_BEARER_TOKEN: ${SCHEDULE_CHECKIN_BEARER_TOKEN:?Set SCHEDULE_CHECKIN_BEARER_TOKEN in deploy/.env}
+      SCHEDULE_COORDINATOR_BEARER_TOKEN: ${SCHEDULE_COORDINATOR_BEARER_TOKEN:?Set SCHEDULE_COORDINATOR_BEARER_TOKEN in deploy/.env}
+    depends_on:
+      mysql:
+        condition: service_healthy
+      nacos:
+        condition: service_healthy
+    healthcheck:
+      <<: *java-healthcheck
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8083/actuator/health/readiness"]
+
+  checkin-service:
+    <<: *java-service
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: checkin-service
+    environment:
+      SERVER_PORT: "8082"
+      MANAGEMENT_PORT: "18082"
+      DB_URL: jdbc:mysql://mysql:3306/cinema?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+      DB_USERNAME: cinema
+      DB_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in deploy/.env}
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_USERNAME: cinema
+      SPRING_RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:?Set RABBITMQ_PASSWORD in deploy/.env}
+      ES_BASE_URL: http://elasticsearch:9200
+    depends_on:
+      mysql:
+        condition: service_healthy
+      auth-service:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      elasticsearch:
+        condition: service_healthy
+    healthcheck:
+      <<: *java-healthcheck
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:18082/actuator/health"]
+
+  nginx:
+    image: nginx:1.28-alpine
+    ports:
+      - "127.0.0.1:${GATEWAY_PORT:-8080}:80"
+    volumes:
+      - type: bind
+        source: ./nginx/default.conf
+        target: /etc/nginx/conf.d/default.conf
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ../frontend/unpackage/dist/build/h5
+        target: /usr/share/nginx/html
+        read_only: true
+        bind: {create_host_path: true}
+    depends_on:
+      auth-service:
+        condition: service_healthy
+      schedule-service:
+        condition: service_healthy
+      checkin-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    ports:
+      - "127.0.0.1:${PROMETHEUS_PORT:-9090}:9090"
+    volumes:
+      - type: bind
+        source: ../backend/member5/monitoring/prometheus.yml
+        target: /etc/prometheus/prometheus.yml
+        read_only: true
+        bind: {create_host_path: false}
+    depends_on:
+      checkin-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:9090/-/ready"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  mysql-data:
+  rabbitmq-data:
+  elasticsearch-data:
