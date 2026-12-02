@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-01 Asia/Shanghai",
+  "result": "PASS",
+  "request": "GET /api/orders USER/ADMIN allowlist",
+  "peerCommit": "cb913ced98990e679e663237a2def5bbfea40966",
+  "command": "mvn -f backend/member2/pom.xml -B clean install",
+  "suites": [
+    {
+      "name": "edu.cinema.auth.ExternalBusinessTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 3
+    },
+    {
+      "name": "edu.cinema.auth.FrontendOriginCompatibilityTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "edu.cinema.auth.LoggingTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "edu.cinema.auth.Member5AccountCompatibilityTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "edu.cinema.auth.NonWebSecurityAutoConfigurationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "edu.cinema.auth.SecurityIntegrationTest",
+      "tests": 24,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "tests": 46,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 3,
+  "passed": 43,
+  "scope": "Real JWT/security-chain URL role tests with test fixture; peer source owner filtering reviewed, no real order DB list HTTP in this run"
+}

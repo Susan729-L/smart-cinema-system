@@ -3,6 +3,7 @@ package edu.cinema.security;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.beans.factory.ObjectProvider;
@@ -26,6 +27,7 @@ import java.util.List;
 
 /** Main business application only. Never add this dependency to the Shiro ticket service. */
 @AutoConfiguration(before = org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfiguration.class)
+@ConditionalOnWebApplication(type = ConditionalOnWebApplication.Type.SERVLET)
 @EnableMethodSecurity
 @EnableConfigurationProperties(CinemaSecurityProperties.class)
 public class CinemaSecurityAutoConfiguration {
@@ -89,7 +91,7 @@ public class CinemaSecurityAutoConfiguration {
                 .requestMatchers("/ticket-admin/**", "/actuator/**").denyAll()
                 .requestMatchers("/api/admin/**", "/api/statistics/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.POST, "/api/orders", "/api/orders/*/simulate-payment", "/api/orders/*/cancel").hasRole("USER")
-                .requestMatchers(HttpMethod.GET, "/api/orders/*", "/api/search/orders").hasAnyRole("USER", "ADMIN")
+                .requestMatchers(HttpMethod.GET, "/api/orders", "/api/orders/*", "/api/search/orders").hasAnyRole("USER", "ADMIN")
                 .requestMatchers(HttpMethod.GET, "/api/auth/me").authenticated()
                 .anyRequest().denyAll())
             .exceptionHandling(e -> e
