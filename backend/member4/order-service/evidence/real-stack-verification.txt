@@ -1,0 +1,9 @@
+=== 真实环境复测证据（2026-12-01 16:43）===
+[环境] MySQL 8.4.13 master 3306 / replica 3307 (server-id 2, read_only) / Redis 8.10.3 (auth) / RabbitMQ 4.4.1 / 成员3排期 demo 38081
+[压测] 200 并发 / 10 座 (seatId 1..10): 成功 10, 409=190, 异常 0, wallClock=4652ms, avg=4042ms, max=4580ms
+[Redis 锁] seat_lock:1:{1..10} 恰好 10 键, TTL 随订单超时, token 32位随机; 支付/超时后按 token 释放, 终态残留 0
+[MySQL 终态-压测后] orders: PENDING=10; showtime_seat: HELD=10 AVAILABLE=30; 重复座位=0; Redis键数=订单数=10
+[超时链路] 70s 后: PENDING 10→CANCELLED 10, 座位 HELD→AVAILABLE, PAID 1 不受影响
+[支付] seat 11: PAID, ticket TGZD9XV6AQDV2GDWH checked_in=0, 座位 SOLD, Redis 锁释放
+[主从] SHOW REPLICA STATUS: IO=Yes SQL=Yes Seconds_Behind=0; 副本座位/订单数据与主库一致
+[连接] 主库 max_connections=20 曾被打满 → 应用池收紧 master 12/replica 8; my.ini 已改 150 待管理员重启生效

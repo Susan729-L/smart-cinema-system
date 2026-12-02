@@ -1,0 +1,27 @@
+# 真实中间件：MySQL 主从 + Redis + 成员3排期
+# 凭据与地址全部走环境变量，不硬编码、不入库 Git
+cinema:
+  datasource:
+    master:
+      url: ${CINEMA_MASTER_URL:jdbc:mysql://127.0.0.1:3306/cinema?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true}
+      username: ${DB_USERNAME:cinema}
+      password: ${DB_PASSWORD:}
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      hikari:
+        maximum-pool-size: ${MASTER_POOL_MAX:12}
+        minimum-idle: ${MASTER_POOL_MIN:3}
+    replica:
+      url: ${CINEMA_REPLICA_URL:jdbc:mysql://127.0.0.1:3307/cinema?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai}
+      username: ${DB_USERNAME:cinema}
+      password: ${DB_PASSWORD:}
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      hikari:
+        maximum-pool-size: ${REPLICA_POOL_MAX:8}
+        minimum-idle: ${REPLICA_POOL_MIN:2}
+  redis:
+    host: ${REDIS_HOST:127.0.0.1}
+    port: ${REDIS_PORT:6379}
+  schedule:
+    base-url: ${SCHEDULE_BASE_URL:http://127.0.0.1:38081}
+  internal:
+    dev-allow-anonymous-internal: false

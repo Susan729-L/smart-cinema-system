@@ -1,0 +1,2 @@
+File	Position	Binlog_Do_DB	Binlog_Ignore_DB	Executed_Gtid_Set
+binlog.000069	77378			
