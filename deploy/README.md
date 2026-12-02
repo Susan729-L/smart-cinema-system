@@ -1,63 +1,41 @@
-# 成员 6 部署入口
+# 影院系统统一部署
 
-这套 Compose 用于当前分支的第一阶段联调。它从仓库源码构建认证、排期和检票服务，由 Nginx 提供统一入口，使用 MySQL、Nacos、RabbitMQ、Elasticsearch 和 Prometheus。真实订单和订单 Pod 故障实验在订单服务交付后接入。
-
-## 启动
-
-在装有 Docker Engine 和 Compose V2 的机器上，从项目根目录运行。Windows 使用 Docker Desktop 的 Linux 容器模式。
+在 Windows 启动 Docker Desktop 的 Linux 容器模式，从项目根目录执行：
 
 ```powershell
 .\deploy\start.ps1
 ```
 
-首次启动会根据 `.env.example` 生成本地 `deploy/.env`，包括共享检票员密码和各服务凭据。再次运行会使用已有配置。第一次构建需要拉取基础镜像和 Maven 依赖。脚本等待各服务通过健康检查后再显示状态。
+首次启动按 `.env.example` 生成 `deploy/.env`，然后构建 H5 和 Java 服务镜像并等待 Compose 健康检查。首次构建会拉取镜像和依赖。提交代码时仅使用配置模板 `.env.example`。
 
-也可以在 `deploy/` 内将 `.env.example` 复制为 `.env`，填写空值后直接运行 Compose。JWT 密钥和三个内部服务凭据分别使用至少 32 字符的随机值。检票员密码须为 8 至 64 个字符，且最多 72 个 UTF-8 字节。
-
-```sh
-docker compose config --quiet
-docker compose up -d --build --wait --wait-timeout 300
-docker compose ps
-```
-
-| 服务 | 构建目录或实例 | 访问入口 |
-| --- | --- | --- |
-| 认证 | `backend/member2/auth-service` | `/api/auth/**` |
-| 排期 | `backend/member3/cinema-schedule-service` | `/api/movies`、`/api/cinemas`、`/api/halls`、`/api/showtimes` 及对应排期管理 API |
-| 检票 | `backend/member5/checkin-service` | `/ticket-admin/api/**` |
-| Nginx | `deploy/nginx/default.conf` | `http://127.0.0.1:8080` |
-| Prometheus | `backend/member5/monitoring/prometheus.yml` | `http://127.0.0.1:9090/targets` |
-
-Dockerfile 先安装成员 2 的公共依赖，再用 Maven `member2-compat` profile 构建排期镜像。Compose 启动排期时也启用同名 Spring profile。MySQL 首次初始化按认证表、检票表、排期基础表、排期 V3/V4 迁移、账号授权的顺序执行。认证与检票共用 `cinema` 库，排期使用 `cinema_schedule` 库。首次启动时由认证服务创建共享检票员。已有 MySQL 数据卷继续使用原始账号及密码。
-
-## 接入前端 H5
-
-在装有 Node.js 22 的机器上，从项目根目录构建并启动 H5。
+默认入口是 `http://127.0.0.1:8080`，Prometheus 在 `http://127.0.0.1:9090/targets`。若保留上一版本的本机容器，可使用另一对端口：
 
 ```powershell
-.\frontend\deploy\local.ps1 build
-.\frontend\deploy\local.ps1 start
+$env:GATEWAY_PORT = '8086'
+$env:PROMETHEUS_PORT = '9096'
+.\deploy\start.ps1
 ```
 
-构建输出到 `frontend/unpackage/dist/build/h5/`，Compose 将这个目录只读挂载到 Nginx。页面与接口共用 `http://127.0.0.1:8080`，前端通过相对路径调用 `/api/` 和 `/ticket-admin/api/`。H5 产物就位前，可以继续通过该入口调用后端接口。
+| 服务 | 主机入口中的请求或容器地址 |
+| --- | --- |
+| Nginx | `/`，托管镜像中的 H5 页面与资源 |
+| 认证 | `/api/auth/**`，`auth-service:8081` |
+| 排期 | `/api/movies`、`/api/cinemas`、`/api/halls`、`/api/showtimes` 及其管理接口，`schedule-service:8083` |
+| 订单 | `/api/orders`、`/api/orders/**`、`/api/showtimes/{id}/seats`，`order-service:8084` |
+| 检票 | `/ticket-admin/api/**`，`checkin-service:8082` |
+| 后台对账 | `coordinator:8085`，通过 ZooKeeper 选主，访问排期和订单内部接口 |
+| 指标 | Prometheus 从 `checkin-service:18082` 抓取 |
 
-## 检查运行情况
+空 MySQL 数据卷按认证、订单、检票、排期及其迁移的顺序初始化。认证、订单和检票共享 `cinema` 库，排期使用 `cinema_schedule`。Compose 项目名是 `cinema-member6-integrated`，与第一阶段的 `cinema-member6` 数据卷独立。订单默认通过两个连接池访问同一 MySQL，已有只读副本时可配置 `ORDER_REPLICA_JDBC_URL` 指向副本。
 
-在项目根目录用 Python 3 运行下面的检查。脚本会提示输入 `deploy/.env` 中的 `CHECKER_PASSWORD`。端口或用户名改过时，分别传入 `--base-url` 和 `--username`。检查覆盖 JWT 登录及身份查询、电影和场次查询、检票入口的同源跳转，以及使用 Shiro 会话访问受保护接口。电影和场次查询返回空列表也可通过，因为初始排期数据只包含影院与影厅。
+购票用户可以在 H5 注册并登录。排期管理员通过管理接口新增电影和场次，再执行初始化和开售。空库默认只有影院和影厅。个人订单用 JWT 鉴权并按用户归属读取，模拟支付返回真实入库的票券码。检票员使用 `deploy/.env` 生成的本地检票账号登录，用 Shiro 会话核销票券。
 
-```sh
-python deploy/smoke.py
-```
+在 `deploy/` 中可查看容器状态和日志。Nginx 访问日志记录 upstream 和后端响应的 `traceId`，便于定位对应请求。
 
-在 `deploy/` 中运行以下命令集中查看状态与日志。Nginx 访问日志记录应用返回的 `traceId`，可用它定位后端同一次请求的日志。Prometheus 的目标页应显示检票服务为 `UP`。停止 Compose 后，数据库、消息队列和搜索数据保留在各自的命名卷中。
-
-```sh
+```powershell
 docker compose ps
-docker compose logs --tail=100 auth-service schedule-service checkin-service nginx
-docker compose logs -f
+docker compose logs --tail=100 nginx auth-service schedule-service order-service checkin-service coordinator
 docker compose down
 ```
 
-## 订单服务 Kubernetes 验收
-
-[订单服务双副本配置与验收步骤](k8s/README.md) 包含 Deployment、ClusterIP Service、健康探针以及 Pod 故障恢复的记录方法。
+订单 Kubernetes 配置见[双副本和故障恢复验收](k8s/README.md)。

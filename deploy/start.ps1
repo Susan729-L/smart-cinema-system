@@ -33,6 +33,19 @@ try {
             $file.Dispose()
         }
         Write-Host 'Created deploy/.env with local credentials.'
+    } else {
+        $path = Join-Path $PSScriptRoot '.env'
+        $current = [IO.File]::ReadAllText($path)
+        $orderSecrets = @('REDIS_PASSWORD', 'ORDER_SERVICE_BEARER_TOKEN', 'ORDER_RECONCILE_BEARER_TOKEN')
+        $additions = foreach ($name in $orderSecrets) {
+            if ($current -notmatch ('(?m)^\s*' + $name + '\s*=')) {
+                $name + '=' + (New-LocalSecret)
+            }
+        }
+        if ($additions) {
+            [IO.File]::AppendAllText($path, "`n" + ($additions -join "`n") + "`n")
+            Write-Host 'Added missing local order credentials to deploy/.env.'
+        }
     }
 
     & docker compose --env-file .env -f compose.yaml config --quiet

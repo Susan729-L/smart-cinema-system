@@ -1,25 +1,24 @@
 <template>
   <view class="order-page">
-    <view v-if="seat" class="order-shell">
+    <view v-if="loading" class="empty" role="status">正在查询购票信息…</view>
+    <view v-else-if="seat" class="order-shell">
       <view class="order-header">
         <text class="cinema-name">{{ showtime.cinema }}</text>
         <text class="title">{{ order ? '订单详情' : '核对购票信息' }}</text>
-        <text class="demo-note">课程演示 · 模拟购票</text>
       </view>
 
       <view class="order-layout">
         <view class="ticket">
           <view class="movie">
-            <image v-if="movie" class="poster" :src="movie.poster" mode="aspectFill" />
+            <image v-if="showtime.poster" class="poster" :src="showtime.poster" mode="aspectFill" />
             <view class="movie-info">
               <text class="movie-title">{{ showtime.movieTitle }}</text>
-              <text class="muted">{{ showtime.language }}</text>
               <text class="movie-time">{{ showtime.date }} {{ showtime.startTime }}</text>
             </view>
           </view>
           <view class="details">
             <view class="detail-row"><text>影院及影厅</text><text>{{ showtime.cinema }} · {{ showtime.hall }}</text></view>
-            <view class="detail-row"><text>座位</text><text class="seat-label">{{ seat.row }}排 {{ seat.column }}座</text></view>
+            <view class="detail-row"><text>座位</text><text class="seat-label">{{ seat.row ? `${seat.row} 排 ${seat.column} 座` : seat.seatCode }}</text></view>
             <view class="detail-row"><text>票数</text><text>1 张</text></view>
           </view>
         </view>
@@ -43,31 +42,31 @@
           </view>
           <text v-if="error" class="message error">{{ error }}</text>
           <template v-if="order?.status === 'PENDING'">
-            <text class="message">模拟支付无需付款。</text>
-            <button class="primary-button" @click="payOrder">模拟支付</button>
-            <button class="back-button" @click="cancelOrder">取消订单</button>
+            <text class="message">{{ expired ? '已到支付截止时间，正在查询订单状态。' : '模拟支付无需付款。' }}</text>
+            <button class="primary-button" :disabled="busy || expired" @click="payOrder">模拟支付</button>
+            <button class="back-button" :disabled="busy" @click="cancelOrder">取消订单</button>
             <button class="back-button" @click="goHome">返回首页</button>
           </template>
           <template v-else-if="order?.status === 'PAID'">
             <view class="demo-pass">
-              <text>电子票 · 演示</text>
+              <text>电子票</text>
               <text class="ticket-code">{{ order.ticketCode }}</text>
             </view>
             <button class="primary-button" @click="goHome">返回首页</button>
           </template>
           <template v-else-if="order">
-            <text class="message">{{ order.expired ? '支付超时，订单已自动取消。' : '订单已取消。' }}</text>
+            <text class="message">订单已取消。</text>
             <button class="primary-button" @click="returnToSeats">重新选座</button>
           </template>
           <template v-else>
-            <button class="primary-button" @click="submitOrder">提交模拟订单</button>
+            <button class="primary-button" :disabled="busy" @click="submitOrder">提交订单</button>
             <button class="back-button" @click="returnToSeats">返回选座</button>
           </template>
         </view>
       </view>
     </view>
     <view v-else class="empty">
-      <text class="title">{{ error || (orderNo ? '找不到这笔模拟订单' : '座位信息无效或不可用') }}</text>
+      <text class="title">{{ error || (orderNo ? '找不到这笔订单' : '座位信息无效或不可用') }}</text>
       <button v-if="orderNo" class="primary-button" @click="goHome">返回首页</button>
       <button v-else class="primary-button" @click="returnToSeats">返回选座</button>
     </view>
@@ -75,159 +74,168 @@
 </template>
 
 <script>
-import { movies, getShowtime, getSeats } from '../../mock/cinema.js'
-import { findOrder, orderStatusLabel, placeOrder, updateOrderStatus } from '../../mock/orders.js'
+import { getSeats, getShowtime, goToLogin, orderStatusLabel, requestOrder } from '../../api/cinema.js'
+
+const detailPath = '/pages/order/order'
+const shanghaiTime = value => Date.parse(value + '+08:00')
 
 export default {
   data() {
-    return { showtime: null, seat: null, order: null, now: Date.now(), timer: null, orderNo: '', error: '' }
+    return {
+      showtime: null,
+      showtimeId: '',
+      seatId: '',
+      seat: null,
+      order: null,
+      orderNo: '',
+      idempotencyKey: '',
+      now: Date.now(),
+      nextRefresh: 0,
+      timer: null,
+      loading: false,
+      busy: false,
+      error: ''
+    }
   },
   computed: {
-    movie() {
-      return movies.find(movie => movie.id === this.showtime?.movieId)
-    },
     amount() {
-      return (this.order?.amount ?? this.showtime?.price ?? 0).toFixed(2)
+      return Number(this.order?.amount ?? this.showtime?.price ?? 0).toFixed(2)
     },
-    statusLabel() {
-      return this.order ? orderStatusLabel(this.order) : ''
-    },
-    statusClass() {
-      return this.order?.status.toLowerCase()
+    statusLabel() { return this.order ? orderStatusLabel(this.order) : '' },
+    statusClass() { return this.order?.status.toLowerCase() },
+    expired() {
+      return this.order?.status === 'PENDING' && shanghaiTime(this.order.expireAt) <= this.now
     },
     countdown() {
       if (!this.order) return ''
-      const remaining = Math.max(0, Math.ceil((Date.parse(this.order.expireAt) - this.now) / 1000))
-      const minutes = String(Math.floor(remaining / 60)).padStart(2, '0')
-      const seconds = String(remaining % 60).padStart(2, '0')
-      return minutes + ':' + seconds
+      const remaining = Math.max(0, Math.ceil((shanghaiTime(this.order.expireAt) - this.now) / 1000))
+      return String(Math.floor(remaining / 60)).padStart(2, '0') + ':' + String(remaining % 60).padStart(2, '0')
     },
     deadline() {
-      return this.order ? new Date(this.order.expireAt).toLocaleString('zh-CN', {
-        timeZone: 'Asia/Shanghai',
-        hour12: false
-      }) : ''
+      return this.order?.expireAt.replace('T', ' ').slice(0, 19) || ''
+    },
+    returnUrl() {
+      if (this.orderNo) return detailPath + '?orderNo=' + encodeURIComponent(this.orderNo)
+      return detailPath + '?showtimeId=' + encodeURIComponent(this.showtimeId) + '&seatId=' + encodeURIComponent(this.seatId)
     }
   },
   onLoad({ showtimeId = '', seatId = '', orderNo = '' } = {}) {
+    this.showtimeId = showtimeId
+    this.seatId = seatId
     this.orderNo = orderNo
-    if (orderNo) return
-    this.showtime = getShowtime(showtimeId)
-    this.seat = this.showtime
-      ? getSeats(showtimeId).find(seat => seat.id === seatId && seat.status === 'AVAILABLE') || null
-      : null
   },
-  onShow() {
-    if (this.orderNo) this.loadOrder()
-  },
-  onHide() {
-    this.stopTimer()
-  },
-  onUnload() {
-    this.stopTimer()
-  },
+  onShow() { this.loadDetails() },
+  onHide() { this.stopTimer() },
+  onUnload() { this.stopTimer() },
   methods: {
-    submitOrder() {
-      if (!this.seat || this.order) return
+    async loadDetails() {
+      this.loading = true
       this.error = ''
       try {
-        const order = placeOrder(this.showtime, this.seat)
-        if (!order) {
-          this.seat = null
-          return
+        if (this.orderNo) {
+          this.order = await requestOrder(this.orderEndpoint())
+          this.showtimeId = String(this.order.showtimeId)
+          this.showtime = await getShowtime(this.showtimeId).catch(() => ({
+            movieTitle: '场次 #' + this.showtimeId,
+            cinema: '影院',
+            hall: '影厅'
+          }))
+          this.seat = { seatCode: this.order.seatCode }
+          this.startTimer()
+        } else if (this.showtimeId && this.seatId) {
+          const [showtime, seats] = await Promise.all([getShowtime(this.showtimeId), getSeats(this.showtimeId)])
+          this.showtime = showtime
+          this.seat = seats.find(seat => seat.id === this.seatId && seat.status === 'AVAILABLE') || null
         }
-        this.orderNo = order.orderNo
-        this.order = order
-        uni.redirectTo({
-          url: '/pages/order/order?orderNo=' + encodeURIComponent(order.orderNo),
-          fail: () => this.startTimer()
-        })
-      } catch {
-        this.error = '无法保存订单，请检查浏览器存储设置后重试。'
+      } catch (error) {
+        this.handleError(error)
+      } finally {
+        this.loading = false
       }
     },
-    loadOrder() {
+    async submitOrder() {
+      if (this.busy || !this.seat || this.order) return
+      if (!this.idempotencyKey) {
+        this.idempotencyKey = globalThis.crypto?.randomUUID?.()
+          || ('booking-' + Date.now() + '-' + Math.random().toString(36).slice(2))
+      }
+      this.busy = true
       this.error = ''
       try {
-        this.order = findOrder(this.orderNo)
-        this.showtime = this.order?.showtime ?? null
-        this.seat = this.order?.seat ?? null
+        this.order = await requestOrder('/api/orders', {
+          method: 'POST',
+          header: { 'Idempotency-Key': this.idempotencyKey },
+          data: { showtimeId: Number(this.showtimeId), seatId: Number(this.seatId) }
+        })
+        this.orderNo = this.order.orderNo
         this.startTimer()
-      } catch {
-        this.error = '暂时无法读取订单。'
+        uni.redirectTo({ url: this.returnUrl })
+      } catch (error) {
+        this.handleError(error)
+      } finally {
+        this.busy = false
+      }
+    },
+    orderEndpoint() { return '/api/orders/' + encodeURIComponent(this.orderNo) },
+    async updateOrder(action) {
+      if (this.busy || this.order?.status !== 'PENDING') return
+      this.busy = true
+      this.error = ''
+      try {
+        this.order = await requestOrder(this.orderEndpoint() + '/' + action, { method: 'POST' })
+        this.startTimer()
+      } catch (error) {
+        this.handleError(error)
+        if (error.status === 409) await this.refreshStatus()
+      } finally {
+        this.busy = false
+      }
+    },
+    async refreshStatus() {
+      try {
+        this.order = await requestOrder(this.orderEndpoint())
+        if (this.order.status !== 'PENDING') this.stopTimer()
+      } catch (error) {
+        this.handleError(error)
       }
     },
     startTimer() {
       this.stopTimer()
-      this.checkExpiry()
+      this.now = Date.now()
+      this.nextRefresh = this.now
       if (this.order?.status === 'PENDING') {
-        this.timer = setInterval(() => this.checkExpiry(), 1000)
+        this.timer = setInterval(() => {
+          this.now = Date.now()
+          if (this.expired && this.now >= this.nextRefresh && !this.busy) {
+            this.nextRefresh = this.now + 5000
+            this.refreshStatus()
+          }
+        }, 1000)
       }
     },
     stopTimer() {
-      if (this.timer === null) return
-      clearInterval(this.timer)
+      if (this.timer !== null) clearInterval(this.timer)
       this.timer = null
     },
-    checkExpiry() {
-      if (this.order?.status !== 'PENDING') return
-      this.now = Date.now()
-      if (this.now < Date.parse(this.order.expireAt)) return
-      this.order = { ...this.order, status: 'CANCELLED', expired: true }
-      this.stopTimer()
+    handleError(error) {
+      this.error = error.message
+      if (error.status === 401) goToLogin(this.returnUrl)
     },
     payOrder() {
-      this.checkExpiry()
-      if (this.order?.status !== 'PENDING') return
-      this.saveStatus('PAID')
-    },
-    saveStatus(status) {
-      this.error = ''
-      try {
-        this.order = updateOrderStatus(this.orderNo, status)
-        if (!this.order) this.seat = null
-        this.stopTimer()
-      } catch {
-        this.error = '无法更新订单，请稍后重试。'
-      }
+      if (!this.expired) this.updateOrder('simulate-payment')
     },
     cancelOrder() {
-      this.checkExpiry()
-      if (this.order?.status !== 'PENDING') return
       uni.showModal({
         title: '取消订单',
-        content: '确定取消这笔模拟订单吗？',
-        success: ({ confirm }) => {
-          if (!confirm) return
-          this.checkExpiry()
-          if (this.order?.status !== 'PENDING') return
-          this.saveStatus('CANCELLED')
-        }
+        content: '确定取消这笔待支付订单吗？',
+        success: ({ confirm }) => { if (confirm) this.updateOrder('cancel') }
       })
     },
     returnToSeats() {
-      const previousPage = getCurrentPages().at(-2)
-      if (this.orderNo && previousPage?.route !== 'pages/seats/seats') {
-        uni.redirectTo({
-          url: '/pages/seats/seats?showtimeId=' + encodeURIComponent(this.showtime.id)
-        })
-        return
-      }
-      uni.navigateBack({
-        fail: () => {
-          if (this.showtime) {
-            uni.redirectTo({
-              url: '/pages/seats/seats?showtimeId=' + encodeURIComponent(this.showtime.id)
-            })
-          } else {
-            this.goHome()
-          }
-        }
-      })
+      if (!this.showtimeId) return this.goHome()
+      uni.redirectTo({ url: '/pages/seats/seats?showtimeId=' + encodeURIComponent(this.showtimeId) })
     },
-    goHome() {
-      uni.reLaunch({ url: '/pages/index/index' })
-    }
+    goHome() { uni.reLaunch({ url: '/pages/index/index' }) }
   }
 }
 </script>

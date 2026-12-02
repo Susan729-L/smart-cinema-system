@@ -1,6 +1,7 @@
 <template>
   <view class="seat-page">
-    <template v-if="showtime">
+    <view v-if="loading" class="invalid-state" role="status">正在查询座位…</view>
+    <template v-else-if="showtime && !error">
       <view class="booking-header">
         <view class="brand-row">
           <view class="brand"><text class="brand-mark">映</text><text>智慧影院</text></view>
@@ -18,7 +19,7 @@
       <view class="booking-layout">
         <view class="hall-panel">
           <view class="panel-top">
-            <view><text class="hall-title">{{ showtime.hall }}</text><text class="hall-subtitle">{{ showtime.language }} · 共 40 座</text></view>
+            <view><text class="hall-title">{{ showtime.hall }}</text><text class="hall-subtitle">共 {{ seats.length }} 座</text></view>
             <view class="legend">
               <view><text class="legend-chair"></text><text>可选</text></view>
               <view><text class="legend-chair legend-selected"></text><text>已选</text></view>
@@ -38,10 +39,10 @@
               <view class="center-line"></view>
               <view class="column-row">
                 <text class="row-label"></text>
-                <text v-for="column in 8" :key="column" class="column-label" :class="{ 'after-aisle': column === 5 }">{{ column }}</text>
+                <text v-for="column in columnCount" :key="column" class="column-label" :class="{ 'after-aisle': column === 5 }">{{ column }}</text>
               </view>
               <view v-for="(row, index) in seatRows" :key="index" class="seat-row">
-                <text class="row-label">{{ index + 1 }}</text>
+                <text class="row-label">{{ row[0].row }}</text>
                 <button
                   v-for="seat in row"
                   :key="seat.id"
@@ -79,7 +80,7 @@
               <button class="remove-seat" aria-label="取消所选座位" @click="selectedSeatId = ''">×</button>
             </view>
             <view v-else class="selection-empty"><text class="empty-seat-symbol">＋</text><text>选一个喜欢的位置</text><text class="empty-subtitle">座位将显示在这里</text></view>
-            <view class="booking-note"><text class="note-title">购票提示</text><text>每单限选 1 个座位。</text><text>当前为模拟场次。</text></view>
+            <view class="booking-note"><text class="note-title">购票提示</text><text>每单限选 1 个座位。</text></view>
           </view>
           <view class="checkout">
             <view class="price-line"><view><text class="total-label">合计</text><text class="total-price"><text class="currency">¥</text>{{ totalAmount }}</text></view><text class="ticket-unit">{{ selectedSeat ? '1 张电影票' : '尚未选座' }}</text></view>
@@ -87,22 +88,29 @@
           </view>
         </view>
       </view>
-      <text class="demo-footer">前端演示 · 座位实际可售状态以接入后的服务端校验为准</text>
     </template>
-    <view v-else class="invalid-state"><text class="invalid-title">暂时找不到这个场次</text><text>返回首页，重新选择电影和场次。</text><button @click="goHome">返回首页</button></view>
+    <view v-else class="invalid-state"><text class="invalid-title">{{ error || '暂时找不到这个场次' }}</text><button v-if="showtimeId" @click="loadSeats">重试</button><button @click="goHome">返回首页</button></view>
   </view>
 </template>
 
 <script>
-import { getShowtime, getSeats } from '../../mock/cinema.js'
+import { getShowtime, getSeats } from '../../api/cinema.js'
 
 export default {
   data() {
-    return { showtime: null, seats: [], selectedSeatId: '' }
+    return { showtimeId: '', showtime: null, seats: [], selectedSeatId: '', loading: false, error: '' }
   },
   computed: {
     seatRows() {
-      return Array.from({ length: 5 }, (_, index) => this.seats.filter(seat => seat.row === index + 1))
+      const rows = new Map()
+      for (const seat of this.seats) {
+        if (!rows.has(seat.row)) rows.set(seat.row, [])
+        rows.get(seat.row).push(seat)
+      }
+      return [...rows.values()]
+    },
+    columnCount() {
+      return this.seats.reduce((count, seat) => Math.max(count, seat.column), 0)
     },
     selectedSeat() {
       return this.seats.find(seat => seat.id === this.selectedSeatId && seat.status === 'AVAILABLE') || null
@@ -111,13 +119,23 @@ export default {
       return this.selectedSeat && this.showtime ? this.showtime.price.toFixed(2) : '0.00'
     }
   },
-  onLoad(options) {
-    const id = options.showtimeId || ''
-    this.showtime = getShowtime(id)
-    this.seats = getSeats(id)
-    this.selectedSeatId = ''
-  },
+  onLoad({ showtimeId } = {}) { this.showtimeId = showtimeId || '' },
+  onShow() { if (this.showtimeId) this.loadSeats() },
   methods: {
+    async loadSeats() {
+      this.loading = true
+      this.error = ''
+      try {
+        const [showtime, seats] = await Promise.all([getShowtime(this.showtimeId), getSeats(this.showtimeId)])
+        this.showtime = showtime
+        this.seats = seats
+        if (!this.selectedSeat) this.selectedSeatId = ''
+      } catch (error) {
+        this.error = error.message
+      } finally {
+        this.loading = false
+      }
+    },
     seatClass(seat) {
       if (seat.status === 'SOLD') return 'sold'
       if (seat.status === 'HELD') return 'held'

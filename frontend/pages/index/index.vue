@@ -1,26 +1,52 @@
 <template>
   <view class="cinema-page"><view class="shell">
-    <view class="topbar"><view class="brand"><text class="brand-mark">映</text><text>智慧影院</text><text class="location">示范影院</text></view><view class="home-links"><button class="orders-button" @click="openDashboard">运营看板</button><button class="orders-button" @click="openOrders">我的订单</button></view></view>
-    <view class="hero"><view class="hero-copy"><text class="hero-kicker">光影相伴 · 即刻出发</text><text class="hero-title">下一场好电影，<br/>从这里开始。</text><text class="hero-description">科幻、青春与奇幻，找到属于你的那一场。</text><button class="hero-button" @click="buyTicket(movies[0])">探索《星际归途》 ↗</button></view><view class="hero-art"><view class="orbit"></view><image class="hero-poster poster-back" :src="movies[1].poster" mode="aspectFill"/><image class="hero-poster poster-front" :src="movies[0].poster" mode="aspectFill"/></view></view>
+    <view class="topbar">
+      <view class="brand"><text class="brand-mark">映</text><text>智慧影院</text></view>
+      <view class="home-links">
+        <button class="orders-button" @click="openLogin()">{{ authUsername || '账号登录' }}</button>
+        <button class="orders-button" @click="openLogin('checkin')">检票员登录</button>
+        <button class="orders-button" @click="openDashboard">看板演示</button>
+        <button class="orders-button" @click="openOrders">我的订单</button>
+      </view>
+    </view>
+    <view class="hero"><view class="hero-copy"><text class="hero-kicker">光影相伴 · 即刻出发</text><text class="hero-title">下一场好电影，<br/>从这里开始。</text><text class="hero-description">科幻、青春与奇幻，找到属于你的那一场。</text><button class="hero-button" @click="openShowtimes()">查看放映场次 ↗</button></view><view class="hero-art"><view class="orbit"></view><image class="hero-poster poster-back" src="/static/posters/summer.svg" mode="aspectFill"/><image class="hero-poster poster-front" src="/static/posters/space.svg" mode="aspectFill"/></view></view>
     <view class="section-heading"><view><text class="section-title">正在热映<text class="movie-count">{{ filteredMovies.length }} 部</text></text><text class="section-subtitle">选一部喜欢的电影，把时间交给故事</text></view><view class="search-box"><text class="search-icon">⌕</text><input v-model="keyword" class="search-input" placeholder="搜索电影名称" aria-label="搜索电影名称"/><button v-if="keyword" class="clear-search" aria-label="清空搜索" @click="keyword = ''">×</button></view></view>
     <view class="filters"><button v-for="category in categories" :key="category" class="filter-pill" :class="{ active: activeCategory === category }" @click="activeCategory = category">{{ category }}</button></view>
-    <view v-if="filteredMovies.length" class="movie-grid"><view v-for="movie in filteredMovies" :key="movie.id" class="movie-card"><view class="poster-wrap"><image class="movie-poster" :src="movie.poster" mode="aspectFill"/><text class="poster-badge">{{ movie.category }}</text><view class="poster-shade"></view><text class="poster-tagline">{{ movie.tagline }}</text></view><view class="movie-body"><view class="movie-heading"><text class="movie-title">{{ movie.title }}</text><text class="movie-duration">{{ movie.duration }} 分钟</text></view><text class="movie-genre">{{ movie.genre }}</text><text class="movie-description">{{ movie.synopsis }}</text><view class="movie-bottom"><view class="starting-price"><text class="currency">¥</text><text>{{ movie.price }}</text><text class="price-unit">起</text></view><button class="buy-button" @click="buyTicket(movie)">选座购票<text>→</text></button></view></view></view></view>
-    <view v-else class="no-movies"><text>没有找到匹配的电影</text><button @click="resetFilters">清除筛选，查看全部</button></view>
-    <view class="service-strip"><view><text class="service-number">01</text><view><text class="service-title">挑选电影</text><text class="service-detail">从喜欢的故事开始</text></view></view><view><text class="service-number">02</text><view><text class="service-title">选择座位</text><text class="service-detail">找到舒适的观影位置</text></view></view><view><text class="service-number">03</text><view><text class="service-title">确认购票</text><text class="service-detail">开启大银幕之旅</text></view></view></view>
-    <text class="footer">课程项目演示 · 当前影片与场次为模拟数据</text>
+    <view v-if="loading" class="no-movies" role="status">正在查询电影…</view>
+    <view v-else-if="error" class="no-movies" role="alert"><text>{{ error }}</text><button @click="loadMovies">重试</button></view>
+    <view v-else-if="filteredMovies.length" class="movie-grid"><view v-for="movie in filteredMovies" :key="movie.id" class="movie-card"><view class="poster-wrap"><image v-if="movie.posterUrl" class="movie-poster" :src="movie.posterUrl" mode="aspectFill"/><text class="poster-badge">{{ movie.genre }}</text></view><view class="movie-body"><view class="movie-heading"><text class="movie-title">{{ movie.title }}</text><text class="movie-duration">{{ movie.duration }} 分钟</text></view><text class="movie-description">{{ movie.description }}</text><view class="movie-bottom"><button class="buy-button" @click="openShowtimes(movie.id)">查看场次<text>→</text></button></view></view></view></view>
+    <view v-else class="no-movies"><text>{{ movies.length ? '没有找到匹配的电影' : '暂未发布电影' }}</text><button v-if="movies.length" @click="resetFilters">清除筛选，查看全部</button></view>
   </view></view>
 </template>
 <script>
-import { movies } from '../../mock/cinema.js'
+import { AUTH_SESSION_KEY, requestJson } from '../../api/cinema.js'
 export default {
-  data() { return { movies, keyword: '', activeCategory: '全部', categories: ['全部', '科幻', '青春', '动画'] } },
+  data() {
+    return { movies: [], keyword: '', activeCategory: '全部', authUsername: '', loading: true, error: '' }
+  },
   computed: {
+    categories() { return ['全部', ...new Set(this.movies.map(movie => movie.genre).filter(Boolean))] },
     filteredMovies() {
       const keyword = this.keyword.trim().toLowerCase()
-      return this.movies.filter(movie => (this.activeCategory === '全部' || movie.category === this.activeCategory) && movie.title.toLowerCase().includes(keyword))
+      return this.movies.filter(movie => (this.activeCategory === '全部' || movie.genre === this.activeCategory) && movie.title.toLowerCase().includes(keyword))
     }
   },
+  onLoad() { this.loadMovies() },
+  onShow() { this.authUsername = uni.getStorageSync(AUTH_SESSION_KEY)?.username || '' },
   methods: {
+    async loadMovies() {
+      this.loading = true
+      this.error = ''
+      try {
+        const movies = await requestJson('/api/movies')
+        if (!Array.isArray(movies)) throw new Error('影院服务返回了无法识别的电影数据。')
+        this.movies = movies
+      } catch (error) {
+        this.error = error.message
+      } finally {
+        this.loading = false
+      }
+    },
     openDashboard() {
       uni.navigateTo({ url: '/pages/dashboard/dashboard' })
     },
@@ -28,7 +54,15 @@ export default {
       uni.navigateTo({ url: '/pages/orders/orders' })
     },
     resetFilters() { this.keyword = ''; this.activeCategory = '全部' },
-    buyTicket(movie) { uni.navigateTo({ url: '/pages/showtimes/showtimes?movieId=' + movie.id, fail: error => uni.showModal({ title: '跳转失败', content: error.errMsg || '请稍后再试', showCancel: false }) }) }
+    openLogin(mode) {
+      uni.navigateTo({ url: '/pages/login/login' + (mode === 'checkin' ? '?mode=checkin' : '') })
+    },
+    openShowtimes(movieId) {
+      uni.navigateTo({
+        url: '/pages/showtimes/showtimes' + (movieId ? '?movieId=' + encodeURIComponent(movieId) : ''),
+        fail: error => uni.showModal({ title: '跳转失败', content: error.errMsg || '请稍后再试', showCancel: false })
+      })
+    }
   }
 }
 </script>

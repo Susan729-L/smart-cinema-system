@@ -1,0 +1,32 @@
+{
+  "verifiedAtUtc": "2026-12-01T13:57:03.760Z",
+  "result": "PASS",
+  "kubernetesVersion": "v1.36.1",
+  "kindVersion": "v0.32.0",
+  "context": "kind-cinema-pod-healing",
+  "namespace": "cinema-order-lab",
+  "deployment": "cinema-order-service",
+  "image": "cinema-order-service:member6",
+  "serviceRequest": "GET /api/showtimes/2/seats",
+  "dependencies": "MySQL, Redis, RabbitMQ and schedule service in the isolated cinema Compose project",
+  "baseline": {
+    "readyReplicas": 2,
+    "http200": 30,
+    "podRequests": {
+      "cinema-order-service-7d64ccf7cb-gfgpn": 16,
+      "cinema-order-service-7d64ccf7cb-lh4g5": 14
+    }
+  },
+  "failureInjection": {
+    "action": "kubectl delete pod",
+    "deletedPod": "cinema-order-service-7d64ccf7cb-gfgpn",
+    "firstObservedSingleReadyEndpointMs": 364,
+    "replacementPod": "cinema-order-service-7d64ccf7cb-8g7st",
+    "twoReadyEndpointsRestoredMs": 10989,
+    "requestsDuringRecovery": { "total": 48, "http200": 48, "failed": 0 },
+    "requestsAfterRecovery": { "total": 26, "http200": 26, "failed": 0 }
+  },
+  "finalReadyReplicas": 2,
+  "verifiedOriginalPodGone": true,
+  "verifiedReplacementServedRequests": true
+}

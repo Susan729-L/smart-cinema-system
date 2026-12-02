@@ -4,13 +4,13 @@
       <view class="heading">
         <view>
           <text class="title">我的订单</text>
-          <text class="note">当前浏览器中的模拟购票记录</text>
         </view>
         <button class="secondary" @click="goHome">返回首页</button>
       </view>
 
-      <view v-if="loadFailed" class="empty">
-        <text>暂时无法读取订单。</text>
+      <view v-if="loading" class="empty" role="status">正在查询订单…</view>
+      <view v-else-if="error" class="empty">
+        <text>{{ error }}</text>
         <button class="secondary" @click="refreshOrders">重试</button>
       </view>
       <view v-else-if="!orders.length" class="empty">
@@ -20,9 +20,9 @@
       <view v-else class="orders">
         <view v-for="order in orders" :key="order.orderNo" class="order-card">
           <view class="order-main">
-            <text class="movie">{{ order.showtime.movieTitle }}</text>
-            <text class="meta">{{ order.showtime.date }} {{ order.showtime.startTime }} · {{ order.showtime.hall }}</text>
-            <text class="meta">{{ order.seat.row }}排 {{ order.seat.column }}座 · ¥{{ order.amount.toFixed(2) }}</text>
+            <text class="movie">场次 #{{ order.showtimeId }}</text>
+            <text class="meta">下单时间 {{ order.createdAt.replace('T', ' ').slice(0, 19) }}</text>
+            <text class="meta">座位 {{ order.seatCode }} · ¥{{ Number(order.amount).toFixed(2) }}</text>
             <text class="order-number">订单号 {{ order.orderNo }}</text>
           </view>
           <view class="actions">
@@ -38,24 +38,28 @@
 </template>
 
 <script>
-import { listOrders, orderStatusLabel } from '../../mock/orders.js'
+import { goToLogin, orderStatusLabel, requestOrder } from '../../api/cinema.js'
 
 export default {
   data() {
-    return { orders: [], loadFailed: false }
+    return { orders: [], loading: false, error: '' }
   },
   onShow() {
     this.refreshOrders()
   },
   methods: {
     orderStatusLabel,
-    refreshOrders() {
+    async refreshOrders() {
+      this.loading = true
+      this.error = ''
       try {
-        this.orders = listOrders()
-        this.loadFailed = false
-      } catch {
+        this.orders = await requestOrder('/api/orders')
+      } catch (error) {
         this.orders = []
-        this.loadFailed = true
+        this.error = error.message
+        if (error.status === 401) goToLogin('/pages/orders/orders')
+      } finally {
+        this.loading = false
       }
     },
     openOrder(orderNo) {

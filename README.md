@@ -1,19 +1,19 @@
 # 智慧影院：小组协作仓库
 
-课程项目：高并发订票与检票系统。当前已导入成员二1.2.0、成员三兼容副本及成员五源码；前端、真实订单和统一部署待对应成员提交。
+高并发订票与检票系统课程项目。统一部署包含 H5、认证、排期、订单、检票与后台对账，启动方式见[部署说明](deploy/README.md)。
 
 | 路径 | 负责人 | 内容 |
 | --- | --- | --- |
 | frontend/ | 成员1 吕美玲 | Uni-app、ECharts、Nginx |
 | backend/member2/ | 成员2 卢钰钰 | Spring Security、JUnit、Logback；认证和公共模块 |
 | backend/member3/ | 成员3 蒋佳倩 | 排期、Nacos、Sentinel、ZooKeeper；已应用1.2.0安全桥 |
-| backend/member4/ | 成员4 代光金 | 真实订单、Redis、RabbitMQ、读写分离，待提交 |
+| backend/member4/ | 成员4 代光金 | 真实订单、Redis、RabbitMQ、读写分离 |
 | backend/member5/ | 成员5 李佳颖 | 独立Shiro检票、ES、Prometheus |
-| deploy/ | 成员6 林航宇 | Docker、Kubernetes、统一路由与系统验收，待提交 |
+| deploy/ | 成员6 林航宇 | Docker、Kubernetes、统一路由与系统验收 |
 
 先看 [协作步骤与各人待办](docs/TEAM-WORKFLOW.md) 和 [接入差异](docs/INTEGRATION.md)。各模块保留独立父POM，根目录没有统一Maven父工程，不要在根目录直接运行mvn。
 
-构建：先在 backend/member2 执行 `mvn clean install`，再在 backend/member3 执行 `mvn -Pmember2-compat clean verify`，在 backend/member5 执行 `mvn clean verify`。排期运行还需 Spring profile `member2-compat`。GitHub Actions提供本地测试检查，不代替真实中间件验收。
+分模块构建时先在 `backend/member2` 执行 `mvn clean install`，排期用 `-Pmember2-compat`，订单用 `-Pmember2,middleware`。统一部署脚本通过 Docker 完成这些构建及 H5 编译。GitHub Actions 提供基础测试检查，跨服务验证见[接入说明](docs/INTEGRATION.md)。
 
 仓库不提交JAR、依赖缓存、私有.env、运行日志或大体积压缩交付包。代码构建产物由Maven生成；必要真实截图/报告另行脱敏审核。
 

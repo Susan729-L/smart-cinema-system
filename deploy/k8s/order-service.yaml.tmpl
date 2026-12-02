@@ -19,6 +19,7 @@ spec:
       labels:
         app.kubernetes.io/name: cinema-order-service
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: order
           image: {{IMAGE}}
@@ -26,6 +27,12 @@ spec:
           ports:
             - name: http
               containerPort: {{CONTAINER_PORT}}
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 512Mi
 {{ENVIRONMENT}}
           startupProbe:
             httpGet:

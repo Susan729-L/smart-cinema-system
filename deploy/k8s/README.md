@@ -1,17 +1,22 @@
 # 订单服务双副本验收
 
-此配置面向成员 4 交付的真实订单服务。生成清单前，确认镜像标签、容器 HTTP 端口、就绪与存活探针路径，以及连接 MySQL、Redis、RabbitMQ 等依赖所需的环境变量。探针路径使用订单服务已提供的健康接口。演示使用单独的 Kubernetes 命名空间。
+统一 Compose 生成的订单镜像是 `cinema-order-service:member6`，容器端口 `8084`。就绪探针是 `/actuator/health/readiness`，存活探针是 `/actuator/health/liveness`。双副本使用单独的 Kubernetes 命名空间以及从集群可达的 MySQL、Redis、RabbitMQ 和排期服务。
 
 ## 生成与部署
 
-在 Docker Desktop 启用 Kubernetes 后，从项目根目录执行。下列变量按订单交接填写。订单镜像须已构建并能被集群节点读取。需要注入配置时，在同一命名空间准备对应的 ConfigMap 与 Secret，然后向生成脚本传入 `-ConfigMapName` 和 `-SecretName`。真实凭据保存在 Secret 中。
+从项目根目录生成清单。部署前确认订单镜像已构建并能被 Kubernetes 节点读取。在验收命名空间创建 ConfigMap 与 Secret，变量名沿用 Compose 的 `order-service` 配置。将默认 Docker DNS 地址换成集群可达的地址，保持内部接口的 scope 和密钥对应。Secret 负责数据库、Redis、RabbitMQ、JWT 及内部调用凭据。
 
 ```powershell
 $manifest = Join-Path $env:TEMP 'cinema-order-service.yaml'
-.\deploy\k8s\New-OrderManifest.ps1 -Image $orderImage -ContainerPort $orderPort `
-    -ReadinessPath $orderReadinessPath -LivenessPath $orderLivenessPath |
+.\deploy\k8s\New-OrderManifest.ps1 -Image 'cinema-order-service:member6' -ContainerPort 8084 `
+    -ReadinessPath '/actuator/health/readiness' -LivenessPath '/actuator/health/liveness' `
+    -ConfigMapName 'cinema-order-config' -SecretName 'cinema-order-secrets' |
     Set-Content -LiteralPath $manifest -Encoding utf8
+```
 
+开启并连接 Docker Desktop Kubernetes，然后把配置、密钥和生成的清单应用到同一个命名空间：
+
+```powershell
 kubectl --context docker-desktop create namespace cinema-order-lab
 kubectl --context docker-desktop -n cinema-order-lab apply -f $manifest
 kubectl --context docker-desktop -n cinema-order-lab rollout status deployment/cinema-order-service
@@ -33,4 +38,10 @@ kubectl @lab get endpointslices -l kubernetes.io/service-name=cinema-order-servi
 kubectl @lab logs -l app.kubernetes.io/name=cinema-order-service --prefix=true --tail=100
 ```
 
-本机浏览器和 Nginx 的 `8080` 入口用于第一阶段的 Compose 联调。上述双副本实验从集群内访问 Service，具体业务路径以成员 4 的真实订单接口为准。
+集群内可调用已经开售场次的 `GET /api/showtimes/{id}/seats` 验证订单和排期依赖。Compose 的本机入口可用来独立验证购票与核销链路。
+
+## 订单 Pod 自愈实测
+
+本轮在 Docker Desktop 上通过独立的 kind 集群运行 Kubernetes v1.36.1。两个 Pod 使用 Compose 构建的 `cinema-order-service:member6` 镜像，连接同一验收环境的排期、MySQL、Redis 和 RabbitMQ。测试请求从集群内发给 Kubernetes Service，删除前两个 Pod 分别处理了 16 次和 14 次座位查询。
+
+删除一个 Pod 后，Service 由另一个就绪 Pod 继续响应。10.989 秒后观察到替代 Pod 加入 Service，恢复两个就绪端点。恢复期间 48 次查询和恢复后 26 次查询全部返回 HTTP 200，日志确认新 Pod 处理了真实座位查询。[验收记录](../../docs/verification-baseline/member6-k8s-pod-healing.json)

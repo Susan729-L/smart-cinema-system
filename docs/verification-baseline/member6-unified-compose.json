@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-01",
+  "composeProject": "cinema-member6-integrated",
+  "gatewayPort": 8086,
+  "healthyServicesBeforeScaling": 13,
+  "checks": [
+    "H5 built in the Nginx image and served together with the APIs",
+    "Browser login returned to the selected seat; booking and simulated payment produced a ticket",
+    "Browser order history showed the paid order",
+    "Schedule initialized and opened with a FORMAL order-service response",
+    "Anonymous order-list access and another customer's order detail were denied",
+    "Idempotent order replay returned the same order; competing booking returned 409",
+    "Paying sold the seat; cancelling an unpaid order released its seat",
+    "Shiro login allowed check-in of the browser-purchased ticket",
+    "Wrong-showtime and repeat check-in were rejected",
+    "Elasticsearch contained both the paid order and its check-in record",
+    "Order and schedule instances registered healthy in Nacos",
+    "Prometheus scraped the check-in service successfully",
+    "ZooKeeper coordinator wrote a real order reconciliation result",
+    "Nginx returned 404 for internal and actuator routes"
+  ],
+  "composeOrderReplicaExperiment": {
+    "beforeStop": {"successfulRequests": 16, "distinctBackends": 2},
+    "whileOneStopped": {"successfulRequests": 15},
+    "afterRestart": {"successfulRequests": 16, "distinctBackends": 2}
+  },
+  "kubernetes": "See member6-k8s-pod-healing.json for the Kubernetes Service and Pod replacement experiment.",
+  "mysqlReadReplica": "Both logical data sources shared the Compose MySQL instance. A physical read replica was not tested."
+}

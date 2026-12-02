@@ -109,6 +109,7 @@ public class RabbitOrderEventPublisher implements OrderEventPublisher {
             case "OrderPaid" -> "order.paid";
             case "OrderCancelled" -> "order.cancelled";
             case "OrderTimeoutCheck" -> "order.timeout.check";
+            case "TicketCheckedIn", "TICKET_CHECKED_IN" -> "ticket.checked_in";
             default -> "order." + eventType.toLowerCase();
         };
     }

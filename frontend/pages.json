@@ -7,6 +7,12 @@
       }
     },
     {
+      "path": "pages/login/login",
+      "style": {
+        "navigationBarTitleText": "账号登录"
+      }
+    },
+    {
       "path": "pages/showtimes/showtimes",
       "style": {
         "navigationBarTitleText": "选择场次"
