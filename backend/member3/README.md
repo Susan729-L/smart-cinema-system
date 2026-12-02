@@ -1,6 +1,29 @@
-# 本目录是成员三安全兼容副本（成员二1.2.0）
+# 成员3：排期与服务治理（当前小组副本）
 
-请先读 ../member2/docs/MEMBER3-ALIGNMENT.md 和 ../00-START-HERE.txt。先安装成员二，再用 -Pmember2-compat 构建；运行也要启用同名Spring profile。已升级三个可选公共依赖、增加受控内部身份桥、更新旧阻塞测试。原README下文及历史evidence保留作来源记录，其中旧版本/阻塞结论不代表本副本当前结果。校验以组合根目录SHA256SUMS.txt为准，原始成员三清单不适用于改过的副本。
+蒋佳倩负责本目录。当前保留成员2的cinema-security/observability **1.2.0**、受控内部身份桥与8项更新后的兼容测试；成员3仍为Java17、Boot3.2.9、Cloud2023.0.3、Alibaba2023.0.3.4与JdbcTemplate。
+
+先读[当前接入说明](docs/member3/小组接入说明-20261130.md)和[成员2适配指南](../member2/docs/MEMBER3-ALIGNMENT.md)。在小组仓库根目录执行（根目录无聚合POM）：
+
+成员1前端接入新增：[三份查询示例、字段映射及8088联调说明](docs/member3/给成员1_排期接口与三份查询示例.md)。其中明确物理布局与真实占用的区别，不以Mock下单代替正式订单。
+
+成员5检票对接：[内部场次快照、CHECKIN凭据及退款核销边界](docs/member3/给成员5_内部场次校验与对接边界.md)。订单/票券示例由成员4提供，HTTP查场次不替代退款与核销事务。
+
+```powershell
+# 独立模式，不依赖其他成员
+mvn -f backend/member3/pom.xml clean verify
+# 实际安全组件模式
+mvn -f backend/member2/pom.xml clean install
+mvn -f backend/member3/pom.xml -Pmember2-compat clean verify
+python backend/member3/scripts/test_summary.py
+```
+
+安全模式运行另需`--spring.profiles.active=member2-compat`、排期数据库、与认证相同的私有JWT配置及三把独立服务凭据。Maven和Spring profile不能互相替代。小组建议认证8081、排期8083、检票8082/18082；排期读SCHEDULE_PORT/DB_USER，认证和检票读SERVER_PORT/DB_USERNAME。最终部署由成员6统一。
+
+个人中间件Compose演示仍在本目录运行，使用默认独立构建、独立项目和卷。它不是全组正式安全部署。物理seatId归排期；占用/showtimeSeatId/订单/退款/票券归成员4/5，未接占用时仍501。当前源码以Git提交校验，不使用不存在的组合清单或旧ZIP清单。本仓库不上传ZIP、JAR、target、.env或完整日志。
+
+## 以下为2026-11-29独立交付历史说明
+
+下文1.0.0安全阻塞已由小组1.2.0修正，旧路径/清单仅作来源记录；当前行为及测试以接入说明和本轮JSON为准。历史MySQL/治理实验不代表本轮1.2.0安全模式或正式订单已完成全链路验收。
 
 # 成员3独立源码交付 v1.0.0
 
