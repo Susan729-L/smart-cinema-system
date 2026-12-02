@@ -10,6 +10,9 @@ import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.stereotype.Component;
 
 import java.nio.charset.StandardCharsets;
+import java.util.Map;
+import java.util.Set;
+import org.slf4j.MDC;
 
 /**
  * 消费 RabbitMQ 中的订单/检票事件，异步建立 ES 索引。
@@ -31,29 +34,40 @@ public class CheckinIndexListener {
 
     @RabbitListener(queues = "${cinema.mq.search-queue:cinema.search.index}")
     public void consume(Message message) {
+        Map<String,String> previous = MDC.getCopyOfContextMap();
         try {
             String body = new String(message.getBody(), StandardCharsets.UTF_8);
             JsonNode root = mapper.readTree(body);
             String eventType = root.path("eventType").asText("");
             JsonNode payload = root.path("payload");
             if (payload.isMissingNode() || eventType.isEmpty()) {
-                log.warn("search.index.skip invalid event body={}", body);
-                return;
+                throw new IllegalArgumentException("Invalid event envelope");
             }
 
-            if ("TICKET_CHECKED_IN".equals(eventType)) {
+            if (eventType.equals("OrderTimeoutCheck") || eventType.equals("ORDER_TIMEOUT_CHECK")) return;
+            Object header = message.getMessageProperties().getHeaders().get("traceId");
+            String trace = header == null ? payload.path("traceId").asText("") : header.toString();
+            if (trace.matches("[A-Za-z0-9_-]{1,64}")) MDC.put("traceId", trace);
+            String orderNo = payload.path("orderNo").asText("");
+            if (orderNo.matches("[A-Za-z0-9_-]{1,128}")) MDC.put("orderId", orderNo);
+            if ("TICKET_CHECKED_IN".equals(eventType) || "TicketCheckedIn".equals(eventType)) {
                 String ticketId = payload.path("ticketId").asText();
+                if (ticketId.isBlank()) throw new IllegalArgumentException("Missing ticketId");
                 searchService.indexCheckin("ticket-" + ticketId, payload.toString());
-            } else if (eventType.startsWith("ORDER_")) {
-                String orderId = firstNonBlank(payload.path("orderId").asText(),
-                        root.path("aggregateId").asText());
+            } else if (Set.of("OrderCreated", "OrderPaid", "OrderCancelled", "ORDER_CREATED", "ORDER_PAID", "ORDER_CANCELLED").contains(eventType)) {
+                String orderId = firstNonBlank(orderNo, firstNonBlank(payload.path("orderId").asText(),
+                        root.path("aggregateId").asText()));
+                if (orderId.isBlank()) throw new IllegalArgumentException("Missing order business key");
                 searchService.indexOrder("order-" + orderId, payload.toString());
             } else {
                 log.debug("search.index.skip eventType={}", eventType);
             }
         } catch (Exception e) {
             // 抛异常触发 RabbitMQ 重试/进入死信队列，避免索引静默丢失
-            throw new IllegalStateException("处理搜索索引事件失败", e);
+            throw new IllegalStateException("Search indexing event failed", e);
+        } finally {
+            MDC.clear();
+            if (previous != null) MDC.setContextMap(previous);
         }
     }
 

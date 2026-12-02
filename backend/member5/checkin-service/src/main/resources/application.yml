@@ -8,6 +8,16 @@ spring:
   sql:
     init:
       mode: never
+  rabbitmq:
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    listener:
+      simple:
+        retry:
+          enabled: true
+          max-attempts: 3
+          initial-interval: 500ms
+          max-interval: 2s
   jackson:
     deserialization:
       fail-on-unknown-properties: true

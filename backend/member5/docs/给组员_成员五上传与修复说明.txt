@@ -1,0 +1,20 @@
+成员五新包已导入feat/member5-checkin（2026-12-01）
+
+保留用户解压原件，新上传源码、Word/PPT和交接文档；JAR、缓存和原始运行日志不上传。
+本轮修复：
+1. 消费者兼容成员四实际OrderCreated/OrderPaid/OrderCancelled，timeout不误写订单历史。
+2. ES索引写失败不再吞异常；有限重试后确认转到持久失败队列，待恢复审核重放。
+3. 兜底outbox改成标准消息封装，确认成功才SENT，失败PENDING；仅发自身检票事件，统一发布器使用时关闭。
+4. 每次登录重新验密码，普通USER不准登录检票，错误登录401/参数400；新增POST /ticket-admin/api/logout。
+5. dev演示加入固定BCrypt12种子，关闭无Rabbit时listener自动启动；正式环境仍使用成员二共享MySQL账号。
+
+实际验证：20项JUnit通过，1项外部依赖测试跳过；12项真实JAR会话HTTP通过，失败0。
+注意这是H2/独立会话验证，真实ES/Rabbit恢复和退款核销竞争尚未整体验证。
+
+成员1：检票登录表单username/password，后续带Shiro cookie，不是JWT；错误登录401，退出POST/logout。
+成员4：核对统一TICKET_CHECKED_IN envelope/路由、异步文档完整快照和版本；共同设计退款/核销并发锁。
+成员6：监控cinema.search.index.failed，故障恢复后审核重放；公网禁止/internal与18082管理端口。
+成员2：主业务身份不变，CHECKER/ADMIN共用cinema_user；未新增对普通用户开放的全量搜索代理。
+成员5：查看UPDATE-20261201.md和VERIFICATION-20261201.json，确认PR后请集成人合并。
+
+当前内部历史搜索仍无owner过滤，不能代理给USER。旧交接/Word/PPT作为历史资料，最新实现说明以本轮UPDATE为准。
