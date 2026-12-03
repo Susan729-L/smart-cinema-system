@@ -37,7 +37,10 @@ public class StubScheduleGateway implements ScheduleGateway {
     }
 
     @Override
-    public ShowtimeSnapshot getPublicShowtime(long id) { return getShowtime(id); }
+    public ShowtimeSnapshot getPublicShowtime(long id) {
+        try { return getShowtime(id); }
+        catch (IllegalArgumentException e) { throw edu.cinema.order.web.BizException.notFound("SHOWTIME_NOT_FOUND", "showtime not found: " + id); }
+    }
 
     @Override
     public List<PhysicalSeat> getHallSeats(long hallId) {

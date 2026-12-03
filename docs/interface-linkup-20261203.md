@@ -86,10 +86,10 @@ docker compose --env-file deploy/.env -f deploy/compose.yaml -f deploy/compose.i
 | 范围 | 用例总数 | 通过 | 失败/错误 | 跳过 |
 |---|---:|---:|---:|---:|
 | 成员3（含真实1.2.0安全兼容） | 76 | 76 | 0 | 0 |
-| 成员4（原local测试+新增接口/退款回归） | 25 | 25 | 0 | 0 |
+| 成员4（原local测试+新增接口/退款回归） | 27 | 27 | 0 | 0 |
 | 成员5（含主库资格与H2旧数据兼容） | 29 | 28 | 0 | 1 |
 
-合计129项通过，1项原有ExternalBusinessTest跳过；未删除或放宽原断言。成员2本轮用于install依赖，未把skipTests构建记为测试通过。成员4原local测试不带成员2安全运行配置；默认clean verify通过后，单独构建member2,middleware包并通过真实JWT HTTP验收。不是把skipTests当兼容测试。
+合计131项通过，1项原有ExternalBusinessTest跳过；未删除或放宽原断言。成员2本轮用于install依赖，未把skipTests构建记为测试通过。成员4原local测试不带成员2安全运行配置；默认clean verify通过后，单独构建member2,middleware包并通过真实JWT HTTP验收。不是把skipTests当兼容测试。
 
 真实HTTP脚本命令（只允许对指定隔离项目建立/修改测试数据）：
 
@@ -120,3 +120,7 @@ python scripts/check-interface-linkup.py --fixture-environment
 完整修改文件清单见 [change-files.txt](evidence/interface-linkup-20261203/change-files.txt)。验收覆盖文件固定28080入口及28081/28082/28083/28084回环探针端口，并单独指定对应CORS来源；不占用原8080系列环境。
 
 最后一次载入最终检票JAR后复测仍为35/35，独立证据：`docs/evidence/interface-linkup-20261203/http-results-20261203-175410.json`。
+
+最终增加两项错误映射回归：未知场次在独立桩仍为404，物理座位下游身份/网络错误为503。原129项通过快照另存maven-results-before-error-mapping.json，最终计数见maven-results.json。
+
+错误映射修复后的最终HTTP复测35/35：`docs/evidence/interface-linkup-20261203/http-results-20261203-175816.json`。Kubernetes或手工JAR部署须同样统一JVM和数据库上海时区，当前Compose修复不代表Kubernetes环境已复测，交成员6统一检查。

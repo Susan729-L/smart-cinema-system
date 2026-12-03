@@ -104,7 +104,10 @@ public class RestScheduleGateway implements ScheduleGateway {
                     .body(new ParameterizedTypeReference<List<Map<String, Object>>>() {
                     });
         } catch (org.springframework.web.client.HttpClientErrorException.NotFound e) {
-            throw new IllegalArgumentException("hall not found: " + hallId);
+            throw edu.cinema.order.web.BizException.notFound("HALL_NOT_FOUND", "hall not found: " + hallId);
+        } catch (org.springframework.web.client.RestClientResponseException | org.springframework.web.client.ResourceAccessException e) {
+            throw new edu.cinema.order.web.BizException(org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE,
+                    "SCHEDULE_UNAVAILABLE", "schedule seats query unavailable");
         }
         if (seats == null) {
             throw new IllegalStateException("schedule returned empty body for hall " + hallId);

@@ -29,4 +29,15 @@ class ScheduleGatewayContractTest {
             .andRespond(withStatus(HttpStatus.NOT_FOUND));
         assertThatThrownBy(()->client.getShowtime(1)).isInstanceOf(BizException.class);server.verify();
     }
+    @Test void physicalSeatIdentityFailureIs503(){
+        var builder=RestClient.builder();var server=MockRestServiceServer.bindTo(builder).build();
+        var client=new RestScheduleGateway(builder,new ObjectMapper(),new InternalTokenProperties(),"http://schedule");
+        server.expect(requestTo("http://schedule/internal/halls/1/seats")).andRespond(withStatus(HttpStatus.UNAUTHORIZED));
+        assertThatThrownBy(()->client.getHallSeats(1)).isInstanceOf(BizException.class)
+            .extracting(e->((BizException)e).status()).isEqualTo(HttpStatus.SERVICE_UNAVAILABLE);server.verify();
+    }
+    @Test void isolatedStubUnknownPublicShowtimeKeeps404(){
+        assertThatThrownBy(()->new edu.cinema.order.infra.schedule.StubScheduleGateway().getPublicShowtime(999))
+            .isInstanceOf(BizException.class).extracting(e->((BizException)e).status()).isEqualTo(HttpStatus.NOT_FOUND);
+    }
 }
