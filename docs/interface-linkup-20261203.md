@@ -118,3 +118,5 @@ python scripts/check-interface-linkup.py --fixture-environment
 本轮完成阻塞接口修复。搜索索引对新REFUNDED状态的事件同步与前端“已模拟退款”文案，仍需成员1/4/5共同确认；ES不能参与检票资格判断，当前主库校验已生效。不得将本轮结果解释为退款后的ES历史展示全链路验收。
 
 完整修改文件清单见 [change-files.txt](evidence/interface-linkup-20261203/change-files.txt)。验收覆盖文件固定28080入口及28081/28082/28083/28084回环探针端口，并单独指定对应CORS来源；不占用原8080系列环境。
+
+最后一次载入最终检票JAR后复测仍为35/35，独立证据：`docs/evidence/interface-linkup-20261203/http-results-20261203-175410.json`。
