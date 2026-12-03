@@ -1,6 +1,6 @@
 <template>
   <view class="dashboard">
-    <view class="shell">
+    <view v-if="!canView" class="shell"><text class="title">运营看板</text><text class="description">{{ accessError || '正在验证权限…' }}</text><button class="home-button" @click="goHome">返回首页</button></view><view v-else class="shell">
       <view class="page-heading">
         <view>
           <text class="title">运营看板</text>
@@ -53,6 +53,8 @@
 
 <script>
 import { markRaw } from 'vue'
+import { isDemo } from '../../config/backend.js'
+import { requireRole } from '../../api/auth.js'
 import { init, use } from 'echarts/core'
 import { BarChart, LineChart, PieChart } from 'echarts/charts'
 import { GridComponent, TooltipComponent } from 'echarts/components'
@@ -132,11 +134,24 @@ export default {
       occupancyRate: Math.round(occupied / seats.length * 100),
       totalOrders: DEMO_WEEK.reduce((sum, day) => sum + day.orders, 0),
       totalRevenue: DEMO_WEEK.reduce((sum, day) => sum + day.revenue, 0).toLocaleString('zh-CN'),
+      canView: false,
+      accessError: '',
       charts: [],
       observer: null
     }
   },
-  onReady() {
+  async onReady() {
+    if (!isDemo()) {
+      try {
+        await requireRole('ADMIN', '/pages/dashboard/dashboard')
+        this.accessError = '统计接口的返回格式尚未提供，请成员6确认提供方。可在首页切换模拟演示查看图表。'
+      } catch (error) {
+        this.accessError = error.message
+      }
+      return
+    }
+    this.canView = true
+    await this.$nextTick()
     const labels = weekLabels()
     this.drawChart('daily-orders-chart',
       trendOptions(labels, DEMO_WEEK.map(day => day.orders), 'bar', '#ce2941', '单'))

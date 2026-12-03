@@ -18,7 +18,7 @@
       <view class="booking-layout">
         <view class="hall-panel">
           <view class="panel-top">
-            <view><text class="hall-title">{{ showtime.hall }}</text><text class="hall-subtitle">{{ showtime.language }} · 共 40 座</text></view>
+            <view><text class="hall-title">{{ showtime.hall }}</text><text class="hall-subtitle">{{ showtime.language }} · 共 {{ seats.length }} 座</text></view>
             <view class="legend">
               <view><text class="legend-chair"></text><text>可选</text></view>
               <view><text class="legend-chair legend-selected"></text><text>已选</text></view>
@@ -34,19 +34,19 @@
           </view>
 
           <scroll-view scroll-x class="map-scroll">
-            <view class="seat-map">
-              <view class="center-line"></view>
+            <view class="seat-map" :style="mapStyle">
+              <view v-if="demo" class="center-line"></view>
               <view class="column-row">
                 <text class="row-label"></text>
-                <text v-for="column in 8" :key="column" class="column-label" :class="{ 'after-aisle': column === 5 }">{{ column }}</text>
+                <text v-for="column in columnNumbers" :key="column" class="column-label" :class="{ 'after-aisle': demo && column === 5 }">{{ column }}</text>
               </view>
-              <view v-for="(row, index) in seatRows" :key="index" class="seat-row">
-                <text class="row-label">{{ index + 1 }}</text>
+              <view v-for="row in seatRows" :key="row.row" class="seat-row">
+                <text class="row-label">{{ row.row }}</text>
                 <button
-                  v-for="seat in row"
+                  v-for="seat in row.seats"
                   :key="seat.id"
                   class="seat-button"
-                  :class="[seatClass(seat), { 'after-aisle': seat.column === 5 }]"
+                  :class="[seatClass(seat), { 'after-aisle': demo && seat.column === 5 }]"
                   :disabled="seat.status !== 'AVAILABLE'"
                   :aria-label="seat.row + '排' + seat.column + '座，' + seatStatusLabel(seat)"
                   :title="seat.row + '排' + seat.column + '座 · ' + seatStatusLabel(seat)"
@@ -57,7 +57,7 @@
                   <view class="chair-arm arm-left"></view><view class="chair-arm arm-right"></view>
                 </button>
               </view>
-              <view class="map-bottom"><text class="exit-label">← 出口</text><text>中 间 过 道</text><text class="exit-label">出口 →</text></view>
+              <view v-if="demo" class="map-bottom"><text class="exit-label">← 出口</text><text>中 间 过 道</text><text class="exit-label">出口 →</text></view>
             </view>
           </scroll-view>
           <view class="hall-footnote"><text class="hint-dot"></text><text>点击可选座位可更换，再次点击已选座位可取消</text></view>
@@ -79,7 +79,7 @@
               <button class="remove-seat" aria-label="取消所选座位" @click="selectedSeatId = ''">×</button>
             </view>
             <view v-else class="selection-empty"><text class="empty-seat-symbol">＋</text><text>选一个喜欢的位置</text><text class="empty-subtitle">座位将显示在这里</text></view>
-            <view class="booking-note"><text class="note-title">购票提示</text><text>每单限选 1 个座位。</text><text>当前为模拟场次。</text></view>
+            <view class="booking-note"><text class="note-title">购票提示</text><text>每单限选 1 个座位。</text><text>{{ demo ? '当前为模拟场次。' : '下单成功后才会占座。' }}</text></view>
           </view>
           <view class="checkout">
             <view class="price-line"><view><text class="total-label">合计</text><text class="total-price"><text class="currency">¥</text>{{ totalAmount }}</text></view><text class="ticket-unit">{{ selectedSeat ? '1 张电影票' : '尚未选座' }}</text></view>
@@ -87,22 +87,37 @@
           </view>
         </view>
       </view>
-      <text class="demo-footer">前端演示 · 座位实际可售状态以接入后的服务端校验为准</text>
+      <text class="demo-footer">{{ demo ? '当前为模拟演示数据' : '未知状态的座位暂不可选' }}</text>
     </template>
-    <view v-else class="invalid-state"><text class="invalid-title">暂时找不到这个场次</text><text>返回首页，重新选择电影和场次。</text><button @click="goHome">返回首页</button></view>
+    <view v-else class="invalid-state"><text class="invalid-title">{{ loading ? '正在加载座位…' : error || '暂时找不到这个场次' }}</text><button v-if="!loading" @click="loadSeats">重新加载</button><button @click="goHome">返回首页</button></view>
   </view>
 </template>
 
 <script>
-import { getShowtime, getSeats } from '../../mock/cinema.js'
+import { getShowtime, getSeats } from '../../api/cinema.js'
+import { isDemo } from '../../config/backend.js'
+import { requireRole } from '../../api/auth.js'
 
 export default {
   data() {
-    return { showtime: null, seats: [], selectedSeatId: '' }
+    return { showtime: null, seats: [], selectedSeatId: '', showtimeId: '', error: '', loading: false, demo: isDemo() }
   },
   computed: {
+    columnNumbers() {
+      const largest = Math.max(0, ...this.seats.map(seat => seat.column))
+      return Array.from({ length: largest }, (_, index) => index + 1)
+    },
     seatRows() {
-      return Array.from({ length: 5 }, (_, index) => this.seats.filter(seat => seat.row === index + 1))
+      return [...new Set(this.seats.map(seat => seat.row))].sort((a, b) => a - b).map(row => ({
+        row,
+        seats: this.columnNumbers.map(column =>
+          this.seats.find(seat => seat.row === row && seat.column === column)
+            || { id: 'gap-' + row + '-' + column, row, column, status: 'EMPTY' }
+        )
+      }))
+    },
+    mapStyle() {
+      return { minWidth: (this.columnNumbers.length * 36 + 40) + 'px', width: 'max-content' }
     },
     selectedSeat() {
       return this.seats.find(seat => seat.id === this.selectedSeatId && seat.status === 'AVAILABLE') || null
@@ -112,31 +127,52 @@ export default {
     }
   },
   onLoad(options) {
-    const id = options.showtimeId || ''
-    this.showtime = getShowtime(id)
-    this.seats = getSeats(id)
-    this.selectedSeatId = ''
+    this.showtimeId = options.showtimeId || ''
+  },
+  onShow() {
+    this.loadSeats()
   },
   methods: {
+    async loadSeats() {
+      this.loading = true
+      this.error = ''
+      this.showtime = null
+      this.seats = []
+      this.selectedSeatId = ''
+      try {
+        const [showtime, seats] = await Promise.all([getShowtime(this.showtimeId), getSeats(this.showtimeId)])
+        this.showtime = showtime
+        this.seats = seats
+      } catch (error) {
+        this.error = error.message
+      } finally {
+        this.loading = false
+      }
+    },
     seatClass(seat) {
+      if (seat.status === 'EMPTY') return 'gap'
       if (seat.status === 'SOLD') return 'sold'
       if (seat.status === 'HELD') return 'held'
+      if (seat.status !== 'AVAILABLE') return 'unknown'
       return seat.id === this.selectedSeatId ? 'selected' : 'available'
     },
     seatStatusLabel(seat) {
-      return { available: '可选', selected: '已选', sold: '已售', held: '暂时锁定' }[this.seatClass(seat)]
+      return { available: '可选', selected: '已选', sold: '已售', held: '暂时锁定', unknown: '状态未知，不可选', gap: '无座位' }[this.seatClass(seat)]
     },
     selectSeat(seat) {
       if (seat.status !== 'AVAILABLE') return
       this.selectedSeatId = this.selectedSeatId === seat.id ? '' : seat.id
     },
-    confirmSelection() {
+    async confirmSelection() {
       if (!this.showtime || !this.selectedSeat) return
-      uni.navigateTo({
-        url: '/pages/order/order?showtimeId=' + encodeURIComponent(this.showtime.id)
-          + '&seatId=' + encodeURIComponent(this.selectedSeat.id),
-        fail: () => uni.showToast({ title: '无法打开订单确认页，请重试', icon: 'none' })
-      })
+      const next = '/pages/order/order?showtimeId=' + encodeURIComponent(this.showtime.id)
+        + '&seatId=' + encodeURIComponent(this.selectedSeat.id)
+      try {
+        if (!this.demo) await requireRole('USER', next)
+        uni.navigateTo({ url: next })
+      } catch (error) {
+        uni.showToast({ title: error.message, icon: 'none' })
+      }
     },
     goHome() {
       uni.reLaunch({ url: '/pages/index/index' })
@@ -184,6 +220,9 @@ export default {
 .seat-row { margin-bottom: 17px; }
 .after-aisle { margin-left: 24px !important; }
 .seat-button { position: relative; flex: 0 0 42px; width: 42px; height: 42px; min-height: 0; padding: 0; margin: 0; border: 0; border-radius: 6px; background: transparent; line-height: normal; overflow: visible; cursor: pointer; transition: transform .16s ease; }
+.seat-button.gap { visibility: hidden; }
+.unknown { opacity: .35; }
+.seat-row { white-space: nowrap; }
 .seat-button::after { border: 0; }
 .seat-button[disabled] { background: transparent; cursor: not-allowed; }
 .seat-button:focus-visible { outline: 2px solid #36b693; outline-offset: 4px; }

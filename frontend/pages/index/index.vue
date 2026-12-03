@@ -1,34 +1,85 @@
 <template>
   <view class="cinema-page"><view class="shell">
-    <view class="topbar"><view class="brand"><text class="brand-mark">映</text><text>智慧影院</text><text class="location">示范影院</text></view><view class="home-links"><button class="orders-button" @click="openDashboard">运营看板</button><button class="orders-button" @click="openOrders">我的订单</button></view></view>
-    <view class="hero"><view class="hero-copy"><text class="hero-kicker">光影相伴 · 即刻出发</text><text class="hero-title">下一场好电影，<br/>从这里开始。</text><text class="hero-description">科幻、青春与奇幻，找到属于你的那一场。</text><button class="hero-button" @click="buyTicket(movies[0])">探索《星际归途》 ↗</button></view><view class="hero-art"><view class="orbit"></view><image class="hero-poster poster-back" :src="movies[1].poster" mode="aspectFill"/><image class="hero-poster poster-front" :src="movies[0].poster" mode="aspectFill"/></view></view>
+    <view class="topbar"><view class="brand"><text class="brand-mark">映</text><text>智慧影院</text><text class="location">在线购票</text></view><view class="home-links"><button v-if="demo || user?.roles?.includes('ADMIN')" class="orders-button" @click="openDashboard">运营看板</button><button class="orders-button" @click="openCheckin">检票管理</button><button v-if="!user" class="orders-button" @click="signIn">登录 / 注册</button><button v-else class="orders-button" @click="signOut">退出 {{ user.username }}</button><button class="orders-button" @click="openOrders">我的订单</button></view></view>
+    <view class="mode-row"><text>{{ demo ? '模拟演示' : '真实接口联调' }}</text><button class="orders-button" @click="switchMode">{{ demo ? '切换到真实接口' : '切换到模拟演示' }}</button></view><view v-if="movies.length" class="hero"><view class="hero-copy"><text class="hero-kicker">光影相伴 · 即刻出发</text><text class="hero-title">下一场好电影，<br/>从这里开始。</text><text class="hero-description">科幻、青春与奇幻，找到属于你的那一场。</text><button class="hero-button" @click="buyTicket(movies[0])">查看《{{ movies[0].title }}》 ↗</button></view><view class="hero-art"><view class="orbit"></view><image class="hero-poster poster-back" :src="(movies[1] || movies[0]).poster" mode="aspectFill"/><image class="hero-poster poster-front" :src="movies[0].poster" mode="aspectFill"/></view></view>
     <view class="section-heading"><view><text class="section-title">正在热映<text class="movie-count">{{ filteredMovies.length }} 部</text></text><text class="section-subtitle">选一部喜欢的电影，把时间交给故事</text></view><view class="search-box"><text class="search-icon">⌕</text><input v-model="keyword" class="search-input" placeholder="搜索电影名称" aria-label="搜索电影名称"/><button v-if="keyword" class="clear-search" aria-label="清空搜索" @click="keyword = ''">×</button></view></view>
     <view class="filters"><button v-for="category in categories" :key="category" class="filter-pill" :class="{ active: activeCategory === category }" @click="activeCategory = category">{{ category }}</button></view>
-    <view v-if="filteredMovies.length" class="movie-grid"><view v-for="movie in filteredMovies" :key="movie.id" class="movie-card"><view class="poster-wrap"><image class="movie-poster" :src="movie.poster" mode="aspectFill"/><text class="poster-badge">{{ movie.category }}</text><view class="poster-shade"></view><text class="poster-tagline">{{ movie.tagline }}</text></view><view class="movie-body"><view class="movie-heading"><text class="movie-title">{{ movie.title }}</text><text class="movie-duration">{{ movie.duration }} 分钟</text></view><text class="movie-genre">{{ movie.genre }}</text><text class="movie-description">{{ movie.synopsis }}</text><view class="movie-bottom"><view class="starting-price"><text class="currency">¥</text><text>{{ movie.price }}</text><text class="price-unit">起</text></view><button class="buy-button" @click="buyTicket(movie)">选座购票<text>→</text></button></view></view></view></view>
+    <view v-if="loading" class="no-movies">正在加载电影…</view><view v-else-if="error" class="no-movies"><text>{{ error }}</text><button @click="loadMovies">重试</button></view><view v-else-if="filteredMovies.length" class="movie-grid"><view v-for="movie in filteredMovies" :key="movie.id" class="movie-card"><view class="poster-wrap"><image class="movie-poster" :src="movie.poster" mode="aspectFill"/><text class="poster-badge">{{ movie.category }}</text><view class="poster-shade"></view><text class="poster-tagline">{{ movie.tagline }}</text></view><view class="movie-body"><view class="movie-heading"><text class="movie-title">{{ movie.title }}</text><text class="movie-duration">{{ movie.duration }} 分钟</text></view><text class="movie-genre">{{ movie.genre }}</text><text class="movie-description">{{ movie.synopsis }}</text><view class="movie-bottom"><view v-if="movie.price != null" class="starting-price"><text class="currency">¥</text><text>{{ movie.price }}</text><text class="price-unit">起</text></view><button class="buy-button" @click="buyTicket(movie)">选座购票<text>→</text></button></view></view></view></view>
     <view v-else class="no-movies"><text>没有找到匹配的电影</text><button @click="resetFilters">清除筛选，查看全部</button></view>
     <view class="service-strip"><view><text class="service-number">01</text><view><text class="service-title">挑选电影</text><text class="service-detail">从喜欢的故事开始</text></view></view><view><text class="service-number">02</text><view><text class="service-title">选择座位</text><text class="service-detail">找到舒适的观影位置</text></view></view><view><text class="service-number">03</text><view><text class="service-title">确认购票</text><text class="service-detail">开启大银幕之旅</text></view></view></view>
-    <text class="footer">课程项目演示 · 当前影片与场次为模拟数据</text>
+    <text class="footer">{{ demo ? '当前为模拟演示数据' : '当前从后端获取电影和场次' }}</text>
   </view></view>
 </template>
 <script>
-import { movies } from '../../mock/cinema.js'
+import { getMovies } from '../../api/cinema.js'
+import { getSession, clearSession, openLogin } from '../../api/session.js'
+import { isDemo, setDemo } from '../../config/backend.js'
+
 export default {
-  data() { return { movies, keyword: '', activeCategory: '全部', categories: ['全部', '科幻', '青春', '动画'] } },
+  data() {
+    return { movies: [], keyword: '', activeCategory: '全部', loading: false, error: '', demo: isDemo(), user: null }
+  },
   computed: {
+    categories() {
+      return ['全部', ...new Set(this.movies.map(movie => movie.category))]
+    },
     filteredMovies() {
       const keyword = this.keyword.trim().toLowerCase()
       return this.movies.filter(movie => (this.activeCategory === '全部' || movie.category === this.activeCategory) && movie.title.toLowerCase().includes(keyword))
     }
   },
+  onShow() {
+    this.demo = isDemo()
+    this.user = getSession()?.user || null
+    this.loadMovies()
+  },
   methods: {
+    async loadMovies() {
+      const requestId = (this.movieRequestId || 0) + 1
+      this.movieRequestId = requestId
+      this.loading = true
+      this.error = ''
+      this.movies = []
+      try {
+        const movies = await getMovies()
+        if (this.movieRequestId === requestId) this.movies = movies
+      } catch (error) {
+        if (this.movieRequestId === requestId) this.error = error.message
+      } finally {
+        if (this.movieRequestId === requestId) this.loading = false
+      }
+    },
+    switchMode() {
+      setDemo(!this.demo)
+      this.demo = isDemo()
+      this.activeCategory = '全部'
+      this.loadMovies()
+    },
+    signIn() {
+      openLogin()
+    },
+    signOut() {
+      clearSession()
+      this.user = null
+    },
+    openCheckin() {
+      uni.navigateTo({ url: '/pages/checkin/checkin' })
+    },
     openDashboard() {
       uni.navigateTo({ url: '/pages/dashboard/dashboard' })
     },
     openOrders() {
       uni.navigateTo({ url: '/pages/orders/orders' })
     },
-    resetFilters() { this.keyword = ''; this.activeCategory = '全部' },
-    buyTicket(movie) { uni.navigateTo({ url: '/pages/showtimes/showtimes?movieId=' + movie.id, fail: error => uni.showModal({ title: '跳转失败', content: error.errMsg || '请稍后再试', showCancel: false }) }) }
+    resetFilters() {
+      this.keyword = ''
+      this.activeCategory = '全部'
+    },
+    buyTicket(movie) {
+      uni.navigateTo({
+        url: '/pages/showtimes/showtimes?movieId=' + encodeURIComponent(movie.id)
+      })
+    }
   }
 }
 </script>
@@ -40,6 +91,8 @@ export default {
 .brand { gap: 9px; font-size: 17px; font-weight: 750; letter-spacing: 1px; }
 .brand-mark { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; color: #fff; background: #e84054; border-radius: 8px; font-size: 16px; }
 .location { font-size: 11px; color: #8b94a2; padding-left: 20px; margin-left: 15px; border-left: 1px solid #dfe3e9; font-weight: normal; }
+.mode-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; color: #626d80; font-size: 13px; }
+.topbar { flex-wrap: wrap; }
 .home-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 .orders-button { margin: 0; padding: 0 12px; background: #fce8ec; color: #ac2237; border-radius: 8px; font-size: 13px; line-height: 40px; white-space: nowrap; }
 button::after { border: 0; }

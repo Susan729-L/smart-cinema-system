@@ -4,7 +4,7 @@
       <view class="order-header">
         <text class="cinema-name">{{ showtime.cinema }}</text>
         <text class="title">{{ order ? '订单详情' : '核对购票信息' }}</text>
-        <text class="demo-note">课程演示 · 模拟购票</text>
+        <text class="demo-note">{{ demo ? '模拟购票' : '真实接口联调' }}</text>
       </view>
 
       <view class="order-layout">
@@ -38,36 +38,41 @@
             </view>
           </view>
           <view v-if="order?.status !== 'CANCELLED'" class="total">
-            <text>{{ order?.status === 'PAID' ? '已付金额（模拟）' : '应付金额' }}</text>
+            <text>{{ order?.status === 'PAID' ? '已付金额' : '应付金额' }}</text>
             <text class="price">¥{{ amount }}</text>
           </view>
           <text v-if="error" class="message error">{{ error }}</text>
           <template v-if="order?.status === 'PENDING'">
             <text class="message">模拟支付无需付款。</text>
-            <button class="primary-button" @click="payOrder">模拟支付</button>
-            <button class="back-button" @click="cancelOrder">取消订单</button>
+            <button class="primary-button" :loading="busy" :disabled="busy" @click="payOrder">模拟支付</button>
+            <button class="back-button" :disabled="busy" @click="cancelOrder">取消订单</button>
             <button class="back-button" @click="goHome">返回首页</button>
           </template>
           <template v-else-if="order?.status === 'PAID'">
             <view class="demo-pass">
-              <text>电子票 · 演示</text>
-              <text class="ticket-code">{{ order.ticketCode }}</text>
+              <text>{{ demo ? '电子票 · 演示' : order.ticketCode ? '电子票' : '支付成功' }}</text>
+              <text v-if="order.ticketCode" class="ticket-code">{{ order.ticketCode }}</text>
+              <button v-if="order.ticketCode" class="back-button copy-ticket" @click="copyTicketCode">复制票码</button>
+              <text v-else>票券码待同步，请保留订单号，稍后查询。</text>
+              <text v-if="!demo && !order.ticketCode">当前订单信息可供查询，入场需出示有效票券。</text>
+              <button v-if="!demo && !order.ticketCode" class="back-button" :disabled="loading" @click="loadOrder">刷新订单</button>
             </view>
-            <button class="primary-button" @click="goHome">返回首页</button>
+            <button class="primary-button" @click="openOrders">查看订单列表</button>
+            <button class="back-button" @click="goHome">返回首页</button>
           </template>
           <template v-else-if="order">
             <text class="message">{{ order.expired ? '支付超时，订单已自动取消。' : '订单已取消。' }}</text>
             <button class="primary-button" @click="returnToSeats">重新选座</button>
           </template>
           <template v-else>
-            <button class="primary-button" @click="submitOrder">提交模拟订单</button>
+            <button class="primary-button" :loading="busy" :disabled="busy" @click="submitOrder">{{ demo ? '提交模拟订单' : '提交订单' }}</button>
             <button class="back-button" @click="returnToSeats">返回选座</button>
           </template>
         </view>
       </view>
     </view>
     <view v-else class="empty">
-      <text class="title">{{ error || (orderNo ? '找不到这笔模拟订单' : '座位信息无效或不可用') }}</text>
+      <text class="title">{{ loading ? '正在加载订单…' : error || (orderNo ? '找不到这笔订单' : '座位信息无效或不可用') }}</text>
       <button v-if="orderNo" class="primary-button" @click="goHome">返回首页</button>
       <button v-else class="primary-button" @click="returnToSeats">返回选座</button>
     </view>
@@ -75,17 +80,16 @@
 </template>
 
 <script>
-import { movies, getShowtime, getSeats } from '../../mock/cinema.js'
-import { findOrder, orderStatusLabel, placeOrder, updateOrderStatus } from '../../mock/orders.js'
+import { getMovie, getShowtime, getSeats } from '../../api/cinema.js'
+import { findOrder, orderStatusLabel, placeOrder, updateOrderStatus, expiryTime } from '../../api/orders.js'
+import { isDemo } from '../../config/backend.js'
+import { requireRole } from '../../api/auth.js'
 
 export default {
   data() {
-    return { showtime: null, seat: null, order: null, now: Date.now(), timer: null, orderNo: '', error: '' }
+    return { showtime: null, seat: null, movie: null, order: null, now: Date.now(), timer: null, orderNo: '', error: '', loading: false, busy: false, demo: isDemo(), refreshing: false, lastCheck: 0, showtimeId: '', seatId: '' }
   },
   computed: {
-    movie() {
-      return movies.find(movie => movie.id === this.showtime?.movieId)
-    },
     amount() {
       return (this.order?.amount ?? this.showtime?.price ?? 0).toFixed(2)
     },
@@ -97,28 +101,36 @@ export default {
     },
     countdown() {
       if (!this.order) return ''
-      const remaining = Math.max(0, Math.ceil((Date.parse(this.order.expireAt) - this.now) / 1000))
-      const minutes = String(Math.floor(remaining / 60)).padStart(2, '0')
-      const seconds = String(remaining % 60).padStart(2, '0')
-      return minutes + ':' + seconds
+      const seconds = Math.max(0, Math.ceil((expiryTime(this.order.expireAt) - this.now) / 1000))
+      return String(Math.floor(seconds / 60)).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0')
     },
     deadline() {
-      return this.order ? new Date(this.order.expireAt).toLocaleString('zh-CN', {
-        timeZone: 'Asia/Shanghai',
-        hour12: false
+      return this.order ? new Date(expiryTime(this.order.expireAt)).toLocaleString('zh-CN', {
+        timeZone: 'Asia/Shanghai', hour12: false
       }) : ''
     }
   },
-  onLoad({ showtimeId = '', seatId = '', orderNo = '' } = {}) {
-    this.orderNo = orderNo
-    if (orderNo) return
-    this.showtime = getShowtime(showtimeId)
-    this.seat = this.showtime
-      ? getSeats(showtimeId).find(seat => seat.id === seatId && seat.status === 'AVAILABLE') || null
-      : null
+  onLoad(options = {}) {
+    this.orderNo = options.orderNo || ''
+    this.showtimeId = options.showtimeId || ''
+    this.seatId = options.seatId || ''
   },
-  onShow() {
-    if (this.orderNo) this.loadOrder()
+  async onShow() {
+    if (this.orderNo) {
+      await this.loadOrder()
+    } else {
+      this.loading = true
+      try {
+        const [showtime, seats] = await Promise.all([getShowtime(this.showtimeId), getSeats(this.showtimeId)])
+        this.showtime = showtime
+        this.seat = seats.find(seat => String(seat.id) === this.seatId && seat.status === 'AVAILABLE') || null
+        this.movie = await getMovie(showtime.movieId)
+      } catch (error) {
+        this.error = error.message
+      } finally {
+        this.loading = false
+      }
+    }
   },
   onHide() {
     this.stopTimer()
@@ -127,11 +139,25 @@ export default {
     this.stopTimer()
   },
   methods: {
-    submitOrder() {
-      if (!this.seat || this.order) return
+    copyTicketCode() {
+      if (!this.order?.ticketCode || this.order.status !== 'PAID') return
+      uni.setClipboardData({
+        data: this.order.ticketCode,
+        showToast: false,
+        success: () => uni.showToast({ title: '票码已复制', icon: 'success' }),
+        fail: () => uni.showToast({ title: '复制失败，请长按选择票码复制', icon: 'none' })
+      })
+    },
+    openOrders() {
+      uni.navigateTo({ url: '/pages/orders/orders' })
+    },
+    async submitOrder() {
+      if (!this.seat || this.order || this.busy) return
+      this.busy = true
       this.error = ''
       try {
-        const order = placeOrder(this.showtime, this.seat)
+        if (!this.demo) await requireRole('USER', '/pages/order/order?showtimeId=' + encodeURIComponent(this.showtime.id) + '&seatId=' + encodeURIComponent(this.seat.id))
+        const order = await placeOrder(this.showtime, this.seat)
         if (!order) {
           this.seat = null
           return
@@ -142,88 +168,91 @@ export default {
           url: '/pages/order/order?orderNo=' + encodeURIComponent(order.orderNo),
           fail: () => this.startTimer()
         })
-      } catch {
-        this.error = '无法保存订单，请检查浏览器存储设置后重试。'
+      } catch (error) {
+        this.error = error.message
+      } finally {
+        this.busy = false
       }
     },
-    loadOrder() {
+    async loadOrder() {
       this.error = ''
+      this.loading = true
       try {
-        this.order = findOrder(this.orderNo)
+        this.order = await findOrder(this.orderNo)
         this.showtime = this.order?.showtime ?? null
         this.seat = this.order?.seat ?? null
+        this.movie = this.showtime ? await getMovie(this.showtime.movieId) : null
         this.startTimer()
-      } catch {
-        this.error = '暂时无法读取订单。'
+      } catch (error) {
+        this.error = error.message
+      } finally {
+        this.loading = false
       }
     },
     startTimer() {
       this.stopTimer()
       this.checkExpiry()
-      if (this.order?.status === 'PENDING') {
-        this.timer = setInterval(() => this.checkExpiry(), 1000)
-      }
+      if (this.order?.status === 'PENDING') this.timer = setInterval(() => this.checkExpiry(), 1000)
     },
     stopTimer() {
       if (this.timer === null) return
       clearInterval(this.timer)
       this.timer = null
     },
-    checkExpiry() {
+    async checkExpiry() {
       if (this.order?.status !== 'PENDING') return
       this.now = Date.now()
-      if (this.now < Date.parse(this.order.expireAt)) return
-      this.order = { ...this.order, status: 'CANCELLED', expired: true }
-      this.stopTimer()
-    },
-    payOrder() {
-      this.checkExpiry()
-      if (this.order?.status !== 'PENDING') return
-      this.saveStatus('PAID')
-    },
-    saveStatus(status) {
-      this.error = ''
-      try {
-        this.order = updateOrderStatus(this.orderNo, status)
-        if (!this.order) this.seat = null
+      if (this.now < expiryTime(this.order.expireAt)) return
+      if (this.demo) {
+        this.order = { ...this.order, status: 'CANCELLED', expired: true }
         this.stopTimer()
-      } catch {
-        this.error = '无法更新订单，请稍后重试。'
+        return
+      }
+      if (this.refreshing || this.now - this.lastCheck < 5000) return
+      this.refreshing = true
+      this.lastCheck = this.now
+      try {
+        this.order = await findOrder(this.orderNo)
+        if (this.order?.status !== 'PENDING') this.stopTimer()
+      } catch (error) {
+        this.error = error.message
+      } finally {
+        this.refreshing = false
       }
     },
-    cancelOrder() {
-      this.checkExpiry()
+    async payOrder() {
+      await this.checkExpiry()
+      if (this.order?.status === 'PENDING') await this.saveStatus('PAID')
+    },
+    async saveStatus(status) {
+      if (this.busy) return
+      this.busy = true
+      this.error = ''
+      try {
+        this.order = await updateOrderStatus(this.orderNo, status)
+        if (!this.order) this.seat = null
+        this.startTimer()
+      } catch (error) {
+        this.error = error.message
+      } finally {
+        this.busy = false
+      }
+    },
+    async cancelOrder() {
+      await this.checkExpiry()
       if (this.order?.status !== 'PENDING') return
       uni.showModal({
-        title: '取消订单',
-        content: '确定取消这笔模拟订单吗？',
-        success: ({ confirm }) => {
+        title: '取消订单', content: '确定取消这笔订单吗？',
+        success: async ({ confirm }) => {
           if (!confirm) return
-          this.checkExpiry()
-          if (this.order?.status !== 'PENDING') return
-          this.saveStatus('CANCELLED')
+          await this.checkExpiry()
+          if (this.order?.status === 'PENDING') await this.saveStatus('CANCELLED')
         }
       })
     },
     returnToSeats() {
-      const previousPage = getCurrentPages().at(-2)
-      if (this.orderNo && previousPage?.route !== 'pages/seats/seats') {
-        uni.redirectTo({
-          url: '/pages/seats/seats?showtimeId=' + encodeURIComponent(this.showtime.id)
-        })
-        return
-      }
-      uni.navigateBack({
-        fail: () => {
-          if (this.showtime) {
-            uni.redirectTo({
-              url: '/pages/seats/seats?showtimeId=' + encodeURIComponent(this.showtime.id)
-            })
-          } else {
-            this.goHome()
-          }
-        }
-      })
+      if (!this.showtime) return this.goHome()
+      uni.redirectTo({ url: '/pages/seats/seats?showtimeId=' + encodeURIComponent(this.showtime.id) })
     },
     goHome() {
       uni.reLaunch({ url: '/pages/index/index' })
@@ -269,7 +298,7 @@ export default {
 .deadline { display: block; margin-top: 4px; font-size: 13px; }
 .countdown { color: #9a530a; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .demo-pass { display: grid; gap: 8px; margin-top: 16px; padding: 14px; border: 1px dashed #82c1ae; border-radius: 8px; background: #eef9f5; color: #16745a; font-size: 14px; }
-.ticket-code { font-family: monospace; font-weight: 700; }
+.ticket-code { font-family: monospace; font-weight: 700; user-select: text; }
 .total { font-size: 15px; font-weight: 600; }
 .price { color: #ce2941; font-size: 28px; font-weight: 750; }
 .message { display: block; margin-top: 12px; line-height: 1.5; }
