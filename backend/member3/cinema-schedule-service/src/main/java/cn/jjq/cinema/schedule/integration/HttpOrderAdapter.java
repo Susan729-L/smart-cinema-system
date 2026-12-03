@@ -45,7 +45,32 @@ public class HttpOrderAdapter implements OrderIntegrationPort {
     }
     public void beforeShowtimeUpdate(Models.Showtime previous,Models.ShowtimeInput proposed){}
     public void beforeShowtimeCancellation(Models.Showtime showtime){}
-    public List<Models.SeatStatus> seatsForShowtime(long id){throw new ApiException(HttpStatus.NOT_IMPLEMENTED,"座位占用查询待订单模块接入");}
+    public List<Models.SeatStatus> seatsForShowtime(long id){
+        var headers=new HttpHeaders();if(!token.isBlank())headers.setBearerAuth(token);
+        try {
+            var rows=(base.isBlank()?discovery:direct).exchange(
+                (base.isBlank()?"http://"+service:base)+"/internal/orders/showtimes/"+id+"/seats",
+                HttpMethod.GET,new HttpEntity<>(headers),com.fasterxml.jackson.databind.JsonNode.class).getBody();
+            if(rows==null||!rows.isArray()||rows.isEmpty())throw new IllegalArgumentException();
+            var result=new java.util.ArrayList<Models.SeatStatus>();var ids=new java.util.HashSet<Long>();
+            var occupancyIds=new java.util.HashSet<Long>();var codes=new java.util.HashSet<String>();
+            for(var row:rows){
+                long seatId=row.path("seatId").asLong(),occupiedId=row.path("showtimeSeatId").asLong();
+                String code=row.path("seatCode").asText(),status=row.path("status").asText();
+                int seatRow=row.path("row").asInt(),number=row.path("number").asInt();
+                if(seatId<=0||occupiedId<=0||seatRow<=0||number<=0||code.isBlank()
+                    ||!java.util.Set.of("AVAILABLE","HELD","SOLD").contains(status)||!ids.add(seatId)
+                    ||!occupancyIds.add(occupiedId)||!codes.add(code))throw new IllegalArgumentException();
+                result.add(new Models.SeatStatus(code,status,seatId,occupiedId,seatRow,number));
+            }
+            return List.copyOf(result);
+        } catch(RestClientResponseException ex){
+            int code=ex.getStatusCode().value();
+            throw new ApiException(code==404?HttpStatus.NOT_FOUND:code==409?HttpStatus.CONFLICT:HttpStatus.SERVICE_UNAVAILABLE,
+                "订单座位查询不可用或场次不可售");
+        } catch(RestClientException ex){throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE,"订单座位查询暂不可用");}
+        catch(IllegalArgumentException ex){throw new ApiException(HttpStatus.BAD_GATEWAY,"订单返回的座位标识或状态不合法");}
+    }
     @Configuration @ConditionalOnProperty(name="cinema.orders.transport",havingValue="http")
     static class Clients {
         @Bean("orderServiceClient") @LoadBalanced RestTemplate orders(){return client();}

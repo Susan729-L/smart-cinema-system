@@ -26,8 +26,10 @@ public class ShowtimeActionRepository {
     // ---- 冻结销售门（独立数据库方案：订单服务自身事务冻结/恢复，新订单必须经过） ----
 
     public boolean isFrozen(long showtimeId) {
+        // 与冻结/恢复销售使用同一行锁，持有至创建/支付事务提交。
+        jdbc.update("INSERT INTO showtime_sale_gate(showtime_id,frozen) VALUES (?,false) ON DUPLICATE KEY UPDATE showtime_id=VALUES(showtime_id)", showtimeId);
         var rows = jdbc.query(
-                "SELECT frozen FROM showtime_sale_gate WHERE showtime_id = ?",
+                "SELECT frozen FROM showtime_sale_gate WHERE showtime_id = ? FOR UPDATE",
                 (rs, i) -> rs.getBoolean("frozen"), showtimeId);
         return !rows.isEmpty() && Boolean.TRUE.equals(rows.get(0));
     }

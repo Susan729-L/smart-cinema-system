@@ -57,3 +57,7 @@
 - 公众场次只含电影ACTIVE、SCHEDULED、OPEN、初始化版本有效、未到停售时间的场次。管理员与内部可查CANCELLING/CANCELLED/FINISHED。
 - 物理座位含稳定seatId、seatCode，保留旧seatNo/row/number。新布局最大50×50且总数500，清场15分钟，开场前5分钟停售。
 - 存在订单禁止直接改关键字段；失败保持冻结，不把503/202当退款成功。完整DTO、错误码与示例见内部契约。
+
+## 2026-12-03集成增量
+
+真实HTTP订单适配器已接入占用查询；两个公众座位入口返回真实seatId/showtimeSeatId并兼容seatCode/seatNo。操作进度网关路由已补齐，详见[接口交接](../../../docs/interface-linkup-20261203.md)。

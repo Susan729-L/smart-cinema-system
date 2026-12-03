@@ -1,0 +1,259 @@
+{
+  "java": "17.0.20.1+1",
+  "maven": "3.9.11",
+  "timestamp": "2026-12-03T17:52:16.974970",
+  "suites": [
+    {
+      "module": "member3",
+      "class": "cn.jjq.cinema.consumer.CallCircuitTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "member3",
+      "class": "cn.jjq.cinema.consumer.ConsumerFailureTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "member3",
+      "class": "cn.jjq.cinema.consumer.TracePropagationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "member3",
+      "class": "cn.jjq.cinema.coordinator.CancellationCompensatorTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "member3",
+      "class": "cn.jjq.cinema.coordinator.CoordinatorReadinessTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "member3",
+      "class": "cn.jjq.cinema.coordinator.LeaderCoordinatorTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "member3",
+      "class": "cn.jjq.cinema.coordinator.Round2CoordinatorTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "member3",
+      "class": "cn.jjq.cinema.coordinator.Round3MockTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "member3",
+      "class": "cn.jjq.cinema.coordinator.TaskTraceTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "member3",
+      "class": "cn.jjq.cinema.schedule.api.ServiceIdentityTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "member3",
+      "class": "cn.jjq.cinema.schedule.FinalBusinessTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "member3",
+      "class": "cn.jjq.cinema.schedule.HttpOrderSeatsTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "member3",
+      "class": "cn.jjq.cinema.schedule.LocalTransactionRetryTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "member3",
+      "class": "cn.jjq.cinema.schedule.Member2ActualCompatibilityTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "member3",
+      "class": "cn.jjq.cinema.schedule.OrderTraceTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "member3",
+      "class": "cn.jjq.cinema.schedule.Round3BusinessTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "member3",
+      "class": "cn.jjq.cinema.schedule.ScheduleServiceTest",
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "member4",
+      "class": "edu.cinema.order.ConcurrencyTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "member4",
+      "class": "edu.cinema.order.OrderApiWebTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "member4",
+      "class": "edu.cinema.order.OrderFlowTest",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "member4",
+      "class": "edu.cinema.order.ScheduleGatewayContractTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "member4",
+      "class": "edu.cinema.order.SeatQueryServiceTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "member5",
+      "class": "edu.cinema.checkin.service.CheckinAuthenticationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "member5",
+      "class": "edu.cinema.checkin.service.CheckinConcurrencyTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "member5",
+      "class": "edu.cinema.checkin.service.CheckinEligibilityGuardTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "member5",
+      "class": "edu.cinema.checkin.service.CheckinServiceTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "member5",
+      "class": "edu.cinema.checkin.service.ExternalBusinessTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    {
+      "module": "member5",
+      "class": "edu.cinema.checkin.service.OutboxRelayTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "member5",
+      "class": "edu.cinema.checkin.service.SearchCompatibilityTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "counts": {
+    "member3": {
+      "tests": 76,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "member4": {
+      "tests": 25,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "member5": {
+      "tests": 29,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    }
+  }
+}

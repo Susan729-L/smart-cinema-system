@@ -39,3 +39,7 @@ docker compose down
 ```
 
 订单 Kubernetes 配置见[双副本和故障恢复验收](k8s/README.md)。
+
+## 接口修复增量验收
+
+[2026-12-03接口修复](../docs/interface-linkup-20261203.md)包含新V2迁移、统一上海时区和已确认的30/15分钟检票窗。旧卷不自动升级，先备份停写。compose.interface-check.yaml仅用于隔离接口验收，不代替本文件完整部署。

@@ -45,6 +45,12 @@ cinema:
     exchange: cinema.topic
     search-queue: cinema.search.index
   checkin:
+    shared-schedule-enabled: ${CHECKIN_SHARED_SCHEDULE_ENABLED:true}
+    schedule-schema: ${CHECKIN_SCHEDULE_SCHEMA:cinema_schedule}
+    window:
+      enabled: ${CHECKIN_WINDOW_ENABLED:true}
+      before-minutes: ${CHECKIN_BEFORE_MINUTES:30}
+      after-minutes: ${CHECKIN_AFTER_MINUTES:15}
     outbox-relay:
       enabled: ${CHECKIN_OUTBOX_RELAY_ENABLED:false}
       delay-ms: 2000

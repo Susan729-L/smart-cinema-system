@@ -37,6 +37,9 @@ public class StubScheduleGateway implements ScheduleGateway {
     }
 
     @Override
+    public ShowtimeSnapshot getPublicShowtime(long id) { return getShowtime(id); }
+
+    @Override
     public List<PhysicalSeat> getHallSeats(long hallId) {
         if (hallId != HALL_ID) {
             throw new IllegalArgumentException("hall not found: " + hallId);

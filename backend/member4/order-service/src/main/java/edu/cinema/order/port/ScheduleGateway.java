@@ -35,6 +35,9 @@ public interface ScheduleGateway {
     /** 场次快照：强一致性读取，创建订单校验票价/开售状态用。 */
     ShowtimeSnapshot getShowtime(long showtimeId);
 
+    /** 公众可售详情：统一由排期校验电影、状态、初始化版本和停售时间。 */
+    ShowtimeSnapshot getPublicShowtime(long showtimeId);
+
     /** 影厅物理座位。 */
     List<PhysicalSeat> getHallSeats(long hallId);
 }

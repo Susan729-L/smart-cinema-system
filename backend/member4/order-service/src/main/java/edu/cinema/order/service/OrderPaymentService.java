@@ -39,18 +39,19 @@ public class OrderPaymentService {
     private final TicketRepository tickets;
     private final OutboxRepository outbox;
     private final ObjectMapper mapper;
+    private final edu.cinema.order.repo.ShowtimeActionRepository actions;
 
     public OrderPaymentService(CurrentUserPort currentUser, SeatLockPort seatLock,
                                OrderRepository orders, SeatRepository seats,
                                TicketRepository tickets, OutboxRepository outbox,
-                               ObjectMapper mapper) {
+                               ObjectMapper mapper, edu.cinema.order.repo.ShowtimeActionRepository actions) {
         this.currentUser = currentUser;
         this.seatLock = seatLock;
         this.orders = orders;
         this.seats = seats;
         this.tickets = tickets;
         this.outbox = outbox;
-        this.mapper = mapper;
+        this.mapper = mapper; this.actions = actions;
     }
 
     @Transactional
@@ -59,6 +60,10 @@ public class OrderPaymentService {
         OrderRow order = orders.findByOrderNo(orderNo)
                 .orElseThrow(() -> BizException.notFound("ORDER_NOT_FOUND", "order not found: " + orderNo));
         currentUser.requireOwner(order.userId());
+        if (actions.isFrozen(order.showtimeId())) {
+            throw BizException.conflict("SHOWTIME_FROZEN", "showtime sale frozen");
+        }
+        order = orders.lockById(order.id()).orElseThrow();
 
         int updated = orders.transition(order.id(), OrderStatus.PENDING, OrderStatus.PAID, "paid_at");
         if (updated != 1) {
@@ -88,8 +93,7 @@ public class OrderPaymentService {
         outbox.insert(OrderIds.eventId("OrderPaid", orderNo), orderNo, "OrderPaid", json(payload));
 
         // 座位已 SOLD，按 token 释放 Redis 占座键（键用物理 seatId，比较值相等才删除）
-        seats.findSeatIdByRowId(order.showtimeSeatId()).ifPresent(physicalSeatId ->
-                seatLock.release(order.showtimeId(), physicalSeatId, order.lockToken()));
+        seatLock.release(order.showtimeId(), order.seatId(), order.lockToken());
 
         try (var scope = MDC.putCloseable("orderId", orderNo)) {
             log.info("order_paid userId={} orderNo={} state=PAID ticketCode={}",
