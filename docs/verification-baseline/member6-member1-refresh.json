@@ -1,0 +1,25 @@
+{
+  "result": "PASS",
+  "verifiedAtUtc": "2026-12-04T03:28:30.6755254Z",
+  "member1Commit": "eac50a002249d1a78b8c5461ec4c62169a99e9f5",
+  "integrationCommit": "ec202444666b0555b9ab17bc67083ba5c8acbee7",
+  "browserPreview": {
+    "port": 8087,
+    "checks": [
+      "Live movie and seat data rendered from the integrated backend",
+      "Login returned to the previously selected seat",
+      "Order creation and simulated payment displayed an electronic ticket",
+      "Order history and ticket details remained readable after the public showtime returned 404",
+      "Checker sign-in and ticket verification succeeded",
+      "A second verification of the same ticket was rejected"
+    ]
+  },
+  "deployedGateway": {
+    "port": 8086,
+    "imageId": "sha256:1bc50c8ed8385d0fdb212dd07b1d7ca78bb9d61b6e2ef3325e7c98e91efddba1",
+    "h5Entrypoint": "/assets/index-DTrEwIu_.js",
+    "healthyComposeServices": 13,
+    "otherContainersRetained": 12,
+    "liveSeatStatusChecked": true
+  }
+}
