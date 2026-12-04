@@ -68,6 +68,30 @@ public class TimeoutService {
         return Outcome.DONE;
     }
 
+    /**
+     * 延迟设施欠投递兜底：重试多次后消息仍未到期（如队列 TTL 与订单超时配置不一致），
+     * 此时已明显超过宽限期，强制按到期处理（PAID 忽略 / CANCELLED 幂等逻辑不变）。
+     */
+    public Outcome handleTimeoutForced(String orderNo) {
+        var order = orders.findByOrderNo(orderNo);
+        if (order.isEmpty()) {
+            log.warn("order_timeout unknown orderNo={}", orderNo);
+            return Outcome.DONE;
+        }
+        OrderRow row = order.get();
+        if (row.status() == OrderStatus.PAID) {
+            log.info("order_timeout ignore paid orderNo={}", orderNo);
+            return Outcome.DONE;
+        }
+        if (row.status() == OrderStatus.CANCELLED) {
+            log.info("order_timeout already cancelled orderNo={}", orderNo);
+            return Outcome.DONE;
+        }
+        log.info("order_timeout forced_due orderNo={} expireAt={}", orderNo, row.expireAt());
+        cancelService.cancelCore(row, "timeout");
+        return Outcome.DONE;
+    }
+
     /** 无 MQ 模式的兜底扫描：等价于超时消息到达。 */
     public int scanExpired(int limit) {
         LocalDateTime due = LocalDateTime.now().minus(props.getTimeoutGrace());
