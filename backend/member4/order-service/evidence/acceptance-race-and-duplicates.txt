@@ -1,0 +1,31 @@
+============================================================
+Test A: 重复投递消息（真实环境）
+============================================================
+created O20261204123333KMT536Y3 (seat 1), waiting natural timeout cancellation (~70s)...
+naturally cancelled: O20261204123333KMT536Y3
+outbox events before duplicate delivery: OrderCancelled	1
+OrderCreated	1
+OrderTimeoutCheck	1
+published 3 duplicates -> http statuses [200, 200, 200]
+outbox events after duplicate delivery: OrderCancelled	1
+OrderCreated	1
+OrderTimeoutCheck	1
+
+============================================================
+Test B: 支付与超时同时发生（真实环境，5 轮）
+============================================================
+round 1: pay_http=200 publish_http=200 final=PAID seat=SOLD
+round 2: pay_http=409 publish_http=200 final=CANCELLED seat=AVAILABLE
+round 3: pay_http=200 publish_http=200 final=PAID seat=SOLD
+round 4: pay_http=409 publish_http=200 final=CANCELLED seat=AVAILABLE
+round 5: pay_http=200 publish_http=200 final=PAID seat=SOLD
+
+ALL ACCEPTANCE TESTS PASSED
+[PASS] A 重复投递消息: 自然取消后重复投递3条: 订单仍CANCELLED, 座位AVAILABLE, outbox事件不变 OrderCancelled	1
+OrderCreated	1
+OrderTimeoutCheck	1
+[PASS] B 第1轮: pay_http=200 publish_http=200 final=PAID seat=SOLD
+[PASS] B 第2轮: pay_http=409 publish_http=200 final=CANCELLED seat=AVAILABLE
+[PASS] B 第3轮: pay_http=200 publish_http=200 final=PAID seat=SOLD
+[PASS] B 第4轮: pay_http=409 publish_http=200 final=CANCELLED seat=AVAILABLE
+[PASS] B 第5轮: pay_http=200 publish_http=200 final=PAID seat=SOLD

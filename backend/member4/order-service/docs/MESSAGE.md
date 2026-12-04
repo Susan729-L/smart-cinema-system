@@ -64,7 +64,11 @@ JSON、UTF-8；`traceId` 同时放消息头与 payload（成员5 只需读 paylo
    nack/超时视为“结果未知”，保留 `PENDING` 下次重试，不盲目回滚业务、不盲目释放 Redis 锁。
 3. **超时消息**：创建订单时与 OrderCreated 同事务写入 outbox；经 TTL 队列延迟投递；消费者重新查主库。
 4. **消费幂等**：`eventId`（outbox 主键）+ 业务条件更新（`WHERE status='PENDING'`）双重保证。
-5. **失败重试**：超时消费者失败 → 重试队列（5s 后回投），`retry-count` 超 `timeout-retry-max-attempts`(3) → 死信队列。
+5. **失败重试**：超时消费者失败 → 重试队列（5s 后回投），`retry-count` 超 `timeout-retry-max-attempts`(3) → 死信队列；
+   “未到期”重试同样有封顶：重试超上限仍未见到期（延迟设施欠投递）时强制按到期处理，避免无限循环。
+6. **运维注意**：`cinema.order.timeout` 队列的 `x-message-ttl` 在**首次声明时固定**，修改 `ORDER_TIMEOUT`
+   不会改变已有队列参数——改超时需先删除该队列再重启应用（自动按新参数重建），否则消息会提前/延后到达
+   （提前到达由“未到期重试”兜底，最终仍在到期时刻取消，不影响正确性）。
 6. **堆积恢复**：消费端宕机不影响投递（broker 侧 TTL/死信路由），恢复后一次性清空（见 evidence/mq-queues-*.json）。
 
 ## traceId 传递（P4-09）
