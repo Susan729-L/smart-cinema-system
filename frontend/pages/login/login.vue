@@ -1,153 +1,102 @@
 <template>
-  <view class="login-page">
-    <view class="login-panel">
-      <button class="back" @click="goHome">← 返回电影列表</button>
-      <text class="title">{{ isCheckin ? '检票员登录' : registering ? '注册购票账号' : '账号登录' }}</text>
-      <form v-if="!signedInUser" class="credentials" @submit="submit">
-        <label for="cinema-username">用户名</label>
-        <input id="cinema-username" v-model="username" aria-label="用户名" placeholder="请输入用户名" />
-        <label for="cinema-password">密码</label>
-        <input id="cinema-password" v-model="password" type="password" aria-label="密码" placeholder="请输入密码" />
-        <button class="submit" form-type="submit" :disabled="submitting" :loading="submitting">{{ registering ? '注册并登录' : '登录' }}</button>
-        <button v-if="!isCheckin" type="button" class="back" :disabled="submitting" @click="registering = !registering">{{ registering ? '返回登录' : '注册购票账号' }}</button>
+  <view class="form-page">
+    <view class="form-panel">
+      <text class="title">{{ registering ? '注册观众账号' : '登录智慧影院' }}</text>
+      <form @submit="submit">
+        <text class="label">用户名</text>
+        <input v-model="username" class="field" maxlength="32" placeholder="3–32 位字母、数字或下划线" />
+        <text class="label">密码</text>
+        <input v-model="password" class="field" :password="true" maxlength="64" placeholder="8–64 位密码" />
+        <text v-if="error" class="error">{{ error }}</text>
+        <text v-if="message" class="note">{{ message }}</text>
+        <button form-type="submit" class="action" :loading="busy" :disabled="busy">
+          {{ registering ? '创建账号' : '登录' }}
+        </button>
       </form>
-      <text v-if="error" class="error" role="alert">{{ error }}</text>
-      <view v-if="signedInUser" class="success" role="status">
-        <text>{{ signedInUser }} 已登录</text>
-        <form v-if="isCheckin" class="credentials" @submit="verifyTicket">
-          <label for="ticket-code">票券码</label>
-          <input id="ticket-code" v-model="ticketCode" aria-label="票券码" placeholder="输入已支付订单的票券码" />
-          <label for="ticket-showtime">场次编号（选填）</label>
-          <input id="ticket-showtime" v-model="ticketShowtime" type="number" aria-label="场次编号" />
-          <button class="submit" form-type="submit" :disabled="verifying">核销票券</button>
-        </form>
-        <text v-if="checkinMessage" class="detail" role="status">{{ checkinMessage }}</text>
-      </view>
+      <button class="secondary" :disabled="busy" @click="toggleForm">
+        {{ registering ? '已有账号，去登录' : '注册普通观众账号' }}
+      </button>
+      <button class="secondary" @click="goHome">返回首页</button>
     </view>
   </view>
 </template>
 
 <script>
-import { AUTH_SESSION_KEY, requestJson } from '../../api/cinema.js'
+import { login, register } from '../../api/auth.js'
 
 export default {
   data() {
-    return {
-      isCheckin: false,
-      username: '',
-      password: '',
-      error: '',
-      submitting: false,
-      registering: false,
-      next: '',
-      verifying: false,
-      ticketCode: '',
-      ticketShowtime: '',
-      checkinMessage: '',
-      signedInUser: ''
+    return { username: '', password: '', registering: false, busy: false, error: '', message: '', next: '' }
+  },
+  onLoad(options = {}) {
+    const allowed = ['/pages/index/index', '/pages/orders/orders', '/pages/dashboard/dashboard', '/pages/order/order']
+    this.next = '/pages/index/index'
+    if (typeof options.next !== 'string') return
+    try {
+      const next = decodeURIComponent(options.next)
+      if (allowed.includes(next.split('?')[0])) this.next = next
+    } catch {
+      // Keep the home page as the fallback for invalid navigation values.
     }
   },
-  onLoad({ mode, next } = {}) {
-    this.isCheckin = mode === 'checkin'
-    if (!this.isCheckin && typeof next === 'string') {
-      try {
-        const route = decodeURIComponent(next)
-        if (/^\/pages\/(orders\/orders|order\/order)(\?|$)/.test(route)) this.next = route
-      } catch {
-        this.next = ''
-      }
-    }
-    uni.setNavigationBarTitle({ title: this.isCheckin ? '检票员登录' : '账号登录' })
+  onHide() {
+    this.password = ''
   },
   methods: {
-    goHome() {
-      uni.reLaunch({ url: '/pages/index/index' })
+    toggleForm() {
+      this.registering = !this.registering
+      this.error = ''
+      this.message = ''
+      this.password = ''
     },
     async submit() {
-      if (this.submitting) return
+      if (this.busy) return
       this.error = ''
-      const username = this.username.trim()
-      const password = this.password
-      if (!username || !password) {
-        this.error = '请输入用户名和密码。'
+      this.message = ''
+      if (!/^[A-Za-z0-9_]{3,32}$/.test(this.username)) {
+        this.error = '用户名需为 3–32 位字母、数字或下划线'
         return
       }
-      this.submitting = true
+      if (this.password.length < 8 || this.password.length > 64 || new TextEncoder().encode(this.password).length > 72) {
+        this.error = '密码需为 8–64 位，UTF-8 编码不能超过 72 字节'
+        return
+      }
+      this.busy = true
       try {
-        if (this.isCheckin) {
-          const data = 'username=' + encodeURIComponent(username) + '&password=' + encodeURIComponent(password)
-          const login = await requestJson('/ticket-admin/api/login', {
-            method: 'POST',
-            data,
-            header: { 'Content-Type': 'application/x-www-form-urlencoded' }
-          })
-          if (!login?.authenticated || login.username !== username) throw new Error('检票员登录失败。')
-          const search = await requestJson('/ticket-admin/api/search?size=1')
-          if (!Array.isArray(search?.hits)) throw new Error('无法验证检票会话，请重新登录。')
-          this.signedInUser = login.username
+        if (this.registering) {
+          await register(this.username, this.password)
+          this.registering = false
+          this.password = ''
+          this.message = '注册成功，请登录'
         } else {
-          if (this.registering) {
-            await requestJson('/api/auth/register', { method: 'POST', data: { username, password } })
-            this.registering = false
-          }
-          const login = await requestJson('/api/auth/login', {
-            method: 'POST',
-            data: { username, password },
-            header: { 'Content-Type': 'application/json' }
-          })
-          if (!login?.accessToken) throw new Error('认证服务未返回登录凭证。')
-          const identity = await requestJson('/api/auth/me', {
-            header: { Authorization: 'Bearer ' + login.accessToken }
-          })
-          if (identity?.username !== username) throw new Error('无法确认登录身份。')
-          uni.setStorageSync(AUTH_SESSION_KEY, { username, accessToken: login.accessToken })
-          this.signedInUser = identity.username
-          if (this.next) uni.redirectTo({ url: this.next })
+          await login(this.username, this.password)
+          uni.redirectTo({ url: this.next })
         }
-        this.password = ''
       } catch (error) {
         this.error = error.message
       } finally {
-        this.submitting = false
+        this.busy = false
       }
     },
-    async verifyTicket() {
-      if (this.verifying) return
-      const ticketCode = this.ticketCode.trim()
-      const showtimeId = this.ticketShowtime ? Number(this.ticketShowtime) : null
-      this.checkinMessage = ''
-      if (!ticketCode || (showtimeId !== null && (!Number.isSafeInteger(showtimeId) || showtimeId <= 0))) {
-        this.checkinMessage = '请输入票券码和有效的场次编号。'
-        return
-      }
-      this.verifying = true
-      try {
-        const result = await requestJson('/ticket-admin/api/checkin', {
-          method: 'POST',
-          data: { ticketCode, showtimeId }
-        })
-        if (!result?.status) throw new Error('检票会话已失效，请重新登录。')
-        this.checkinMessage = result.checkinNo ? result.message + '（' + result.checkinNo + '）' : result.message
-      } catch (error) {
-        this.checkinMessage = error.message
-      } finally {
-        this.verifying = false
-      }
+    goHome() {
+      uni.reLaunch({ url: '/pages/index/index' })
     }
   }
 }
 </script>
-
 <style scoped>
-.login-page { min-height: calc(100vh - 44px); background: #f5f6f8; padding: 36px 16px; box-sizing: border-box; color: #202432; }
-.login-panel { max-width: 410px; margin: 0 auto; padding: 28px; border: 1px solid #e6eaf0; border-radius: 14px; background: #fff; }
-.back { width: fit-content; margin: 0 0 16px; padding: 0; background: transparent; color: #697589; font-size: 13px; line-height: 30px; }
+.form-page { min-height: calc(100vh - 44px); padding: 32px 16px; box-sizing: border-box; background: #f5f6f8; color: #202432; font-family: 'Microsoft YaHei', sans-serif; }
+.form-panel { max-width: 480px; margin: 0 auto; padding: 26px; background: #fff; border: 1px solid #e2e6ed; border-radius: 16px; box-sizing: border-box; }
 .title { display: block; margin-bottom: 20px; font-size: 24px; font-weight: 700; }
-.credentials { display: grid; gap: 8px; }
-.credentials input { min-height: 42px; margin-bottom: 8px; padding: 0 12px; border: 1px solid #d8dee6; border-radius: 7px; }
-.submit { width: 100%; margin-top: 8px; border-radius: 8px; color: #fff; background: #c42e44; }
-.error { display: block; margin-top: 14px; color: #a52637; }
-.success { color: #17653d; line-height: 1.7; }
-.detail { display: block; }
-button::after { border: 0; }
+.label { display: block; font-size: 14px; margin: 16px 0 8px; }
+.field { box-sizing: border-box; height: 44px; width: 100%; padding: 0 12px; border: 1px solid #bfc7d3; border-radius: 8px; font-size: 15px; }
+.action, .secondary { margin: 18px 0 0; width: 100%; border-radius: 8px; font-size: 15px; line-height: 44px; }
+.action { background: #ce2941; color: #fff; }
+.secondary { background: #f3f5f8; color: #42506a; }
+.action::after, .secondary::after { border: 0; }
+.error { display: block; margin-top: 14px; color: #ac2237; font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; }
+.note { display: block; color: #626d80; font-size: 13px; line-height: 1.7; }
+.result { padding: 16px; margin-top: 20px; border: 1px solid #d9dfe7; border-radius: 10px; }
+.result.success { color: #16745a; background: #eef9f5; }
+.result.failed { color: #ac2237; background: #fff4f6; }
 </style>

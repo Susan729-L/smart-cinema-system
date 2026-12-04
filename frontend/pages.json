@@ -9,7 +9,7 @@
     {
       "path": "pages/login/login",
       "style": {
-        "navigationBarTitleText": "账号登录"
+        "navigationBarTitleText": "登录智慧影院"
       }
     },
     {
@@ -40,6 +40,12 @@
       "path": "pages/dashboard/dashboard",
       "style": {
         "navigationBarTitleText": "运营看板"
+      }
+    },
+    {
+      "path": "pages/checkin/checkin",
+      "style": {
+        "navigationBarTitleText": "检票管理"
       }
     }
   ],

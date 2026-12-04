@@ -1,84 +1,73 @@
 <template>
   <view class="cinema-page"><view class="shell">
-    <view class="topbar"><view class="brand"><text class="brand-mark">映</text><text>智慧影院</text><text class="location">示范影院</text></view><button class="back-home" @click="goHome">← 返回电影列表</button></view>
-    <view v-if="movie" class="movie-hero">
-      <image v-if="movie.posterUrl" class="feature-poster" :src="movie.posterUrl" mode="aspectFill"/>
-      <view class="feature-info"><text class="feature-title">{{ movie.title }}</text><view class="feature-tags"><text>{{ movie.genre }}</text><text>{{ movie.duration }} 分钟</text></view><text class="feature-description">{{ movie.description }}</text></view>
-    </view>
-    <view class="schedule-heading"><text class="section-title">放映场次</text><text class="schedule-count">共 {{ showtimes.length }} 场</text></view>
-    <view class="schedule-panel">
-      <view v-if="loading" class="empty-sessions" role="status">正在查询场次…</view>
-      <view v-else-if="error" class="empty-sessions" role="alert"><text>{{ error }}</text><button class="retry-button" @click="loadShowtimes">重试</button></view>
-      <view v-else-if="!showtimes.length" class="empty-sessions">暂无放映场次</view>
-      <template v-else>
-        <view class="schedule-filters"><view class="time-filters"><button v-for="period in periods" :key="period" class="period-button" :class="{ active: activePeriod === period }" @click="activePeriod = period">{{ period }}</button></view></view>
-        <view class="table-heading"><text>放映时间</text><text>电影 / 影厅</text><text>票价</text><text>订票</text></view>
-        <view v-for="item in filteredShowtimes" :key="item.id" class="session-row">
-          <view class="time-cell"><text class="start-time">{{ item.start }}</text><text class="end-time">{{ item.date }} · {{ item.end }} 散场</text></view>
-          <view class="hall-cell"><text class="language">{{ item.title }}</text><text class="hall-name">{{ item.cinema }} · {{ item.hall }}</text></view>
-          <view class="price-cell"><text class="session-currency">¥</text><text>{{ item.price }}</text><text class="per-ticket">/ 张</text></view>
-          <button class="select-button" :disabled="!item.open" @click="openSeats(item.id)">{{ item.open ? '选座购票' : '暂无售票' }}</button>
-        </view>
-        <view v-if="!filteredShowtimes.length" class="empty-sessions">这个时段暂无场次。</view>
-      </template>
-    </view>
+    <view class="topbar"><view class="brand"><text class="brand-mark">映</text><text>智慧影院</text><text class="location">在线购票</text></view><button class="back-home" @click="goHome">← 返回电影列表</button></view>
+    <template v-if="movie">
+      <view class="movie-hero" :class="'theme-' + movie.id"><image class="feature-poster" :src="movie.poster" mode="aspectFill"/><view class="feature-info"><text class="feature-kicker">正在热映 · 选择场次</text><text class="feature-title">{{ movie.title }}</text><text class="feature-tagline">{{ movie.tagline }}</text><view class="feature-tags"><text>{{ movie.genre }}</text><text>{{ movie.duration }} 分钟</text></view><text class="feature-description">{{ movie.synopsis }}</text></view><view v-if="minimumPrice != null" class="hero-price"><text>本片票价</text><view><text class="hero-currency">¥</text><text>{{ minimumPrice }}</text><text class="hero-unit">起</text></view><text class="hero-price-note">选择场次后在线选座</text></view></view>
+      <view class="schedule-heading"><view><text class="section-title">选择放映场次</text><text class="section-subtitle">选一个合适的时间，赴一场光影之约</text></view><text class="schedule-count">共 {{ showtimes.length }} 场</text></view>
+      <view class="schedule-panel">
+        <view class="cinema-info"><view><text class="cinema-name">放映安排</text><text class="cinema-note">{{ demo ? '模拟排片' : '实际可售场次' }}</text></view></view>
+        <view class="schedule-filters"><view class="date-tabs"><button v-for="date in dates" :key="date" class="date-tag" :class="{ chosen: activeDate === date }" @click="activeDate = date">{{ date }}</button></view><view class="time-filters"><button v-for="period in periods" :key="period" class="period-button" :class="{ active: activePeriod === period }" @click="activePeriod = period">{{ period }}</button></view></view>
+        <view class="table-heading"><text>放映时间</text><text>语言版本 / 影厅</text><text>票价</text><text>选择座位</text></view>
+        <view v-for="item in filteredShowtimes" :key="item.id" class="session-row"><view class="time-cell"><text class="start-time">{{ item.startTime }}</text><text class="end-time">{{ item.endTime }} 散场</text></view><view class="hall-cell"><text class="language">{{ item.language }}</text><text class="hall-name">{{ item.hall }}<text class="hall-dot">·</text>{{ item.cinema }}</text></view><view class="price-cell"><text class="session-currency">¥</text><text>{{ item.price }}</text><text class="per-ticket">/ 张</text></view><button class="select-button" @click="selectShowtime(item)">选座购票<text>→</text></button></view>
+        <view v-if="!filteredShowtimes.length" class="empty-sessions">这个时段暂无场次，请选择其他时段。</view>
+        <view class="schedule-bottom"><text class="bottom-dot"></text><text>请核对电影、日期和开场时间，再选择座位。</text></view>
+      </view>
+      <view class="booking-guide"><text class="guide-title">观影小贴士</text><view><text>建议提前到场，预留取票与检票时间。</text><text>座位可售情况以选座及下单时的服务端结果为准。</text></view></view>
+    </template>
+    <view v-else-if="!error && !loading" class="empty-movie"><text>没有找到这部电影</text><button @click="goHome">返回电影列表</button></view><view v-if="loading" class="empty-movie">正在加载…</view><view v-if="error" class="empty-movie"><text>{{ error }}</text><button @click="loadShowtimes">重试</button></view>
+    <text class="footer">{{ demo ? '当前为模拟演示数据' : '日期时间均按北京时间展示' }}</text>
   </view></view>
 </template>
 <script>
-import { requestJson } from '../../api/cinema.js'
+import { getMovie, getShowtimes } from '../../api/cinema.js'
+import { isDemo } from '../../config/backend.js'
+
 export default {
   data() {
-    return { movieId: '', movie: null, showtimes: [], loading: true, error: '', activePeriod: '全部', periods: ['全部', '上午', '下午', '晚间'] }
+    return { movie: null, movieId: '', showtimes: [], activePeriod: '全部', periods: ['全部', '上午', '下午', '晚间'], activeDate: '', error: '', loading: false, demo: isDemo() }
   },
   computed: {
+    dates() {
+      return [...new Set(this.showtimes.map(item => item.date))].sort()
+    },
+    minimumPrice() {
+      return this.showtimes.length ? Math.min(...this.showtimes.map(item => item.price)).toFixed(2) : null
+    },
     filteredShowtimes() {
       return this.showtimes.filter(item => {
-        const hour = Number(item.start.split(':')[0])
-        return this.activePeriod === '全部' || (this.activePeriod === '上午' && hour < 12) || (this.activePeriod === '下午' && hour >= 12 && hour < 18) || (this.activePeriod === '晚间' && hour >= 18)
+        if (item.date !== this.activeDate) return false
+        const hour = Number(item.startTime.split(':')[0])
+        return this.activePeriod === '全部'
+          || (this.activePeriod === '上午' && hour < 12)
+          || (this.activePeriod === '下午' && hour >= 12 && hour < 18)
+          || (this.activePeriod === '晚间' && hour >= 18)
       })
     }
   },
-  onLoad({ movieId } = {}) {
-    this.movieId = movieId || ''
+  onLoad(options) {
+    this.movieId = options.movieId || ''
     this.loadShowtimes()
   },
   methods: {
-    goHome() { uni.reLaunch({ url: '/pages/index/index' }) },
-    openSeats(id) { uni.navigateTo({ url: '/pages/seats/seats?showtimeId=' + encodeURIComponent(id) }) },
     async loadShowtimes() {
       this.loading = true
       this.error = ''
       try {
-        const filter = this.movieId ? '?movieId=' + encodeURIComponent(this.movieId) : ''
-        const [sessions, movies, cinemas, halls] = await Promise.all([
-          requestJson('/api/showtimes' + filter),
-          requestJson('/api/movies'),
-          requestJson('/api/cinemas'),
-          requestJson('/api/halls')
-        ])
-        if (![sessions, movies, cinemas, halls].every(Array.isArray)) {
-          throw new Error('影院服务返回了无法识别的场次数据。')
-        }
-        const films = new Map(movies.map(movie => [String(movie.id), movie]))
-        const cinemaNames = new Map(cinemas.map(cinema => [cinema.id, cinema.name]))
-        const hallNames = new Map(halls.map(hall => [hall.id, hall.name]))
-        this.movie = films.get(String(this.movieId)) || null
-        this.showtimes = sessions.map(session => ({
-          id: session.id,
-          title: films.get(String(session.movieId))?.title || '电影 #' + session.movieId,
-          cinema: cinemaNames.get(session.cinemaId) || '影院 #' + session.cinemaId,
-          hall: hallNames.get(session.hallId) || '影厅 #' + session.hallId,
-          date: session.startTime.slice(0, 10),
-          start: session.startTime.slice(11, 16),
-          end: session.endTime.slice(11, 16),
-          open: session.saleStatus === 'OPEN' && Date.parse(session.saleCutoff + '+08:00') > Date.now(),
-          price: Number(session.price).toFixed(2)
-        }))
+        const [movie, showtimes] = await Promise.all([getMovie(this.movieId), getShowtimes(this.movieId)])
+        this.movie = movie
+        this.showtimes = showtimes
+        this.activeDate = this.dates[0] || ''
       } catch (error) {
         this.error = error.message
       } finally {
         this.loading = false
       }
+    },
+    goHome() {
+      uni.reLaunch({ url: '/pages/index/index' })
+    },
+    selectShowtime(item) {
+      uni.navigateTo({ url: '/pages/seats/seats?showtimeId=' + encodeURIComponent(item.id) })
     }
   }
 }
@@ -92,6 +81,10 @@ export default {
 .brand-mark { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; color: #fff; background: #e84054; border-radius: 8px; font-size: 16px; }
 .location { font-size: 11px; color: #8b94a2; padding-left: 20px; margin-left: 15px; border-left: 1px solid #dfe3e9; font-weight: normal; }
 button::after { border: 0; }
+.date-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.date-tag { margin: 0; line-height: 20px; }
+.date-tag.chosen { background: #fce8ec; }
+.schedule-filters { flex-wrap: wrap; gap: 14px; }
 .back-home { padding: 0; margin: 0; height: 28px; line-height: 28px; background: transparent; color: #8f99a7; font-size: 11px; }
 .movie-hero { display: flex; align-items: center; gap: 29px; padding: 30px 38px; background: linear-gradient(115deg,#172638,#354a60); border-radius: 18px; color: #fff; overflow: hidden; }
 .theme-2 { background: linear-gradient(115deg,#493f3b,#9e8474); }
@@ -147,7 +140,6 @@ button::after { border: 0; }
 .guide-title { color: #7e8b9d; font-weight: 600; }
 .booking-guide > view { display: flex; flex-direction: column; }
 .empty-sessions { padding: 50px 20px; text-align: center; color: #9aa4b2; font-size: 12px; }
-.retry-button { width: fit-content; margin-top: 12px; font-size: 12px; }
 .empty-movie { text-align: center; padding: 100px 10px; color: #8995a5; font-size: 15px; }
 .empty-movie button { width: 150px; background: #e84054; color: #fff; margin-top: 25px; font-size: 12px; }
 .footer { display: block; margin-top: 28px; font-size: 10px; color: #a1a9b5; text-align: center; line-height: 1.7; }
