@@ -96,3 +96,7 @@
 - 身份：`X-Debug-User-Id`（默认 1）、`X-Debug-User-Role`（默认 USER）——**仅本地开发**；
 - 排期：固定场次 1（2026-12-20 10:00，票价 35.00，OPEN）、10 个物理座位（101–110）；
 - 占座：内存桩（等价 Lua 语义）；MQ：本机 RabbitMQ 4.4.1（guest/guest）。
+
+## 2026-12-03集成增量
+
+新增受内部身份保护的GET `/internal/orders/showtimes/{id}/seats`；公众座位先通过排期公众可售门，初始化缺失409。场次取消后已支付未核销订单状态为REFUNDED，票券保留且status=VOIDED。旧库先备份执行sql/migrations/V2__refund_ticket_history.sql。见[接口交接](../../../../docs/interface-linkup-20261203.md)。

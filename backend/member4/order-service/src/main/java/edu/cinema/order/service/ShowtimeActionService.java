@@ -121,7 +121,13 @@ public class ShowtimeActionService {
                     anomalies.add("order " + order.orderNo() + " has checked-in ticket, manual review required");
                     continue;
                 }
+                if (orders.transition(order.id(), OrderStatus.PAID, OrderStatus.REFUNDED, "refunded_at") != 1) {
+                    throw new IllegalStateException("refund state transition failed");
+                }
                 int voidedTickets = tickets.voidByOrder(order.orderNo());
+                if (voidedTickets != 1 || seats.releaseRefunded(order.showtimeSeatId(), order.id()) != 1) {
+                    throw new IllegalStateException("refund ticket/seat inconsistent; transaction rolled back");
+                }
                 tickets.insertRefundRecord(order.orderNo(), order.amount(), "showtime-cancel simulated refund");
                 refunded++;
                 voided += voidedTickets;
@@ -132,7 +138,7 @@ public class ShowtimeActionService {
             log.info("showtime_cancel operationId={} showtimeId={} cancelled={} refunded={} voided={} anomalies={}",
                     operationId, showtimeId, cancelled, refunded, voided, anomalies.size());
             return ActionDtos.ActionResult.succeeded(operationId, version, mode(),
-                    seats.countAll(showtimeId), 0, orders.countByShowtimeAndStatus(showtimeId, OrderStatus.PAID),
+                    seats.countAll(showtimeId), orders.countByShowtimeAndStatus(showtimeId, OrderStatus.PENDING), orders.countByShowtimeAndStatus(showtimeId, OrderStatus.PAID),
                     cancelled, refunded, voided, anomalies, refundedAmount);
         });
     }

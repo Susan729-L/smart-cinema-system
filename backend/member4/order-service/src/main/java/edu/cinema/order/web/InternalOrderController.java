@@ -23,10 +23,16 @@ public class InternalOrderController {
 
     private final ShowtimeActionService actions;
     private final ReconcileService reconcile;
+    private final edu.cinema.order.service.SeatQueryService seats;
 
-    public InternalOrderController(ShowtimeActionService actions, ReconcileService reconcile) {
+    public InternalOrderController(ShowtimeActionService actions, ReconcileService reconcile, edu.cinema.order.service.SeatQueryService seats) {
         this.actions = actions;
-        this.reconcile = reconcile;
+        this.reconcile = reconcile; this.seats = seats;
+    }
+
+    @GetMapping("/showtimes/{showtimeId}/seats")
+    public java.util.List<edu.cinema.order.service.SeatQueryService.SeatView> seats(@PathVariable long showtimeId) {
+        return seats.getSeats(showtimeId);
     }
 
     @PostMapping("/showtimes/{showtimeId}/initialize")

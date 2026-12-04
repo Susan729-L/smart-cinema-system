@@ -41,6 +41,7 @@ public final class Models {
     /** Order-owned occupancy contract. Null IDs mean unavailable, never a fabricated initialized record. */
     public record SeatStatus(String seatNo, String status, Long seatId, Long showtimeSeatId, Integer row, Integer number) {
         public SeatStatus(String seatNo,String status){this(seatNo,status,null,null,null,null);}
+        @com.fasterxml.jackson.annotation.JsonProperty("seatCode") public String seatCode(){return seatNo;}
     }
     public record ApiError(int code, String message, String traceId) {
         public ApiError(int code,String message){this(code,message,cn.jjq.cinema.schedule.support.TraceContext.current());}

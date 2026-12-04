@@ -33,7 +33,7 @@ public interface TicketRepository extends JpaRepository<Ticket, Long> {
      */
     @Modifying(clearAutomatically = true, flushAutomatically = true)
     @Query("update Ticket t set t.checkedIn = 1, t.checkedAt = :now, t.operatorId = :operatorId "
-            + "where t.id = :id and t.checkedIn = 0")
+            + "where t.id = :id and t.checkedIn = 0 and t.status = 'VALID'")
     int checkIn(@Param("id") Long id,
                 @Param("now") LocalDateTime now,
                 @Param("operatorId") Long operatorId);

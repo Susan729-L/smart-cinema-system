@@ -74,6 +74,9 @@ public class OrderCreationService {
         String token = OrderIds.token();
         LocalDateTime now = LocalDateTime.now();
 
+        if (actionRepo.isFrozen(showtimeId)) {
+            throw BizException.conflict("SHOWTIME_FROZEN", "showtime sale frozen");
+        }
         // 1. 校验场次与票价（成员3内部快照；价格以创建时快照为准，不信任前端金额）
         ScheduleGateway.ShowtimeSnapshot showtime = validateShowtime(showtimeId, now);
 
@@ -144,17 +147,17 @@ public class OrderCreationService {
 
     /** 场次校验：SCHEDULED/OPEN、已初始化、未过停售时间、未被冻结。 */
     private ScheduleGateway.ShowtimeSnapshot validateShowtime(long showtimeId, LocalDateTime now) {
-        ScheduleGateway.ShowtimeSnapshot showtime = schedule.getShowtime(showtimeId);
+        ScheduleGateway.ShowtimeSnapshot showtime = schedule.getPublicShowtime(showtimeId);
         if (!"SCHEDULED".equals(showtime.status())) {
             throw BizException.conflict("SHOWTIME_NOT_SELLING", "showtime not in selling status");
         }
         if (!"OPEN".equals(showtime.saleStatus())) {
             throw BizException.conflict("SHOWTIME_NOT_OPEN", "showtime sale not open");
         }
-        if (showtime.initializedVersion() < 1) {
+        if (showtime.initializedVersion() != showtime.version()) {
             throw BizException.conflict("SHOWTIME_NOT_INITIALIZED", "showtime seats not initialized");
         }
-        if (showtime.saleCutoff() != null && now.isAfter(showtime.saleCutoff())) {
+        if (showtime.saleCutoff() != null && !now.isBefore(showtime.saleCutoff())) {
             throw BizException.conflict("SALE_CUTOFF_PASSED", "sale cutoff passed");
         }
         return showtime;

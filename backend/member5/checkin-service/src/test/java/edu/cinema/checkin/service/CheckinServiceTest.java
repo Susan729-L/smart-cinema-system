@@ -41,7 +41,7 @@ class CheckinServiceTest {
     @BeforeEach
     void setUp() {
         service = new CheckinService(ticketRepository, checkinRecordRepository,
-                outboxEventRepository, new ObjectMapper(), metrics);
+                outboxEventRepository, new ObjectMapper(), metrics, mock(CheckinEligibilityGuard.class));
     }
 
     @Test

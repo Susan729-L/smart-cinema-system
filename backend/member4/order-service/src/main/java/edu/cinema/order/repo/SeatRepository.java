@@ -53,6 +53,14 @@ public class SeatRepository {
                         MAPPER, showtimeId));
     }
 
+    public List<SeatRow> findByShowtimeOnMaster(long id) {
+        return DataSourceRoute.master(() -> jdbc.query("SELECT * FROM showtime_seat WHERE showtime_id=? ORDER BY seat_row,seat_number", MAPPER, id));
+    }
+
+    public int releaseRefunded(long seatRowId, long orderId) {
+        return jdbc.update("UPDATE showtime_seat SET status='AVAILABLE',order_id=NULL,lock_token=NULL WHERE id=? AND order_id=? AND status='SOLD'", seatRowId, orderId);
+    }
+
     /** 创建订单前的可售性判断：强一致读取，走主库（P3-03）。 */
     public Optional<SeatRow> findByShowtimeAndSeatId(long showtimeId, long seatId) {
         List<SeatRow> rows = jdbc.query(
