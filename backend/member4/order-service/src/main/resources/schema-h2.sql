@@ -17,9 +17,10 @@ CREATE TABLE IF NOT EXISTS orders (
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   paid_at TIMESTAMP NULL,
   cancelled_at TIMESTAMP NULL,
+  refunded_at TIMESTAMP NULL,
   CONSTRAINT uk_orders_order_no UNIQUE (order_no),
   CONSTRAINT uk_orders_idem UNIQUE (idempotency_key),
-  CONSTRAINT ck_orders_status CHECK (status IN ('PENDING','PAID','CANCELLED'))
+  CONSTRAINT ck_orders_status CHECK (status IN ('PENDING','PAID','CANCELLED','REFUNDED'))
 );
 CREATE INDEX IF NOT EXISTS idx_orders_user_created ON orders (user_id, created_at);
 CREATE INDEX IF NOT EXISTS idx_orders_showtime_status ON orders (showtime_id, status);
@@ -64,6 +65,7 @@ CREATE TABLE IF NOT EXISTS ticket (
   showtime_seat_id BIGINT NOT NULL,
   seat_label VARCHAR(32) NOT NULL DEFAULT '',
   price DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  status VARCHAR(16) NOT NULL DEFAULT 'VALID',
   checked_in TINYINT(1) NOT NULL DEFAULT 0,
   checked_at TIMESTAMP NULL,
   operator_id BIGINT NULL,

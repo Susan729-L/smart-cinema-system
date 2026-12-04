@@ -301,4 +301,43 @@ class OrderFlowTest {
         actions.unfreeze("op-unfreeze-test-1", 1, 1);
         assertThat(create(1, 101, "k-unfrozen").status()).isEqualTo(OrderStatus.PENDING);
     }
+
+    @Test void cancelledShowtimeRefundsWithoutDeletingHistoryAndReplays() {
+        var pending=create(1,101,"refund-pending");
+        var paid=create(1,102,"refund-paid");TestUserConfig.as(1);payment.pay(paid.orderNo());
+        var result=actions.cancel("cancel-refund-1",1,1);
+        assertThat(result.status()).isEqualTo("SUCCEEDED");assertThat(result.paidOrders()).isZero();
+        assertThat(result.pendingOrders()).isZero();assertThat(result.cancelledOrders()).isEqualTo(1);
+        assertThat(result.refundedOrders()).isEqualTo(1);assertThat(result.voidedTickets()).isEqualTo(1);
+        assertThat(orders.findById(pending.id()).orElseThrow().status()).isEqualTo(OrderStatus.CANCELLED);
+        assertThat(orders.findById(paid.id()).orElseThrow().status()).isEqualTo(OrderStatus.REFUNDED);
+        assertThat(jdbc.queryForObject("SELECT status FROM ticket WHERE order_id=?",String.class,paid.id())).isEqualTo("VOIDED");
+        assertThat(seats.findByShowtimeAndSeatId(1,102).orElseThrow().status()).isEqualTo(SeatStatus.AVAILABLE);
+        assertThat(actions.cancel("cancel-refund-1",1,1)).isEqualTo(result);
+        assertThat(actions.cancel("cancel-refund-2",1,1).refundedOrders()).isZero();
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM refund_record",Long.class)).isEqualTo(1L);
+    }
+    @Test void checkedInOrderStaysPaidWithManualReview() {
+        var paid=create(1,101,"checked-refund");TestUserConfig.as(1);payment.pay(paid.orderNo());
+        jdbc.update("UPDATE ticket SET checked_in=1 WHERE order_id=?",paid.id());
+        var result=actions.cancel("cancel-checked-1",1,1);
+        assertThat(result.status()).isEqualTo("MANUAL_REVIEW");assertThat(result.paidOrders()).isEqualTo(1);
+        assertThat(result.refundedOrders()).isZero();assertThat(result.anomalies()).hasSize(1);
+        assertThat(jdbc.queryForObject("SELECT status FROM ticket WHERE order_id=?",String.class,paid.id())).isEqualTo("VALID");
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM refund_record",Long.class)).isZero();
+    }
+    @Test void inconsistentRefundRollsBackOrderTicketAndReceipt() {
+        var paid=create(1,101,"broken-refund");TestUserConfig.as(1);payment.pay(paid.orderNo());
+        jdbc.update("UPDATE showtime_seat SET order_id=NULL WHERE id=?",paid.showtimeSeatId());
+        assertThatThrownBy(()->actions.cancel("cancel-broken-1",1,1)).isInstanceOf(IllegalStateException.class);
+        assertThat(orders.findById(paid.id()).orElseThrow().status()).isEqualTo(OrderStatus.PAID);
+        assertThat(jdbc.queryForObject("SELECT status FROM ticket WHERE order_id=?",String.class,paid.id())).isEqualTo("VALID");
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM internal_operation WHERE operation_id='cancel-broken-1'",Long.class)).isZero();
+    }
+    @Test void frozenShowtimeBlocksPayment() {
+        var pending=create(1,101,"freeze-payment");TestUserConfig.as(1);
+        actions.freeze("freeze-payment-1",1,1);
+        assertThatThrownBy(()->payment.pay(pending.orderNo())).isInstanceOf(BizException.class)
+                .extracting(e->((BizException)e).code()).isEqualTo("SHOWTIME_FROZEN");
+    }
 }

@@ -110,15 +110,18 @@ public class OrderRepository {
                 to.name(), orderId, from.name());
     }
 
+    public Optional<OrderRow> lockById(long id) {
+        return jdbc.query("SELECT * FROM orders WHERE id=? FOR UPDATE", MAPPER, id).stream().findFirst();
+    }
+
     public List<OrderRow> findByShowtimeAndStatus(long showtimeId, OrderStatus status) {
-        return jdbc.query("SELECT * FROM orders WHERE showtime_id = ? AND status = ?",
+        return jdbc.query("SELECT * FROM orders WHERE showtime_id = ? AND status = ? ORDER BY id FOR UPDATE",
                 MAPPER, showtimeId, status.name());
     }
 
     public long countByShowtimeAndStatus(long showtimeId, OrderStatus status) {
-        Long n = jdbc.queryForObject("SELECT COUNT(*) FROM orders WHERE showtime_id = ? AND status = ?",
-                Long.class, showtimeId, status.name());
-        return n == null ? 0 : n;
+        return jdbc.queryForList("SELECT id FROM orders WHERE showtime_id=? AND status=? ORDER BY id FOR UPDATE",
+                Long.class,showtimeId,status.name()).size();
     }
 
     /** 已过期的 PENDING 订单（超时消费者与对账巡检用，主库读）。 */

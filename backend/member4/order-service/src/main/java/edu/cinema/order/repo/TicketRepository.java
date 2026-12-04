@@ -33,8 +33,8 @@ public class TicketRepository {
     }
 
     public int voidByOrder(String orderNo) {
-        // 模拟退款作废券：物理删除未核销票券并记 refund_record 留痕（扩展行为，需全组确认）
-        return jdbc.update("DELETE FROM ticket WHERE order_no = ? AND checked_in = 0", orderNo);
+        // 保留原票券，退款事务内作废；历史检票与票券码均可追溯。
+        return jdbc.update("UPDATE ticket SET status='VOIDED' WHERE order_no = ? AND checked_in = 0 AND status='VALID'", orderNo);
     }
 
     public long countCheckedInByShowtime(long showtimeId) {
@@ -45,10 +45,9 @@ public class TicketRepository {
     }
 
     public long countCheckedInByOrder(long orderId) {
-        Long n = jdbc.queryForObject(
-                "SELECT COUNT(*) FROM ticket WHERE order_id = ? AND checked_in = 1",
-                Long.class, orderId);
-        return n == null ? 0 : n;
+        // 加锁当前读：RR下不能使用事务早期建立的快照判断退款资格。
+        return jdbc.queryForList("SELECT id FROM ticket WHERE order_id=? AND checked_in=1 FOR UPDATE",
+                Long.class, orderId).size();
     }
 
     public void insertRefundRecord(String orderNo, BigDecimal amount, String reason) {

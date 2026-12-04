@@ -57,6 +57,11 @@ services:
         target: /docker-entrypoint-initdb.d/07-schedule-grants.sql
         read_only: true
         bind: {create_host_path: false}
+      - type: bind
+        source: ../backend/member4/order-service/sql/migrations/V2__refund_ticket_history.sql
+        target: /docker-entrypoint-initdb.d/08-refund-ticket-history.sql
+        read_only: true
+        bind: {create_host_path: false}
     healthcheck:
       test:
         - CMD-SHELL
@@ -177,6 +182,7 @@ services:
       target: schedule-service
     environment:
       SCHEDULE_PORT: "8083"
+      TZ: Asia/Shanghai
       SPRING_PROFILES_ACTIVE: member2-compat
       DB_URL: jdbc:mysql://mysql:3306/cinema_schedule?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
       DB_USER: cinema
@@ -217,6 +223,11 @@ services:
       SPRING_RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:?Set RABBITMQ_PASSWORD in deploy/.env}
       ES_BASE_URL: http://elasticsearch:9200
       CHECKIN_OUTBOX_RELAY_ENABLED: "false"
+      CHECKIN_SHARED_SCHEDULE_ENABLED: "true"
+      CHECKIN_WINDOW_ENABLED: ${CHECKIN_WINDOW_ENABLED:-true}
+      CHECKIN_BEFORE_MINUTES: ${CHECKIN_BEFORE_MINUTES:-30}
+      CHECKIN_AFTER_MINUTES: ${CHECKIN_AFTER_MINUTES:-15}
+      TZ: Asia/Shanghai
     depends_on:
       mysql:
         condition: service_healthy
@@ -282,6 +293,7 @@ services:
       target: coordinator
     environment:
       COORDINATOR_PORT: "8085"
+      TZ: Asia/Shanghai
       ZK_CONNECT: zookeeper:2181
       RECONCILE_DRY_RUN: "false"
       ORDER_RECONCILE_URL: http://order-service:8084/internal/orders/reconcile

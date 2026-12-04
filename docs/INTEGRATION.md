@@ -19,3 +19,7 @@
 订单读写路由支持通过 `ORDER_REPLICA_JDBC_URL` 指向已配置的 MySQL 只读副本，默认 Compose 由同一实例提供两个数据源。运营看板仍使用演示数据，真实统计接口和口径待确认。Kubernetes 部署配置和双副本验收步骤见[订单双副本验收](../deploy/k8s/README.md)。
 
 本轮统一联调结果见[成员 6 验证记录](verification-baseline/member6-unified-compose.json)。
+
+## 2026-12-03 接口修复补充
+
+以 [接口衔接修复交接](interface-linkup-20261203.md) 为本轮增量依据：公众座位校验、真实占用ID、操作路由、REFUNDED/VOIDED、主库互斥、上海时区与检票时间窗。旧说明中的物理删券及退款后仍PAID行为已修正；历史记录保留供追溯。

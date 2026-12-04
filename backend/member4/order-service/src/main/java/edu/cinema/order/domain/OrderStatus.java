@@ -4,7 +4,8 @@ package edu.cinema.order.domain;
 public enum OrderStatus {
     PENDING,
     PAID,
-    CANCELLED;
+    CANCELLED,
+    REFUNDED;
 
     public boolean isTerminal() {
         return this != PENDING;

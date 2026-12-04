@@ -46,6 +46,10 @@ public class Ticket {
     @Column(name = "checked_in", nullable = false)
     public Integer checkedIn = 0;
 
+    @Column(name = "status", nullable = false, length = 16)
+    @org.hibernate.annotations.ColumnDefault("'VALID'")
+    public String status = "VALID";
+
     @Column(name = "checked_at")
     public LocalDateTime checkedAt;
 
