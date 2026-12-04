@@ -1,0 +1,13 @@
+# member2 集成：cinema-security JWT 配置（与 auth-service 相同密钥/签发方/受众）
+cinema:
+  security:
+    jwt-secret: ${JWT_SECRET:dev-only-cinema-secret-change-before-integration-2026}
+    issuer: ${JWT_ISSUER:cinema-auth}
+    audience: ${JWT_AUDIENCE:cinema-main-api}
+    token-ttl-seconds: ${JWT_TTL_SECONDS:1800}
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:8080}
+
+# 内部接口（/internal/**）：成员2 1.2.0 提供内部服务身份安全链，订单侧通过
+# InternalTokenFilter（先于安全链校验 ORDER_SERVICE_BEARER_TOKEN/ORDER_RECONCILE_BEARER_TOKEN
+# 并打标）+ InternalServiceAccess 桥接 bean（Member2ProfileConfig）放行。
+# 用户 JWT 不能执行内部任务；token 未配置且未开 dev 放行时一律 401（fail-closed）。

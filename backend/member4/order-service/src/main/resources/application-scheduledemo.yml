@@ -1,0 +1,28 @@
+# 成员3 排期联调（scheduledemo）：H2 + 内存占座桩 + 真实排期服务（38081）+ 真实 RabbitMQ
+# 不接 Redis：排除 Redis 自动装配（内存占座桩）
+spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisReactiveAutoConfiguration
+cinema:
+  datasource:
+    master:
+      url: jdbc:h2:mem:cinema;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE;DB_CLOSE_DELAY=-1
+      username: sa
+      password: ""
+      driver-class-name: org.h2.Driver
+    replica:
+      url: jdbc:h2:mem:cinema;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE;DB_CLOSE_DELAY=-1
+      username: sa
+      password: ""
+      driver-class-name: org.h2.Driver
+  schedule:
+    base-url: ${SCHEDULE_BASE_URL:http://127.0.0.1:38081}
+  order:
+    timeout: ${ORDER_TIMEOUT:PT15M}
+  internal:
+    # 与成员3启动时的 ORDER_SERVICE_BEARER_TOKEN 一致（内部动作身份）
+    order-service-bearer-token: ${ORDER_SERVICE_BEARER_TOKEN:dev-order-internal-token}
+    order-reconcile-bearer-token: ${ORDER_RECONCILE_BEARER_TOKEN:dev-order-internal-token}
+    dev-allow-anonymous-internal: false
