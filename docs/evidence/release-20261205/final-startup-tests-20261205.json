@@ -1,0 +1,33 @@
+{
+    "environment":  "Windows PowerShell 5.1; isolated temporary directory and mocked Docker/HTTP; no actual containers started or stopped",
+    "checks":  [
+                   {
+                       "case":  "port-zero-rejected-before-startup",
+                       "passed":  true
+                   },
+                   {
+                       "case":  "duplicate-published-ports-rejected",
+                       "passed":  true
+                   },
+                   {
+                       "case":  "invalid-port-config-not-persisted",
+                       "passed":  true
+                   },
+                   {
+                       "case":  "explicit-project-and-ports-saved",
+                       "passed":  true
+                   },
+                   {
+                       "case":  "restart-retains-custom-ports-project-and-secrets",
+                       "passed":  true
+                   },
+                   {
+                       "case":  "existing-directory-cannot-switch-project-silently",
+                       "passed":  true
+                   },
+                   {
+                       "case":  "native-docker-stop-failure-is-reported",
+                       "passed":  true
+                   }
+               ]
+}

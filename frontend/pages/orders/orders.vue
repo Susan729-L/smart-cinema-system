@@ -163,4 +163,5 @@ export default {
   .secondary { padding: 0 9px; }
   .lookup-panel { padding: 16px; }
 }
+.status.refunded { color: #9a530a; }
 </style>

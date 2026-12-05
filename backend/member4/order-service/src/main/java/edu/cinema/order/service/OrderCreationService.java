@@ -195,6 +195,7 @@ public class OrderCreationService {
                              BigDecimal price, LocalDateTime now) {
         Map<String, Object> payload = new LinkedHashMap<>();
         payload.put("orderNo", orderNo);
+        payload.put("status","PENDING");payload.put("stateVersion",1);
         payload.put("userId", userId);
         payload.put("showtimeId", showtimeId);
         payload.put("seatId", seatId);

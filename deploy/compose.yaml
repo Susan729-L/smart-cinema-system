@@ -76,6 +76,8 @@ services:
 
   nacos:
     image: nacos/nacos-server:v2.4.3
+    ports:
+      - "127.0.0.1:${NACOS_UI_PORT:-8849}:8848"
     hostname: cinema-nacos
     environment:
       MODE: standalone
@@ -190,7 +192,7 @@ services:
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in deploy/.env}
       CORS_ALLOWED_ORIGINS: http://localhost:${GATEWAY_PORT:-8080},http://127.0.0.1:${GATEWAY_PORT:-8080}
       NACOS_SERVER_ADDR: nacos:8848
-      SENTINEL_DASHBOARD: ""
+      SENTINEL_DASHBOARD: sentinel-dashboard:8858
       CINEMA_ORDERS_TRANSPORT: http
       ORDER_SERVICE_URL: http://order-service:8084
       ORDER_SERVICE_BEARER_TOKEN: ${ORDER_SERVICE_BEARER_TOKEN:?Set ORDER_SERVICE_BEARER_TOKEN in deploy/.env}
@@ -270,7 +272,7 @@ services:
       ORDER_SERVICE_BEARER_TOKEN: ${ORDER_SERVICE_BEARER_TOKEN:?Set ORDER_SERVICE_BEARER_TOKEN in deploy/.env}
       ORDER_RECONCILE_BEARER_TOKEN: ${ORDER_RECONCILE_BEARER_TOKEN:?Set ORDER_RECONCILE_BEARER_TOKEN in deploy/.env}
       SPRING_CLOUD_NACOS_DISCOVERY_SERVER_ADDR: nacos:8848
-      SPRING_CLOUD_SENTINEL_TRANSPORT_DASHBOARD: ""
+      SPRING_CLOUD_SENTINEL_TRANSPORT_DASHBOARD: sentinel-dashboard:8858
       MANAGEMENT_ENDPOINT_HEALTH_GROUP_READINESS_INCLUDE: readinessState,db,redis,rabbit
     depends_on:
       mysql:
@@ -333,6 +335,21 @@ services:
       interval: 5s
       timeout: 3s
       retries: 5
+
+  sentinel-dashboard:
+    <<: *java-service
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: sentinel-dashboard
+    environment:
+      SENTINEL_USERNAME: ${SENTINEL_USERNAME:-sentinel}
+      SENTINEL_PASSWORD: ${SENTINEL_PASSWORD:?Set SENTINEL_PASSWORD in deploy/.env}
+    ports:
+      - "127.0.0.1:${SENTINEL_PORT:-8859}:8858"
+    healthcheck:
+      <<: *java-healthcheck
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8858/"]
 
   prometheus:
     image: prom/prometheus:v3.5.0

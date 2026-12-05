@@ -1,0 +1,758 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< edu.cinema:order-service >----------------------
+[INFO] Building cinema-order-service 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ order-service ---
+[INFO] Deleting E:\jjq\��ҵ��\�����ܹ�\ӰԺ\smart-cinema-local-run\backend\member4\order-service\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ order-service ---
+[INFO] Copying 5 resources from src\main\resources to target\classes
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ order-service ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 54 source files with javac [debug release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ order-service ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ order-service ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 7 source files with javac [debug release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.1.2:test (default-test) @ order-service ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running edu.cinema.order.ConcurrencyTest
+17:30:49.490 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [edu.cinema.order.ConcurrencyTest]: ConcurrencyTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+17:30:49.612 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration edu.cinema.order.OrderServiceApplication for test class edu.cinema.order.ConcurrencyTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.9)
+
+2026-12-04 17:30:50.136 INFO  [main] [] [] edu.cinema.order.ConcurrencyTest - Starting ConcurrencyTest using Java 17.0.20.1 with PID 27848 (started by Administrator in E:\jjq\��ҵ��\�����ܹ�\ӰԺ\smart-cinema-local-run\backend\member4\order-service)
+2026-12-04 17:30:50.137 INFO  [main] [] [] edu.cinema.order.ConcurrencyTest - The following 2 profiles are active: "local", "test"
+2026-12-04 17:30:51.579 INFO  [main] [] [] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-04 17:30:51.767 INFO  [main] [] [] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:cinema user=SA
+2026-12-04 17:30:51.769 INFO  [main] [] [] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-04 17:30:51.822 INFO  [main] [] [] e.c.o.config.LocalSchemaInitializer - local_schema applied on master datasource
+2026-12-04 17:30:51.828 INFO  [main] [] [] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Starting...
+2026-12-04 17:30:51.830 INFO  [main] [] [] com.zaxxer.hikari.pool.HikariPool - HikariPool-2 - Added connection conn1: url=jdbc:h2:mem:cinema user=SA
+2026-12-04 17:30:51.830 INFO  [main] [] [] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Start completed.
+2026-12-04 17:30:51.834 INFO  [main] [] [] e.c.o.config.LocalSchemaInitializer - local_schema applied on replica datasource
+2026-12-04 17:30:52.687 INFO  [main] [] [] edu.cinema.order.ConcurrencyTest - Started ConcurrencyTest in 2.926 seconds (process running for 3.841)
+2026-12-04 17:30:52.731 INFO  [main] [] [] e.cinema.order.config.BootstrapData - bootstrap showtimeId=1 seats initialized=10 total=10
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-04 17:30:53.826 INFO  [Thread-64] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=103 token=8Q3H5T82��
+2026-12-04 17:30:53.897 INFO  [Thread-64] [] [] e.c.o.service.OrderCreationService - order_created userId=1062 orderNo=O20261204173053E4G24HY7 showtimeId=1 seatId=103 amount=35.00
+2026-12-04 17:30:53.901 INFO  [Thread-19] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=108 token=NR5U26VC��
+2026-12-04 17:30:53.908 INFO  [Thread-19] [] [] e.c.o.service.OrderCreationService - order_created userId=1017 orderNo=O202612041730533TDA1TNG showtimeId=1 seatId=108 amount=35.00
+2026-12-04 17:30:53.908 INFO  [Thread-90] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=109 token=2PRJSBRU��
+2026-12-04 17:30:53.915 INFO  [Thread-90] [] [] e.c.o.service.OrderCreationService - order_created userId=1088 orderNo=O20261204173053E6JUAD0V showtimeId=1 seatId=109 amount=35.00
+2026-12-04 17:30:53.916 INFO  [Thread-2] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=101 token=MT11M6ES��
+2026-12-04 17:30:53.922 INFO  [Thread-2] [] [] e.c.o.service.OrderCreationService - order_created userId=1000 orderNo=O20261204173053AZXQ83CE showtimeId=1 seatId=101 amount=35.00
+2026-12-04 17:30:53.923 INFO  [Thread-56] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=105 token=38V88PX6��
+2026-12-04 17:30:53.928 INFO  [Thread-56] [] [] e.c.o.service.OrderCreationService - order_created userId=1054 orderNo=O20261204173053MJHWJ12T showtimeId=1 seatId=105 amount=35.00
+2026-12-04 17:30:53.931 INFO  [Thread-42] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=101
+2026-12-04 17:30:53.931 INFO  [Thread-42] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1040 showtimeId=1 seatId=101
+2026-12-04 17:30:53.953 INFO  [Thread-12] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=101
+2026-12-04 17:30:53.956 INFO  [Thread-12] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1010 showtimeId=1 seatId=101
+2026-12-04 17:30:53.960 INFO  [Thread-85] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=104 token=R1M43QSY��
+2026-12-04 17:30:53.964 INFO  [Thread-85] [] [] e.c.o.service.OrderCreationService - order_created userId=1083 orderNo=O20261204173053E91GVT92 showtimeId=1 seatId=104 amount=35.00
+2026-12-04 17:30:53.965 INFO  [Thread-8] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=107 token=QUJKRXGM��
+2026-12-04 17:30:53.968 INFO  [Thread-8] [] [] e.c.o.service.OrderCreationService - order_created userId=1006 orderNo=O20261204173053VERZKTF4 showtimeId=1 seatId=107 amount=35.00
+2026-12-04 17:30:53.968 INFO  [Thread-119] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=108
+2026-12-04 17:30:53.968 INFO  [Thread-119] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1117 showtimeId=1 seatId=108
+2026-12-04 17:30:53.970 INFO  [Thread-47] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=106 token=FRGF2VSB��
+2026-12-04 17:30:53.972 INFO  [Thread-47] [] [] e.c.o.service.OrderCreationService - order_created userId=1045 orderNo=O20261204173053KXQQCKP7 showtimeId=1 seatId=106 amount=35.00
+2026-12-04 17:30:53.974 INFO  [Thread-3] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=102 token=JPK3S2GD��
+2026-12-04 17:30:53.977 INFO  [Thread-3] [] [] e.c.o.service.OrderCreationService - order_created userId=1001 orderNo=O2026120417305363N8JBSY showtimeId=1 seatId=102 amount=35.00
+2026-12-04 17:30:53.977 INFO  [Thread-83] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=102
+2026-12-04 17:30:53.979 INFO  [Thread-83] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1081 showtimeId=1 seatId=102
+2026-12-04 17:30:53.979 INFO  [Thread-55] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=104
+2026-12-04 17:30:53.979 INFO  [Thread-55] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1053 showtimeId=1 seatId=104
+2026-12-04 17:30:53.980 INFO  [Thread-166] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=105
+2026-12-04 17:30:53.980 INFO  [Thread-166] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1164 showtimeId=1 seatId=105
+2026-12-04 17:30:53.981 INFO  [Thread-139] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=108
+2026-12-04 17:30:53.981 INFO  [Thread-139] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1137 showtimeId=1 seatId=108
+2026-12-04 17:30:53.981 INFO  [Thread-184] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=103
+2026-12-04 17:30:53.981 INFO  [Thread-184] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1182 showtimeId=1 seatId=103
+2026-12-04 17:30:53.983 INFO  [Thread-180] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=109
+2026-12-04 17:30:53.983 INFO  [Thread-180] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1178 showtimeId=1 seatId=109
+2026-12-04 17:30:53.984 INFO  [Thread-97] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=106
+2026-12-04 17:30:53.984 INFO  [Thread-97] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1095 showtimeId=1 seatId=106
+2026-12-04 17:30:53.985 INFO  [Thread-44] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=103
+2026-12-04 17:30:53.985 INFO  [Thread-44] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1042 showtimeId=1 seatId=103
+2026-12-04 17:30:53.985 INFO  [Thread-181] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=110 token=0GY8NZD4��
+2026-12-04 17:30:53.990 INFO  [Thread-181] [] [] e.c.o.service.OrderCreationService - order_created userId=1179 orderNo=O20261204173053YUYDNSNR showtimeId=1 seatId=110 amount=35.00
+2026-12-04 17:30:53.992 INFO  [Thread-48] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=107
+2026-12-04 17:30:53.992 INFO  [Thread-48] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1046 showtimeId=1 seatId=107
+2026-12-04 17:30:53.993 INFO  [Thread-127] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=106
+2026-12-04 17:30:53.993 INFO  [Thread-127] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1125 showtimeId=1 seatId=106
+2026-12-04 17:30:53.993 INFO  [Thread-157] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=106
+2026-12-04 17:30:53.993 INFO  [Thread-157] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1155 showtimeId=1 seatId=106
+2026-12-04 17:30:53.996 INFO  [Thread-50] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=109
+2026-12-04 17:30:53.996 INFO  [Thread-50] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1048 showtimeId=1 seatId=109
+2026-12-04 17:30:53.996 INFO  [Thread-201] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=110
+2026-12-04 17:30:53.996 INFO  [Thread-201] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1199 showtimeId=1 seatId=110
+2026-12-04 17:30:53.997 INFO  [Thread-20] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=109
+2026-12-04 17:30:53.998 INFO  [Thread-20] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1018 showtimeId=1 seatId=109
+2026-12-04 17:30:53.998 INFO  [Thread-5] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=104
+2026-12-04 17:30:53.999 INFO  [Thread-5] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1003 showtimeId=1 seatId=104
+2026-12-04 17:30:53.999 INFO  [Thread-100] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=109
+2026-12-04 17:30:53.999 INFO  [Thread-100] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1098 showtimeId=1 seatId=109
+2026-12-04 17:30:53.999 INFO  [Thread-88] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=107
+2026-12-04 17:30:53.999 INFO  [Thread-88] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1086 showtimeId=1 seatId=107
+2026-12-04 17:30:54.001 INFO  [Thread-155] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=104
+2026-12-04 17:30:54.001 INFO  [Thread-155] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1153 showtimeId=1 seatId=104
+2026-12-04 17:30:54.003 INFO  [Thread-9] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=108
+2026-12-04 17:30:54.003 INFO  [Thread-9] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1007 showtimeId=1 seatId=108
+2026-12-04 17:30:54.004 INFO  [Thread-43] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=102
+2026-12-04 17:30:54.004 INFO  [Thread-43] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1041 showtimeId=1 seatId=102
+2026-12-04 17:30:54.005 INFO  [Thread-11] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=110
+2026-12-04 17:30:54.005 INFO  [Thread-11] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1009 showtimeId=1 seatId=110
+2026-12-04 17:30:54.005 INFO  [Thread-175] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=104
+2026-12-04 17:30:54.005 INFO  [Thread-175] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1173 showtimeId=1 seatId=104
+2026-12-04 17:30:54.007 INFO  [Thread-41] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=110
+2026-12-04 17:30:54.007 INFO  [Thread-41] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1039 showtimeId=1 seatId=110
+2026-12-04 17:30:54.007 INFO  [Thread-86] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=105
+2026-12-04 17:30:54.007 INFO  [Thread-86] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1084 showtimeId=1 seatId=105
+2026-12-04 17:30:54.009 INFO  [Thread-134] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=103
+2026-12-04 17:30:54.009 INFO  [Thread-134] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1132 showtimeId=1 seatId=103
+2026-12-04 17:30:54.010 INFO  [Thread-80] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=109
+2026-12-04 17:30:54.010 INFO  [Thread-80] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1078 showtimeId=1 seatId=109
+2026-12-04 17:30:54.010 INFO  [Thread-79] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=108
+2026-12-04 17:30:54.010 INFO  [Thread-79] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1077 showtimeId=1 seatId=108
+2026-12-04 17:30:54.012 INFO  [Thread-4] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=103
+2026-12-04 17:30:54.012 INFO  [Thread-4] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1002 showtimeId=1 seatId=103
+2026-12-04 17:30:54.012 INFO  [Thread-77] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=106
+2026-12-04 17:30:54.012 INFO  [Thread-77] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1075 showtimeId=1 seatId=106
+2026-12-04 17:30:54.013 INFO  [Thread-129] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=108
+2026-12-04 17:30:54.013 INFO  [Thread-129] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1127 showtimeId=1 seatId=108
+2026-12-04 17:30:54.015 INFO  [Thread-104] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=103
+2026-12-04 17:30:54.015 INFO  [Thread-104] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1102 showtimeId=1 seatId=103
+2026-12-04 17:30:54.015 INFO  [Thread-170] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=109
+2026-12-04 17:30:54.015 INFO  [Thread-170] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1168 showtimeId=1 seatId=109
+2026-12-04 17:30:54.016 INFO  [Thread-31] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=110
+2026-12-04 17:30:54.016 INFO  [Thread-31] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1029 showtimeId=1 seatId=110
+2026-12-04 17:30:54.016 INFO  [Thread-96] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=105
+2026-12-04 17:30:54.016 INFO  [Thread-96] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1094 showtimeId=1 seatId=105
+2026-12-04 17:30:54.018 INFO  [Thread-70] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=109
+2026-12-04 17:30:54.018 INFO  [Thread-70] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1068 showtimeId=1 seatId=109
+2026-12-04 17:30:54.019 INFO  [Thread-115] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=104
+2026-12-04 17:30:54.019 INFO  [Thread-115] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1113 showtimeId=1 seatId=104
+2026-12-04 17:30:54.020 INFO  [Thread-185] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=104
+2026-12-04 17:30:54.020 INFO  [Thread-185] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1183 showtimeId=1 seatId=104
+2026-12-04 17:30:54.020 INFO  [Thread-192] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=101
+2026-12-04 17:30:54.020 INFO  [Thread-192] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1190 showtimeId=1 seatId=101
+2026-12-04 17:30:54.022 INFO  [Thread-99] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=108
+2026-12-04 17:30:54.022 INFO  [Thread-99] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1097 showtimeId=1 seatId=108
+2026-12-04 17:30:54.023 INFO  [Thread-168] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=107
+2026-12-04 17:30:54.023 INFO  [Thread-168] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1166 showtimeId=1 seatId=107
+2026-12-04 17:30:54.024 INFO  [Thread-147] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=106
+2026-12-04 17:30:54.024 INFO  [Thread-147] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1145 showtimeId=1 seatId=106
+2026-12-04 17:30:54.024 INFO  [Thread-124] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=103
+2026-12-04 17:30:54.024 INFO  [Thread-124] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1122 showtimeId=1 seatId=103
+2026-12-04 17:30:54.026 INFO  [Thread-46] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=105
+2026-12-04 17:30:54.026 INFO  [Thread-46] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1044 showtimeId=1 seatId=105
+2026-12-04 17:30:54.026 INFO  [Thread-121] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=110
+2026-12-04 17:30:54.027 INFO  [Thread-121] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1119 showtimeId=1 seatId=110
+2026-12-04 17:30:54.027 INFO  [Thread-162] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=101
+2026-12-04 17:30:54.027 INFO  [Thread-162] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1160 showtimeId=1 seatId=101
+2026-12-04 17:30:54.029 INFO  [Thread-118] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=107
+2026-12-04 17:30:54.029 INFO  [Thread-118] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1116 showtimeId=1 seatId=107
+2026-12-04 17:30:54.029 INFO  [Thread-112] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=101
+2026-12-04 17:30:54.029 INFO  [Thread-112] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1110 showtimeId=1 seatId=101
+2026-12-04 17:30:54.030 INFO  [Thread-186] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=105
+2026-12-04 17:30:54.030 INFO  [Thread-186] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1184 showtimeId=1 seatId=105
+2026-12-04 17:30:54.030 INFO  [Thread-54] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=103
+2026-12-04 17:30:54.031 INFO  [Thread-54] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1052 showtimeId=1 seatId=103
+2026-12-04 17:30:54.031 INFO  [Thread-33] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=102
+2026-12-04 17:30:54.031 INFO  [Thread-33] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1031 showtimeId=1 seatId=102
+2026-12-04 17:30:54.033 INFO  [Thread-14] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=103
+2026-12-04 17:30:54.033 INFO  [Thread-14] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1012 showtimeId=1 seatId=103
+2026-12-04 17:30:54.033 INFO  [Thread-40] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=109
+2026-12-04 17:30:54.033 INFO  [Thread-40] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1038 showtimeId=1 seatId=109
+2026-12-04 17:30:54.041 INFO  [Thread-60] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=109
+2026-12-04 17:30:54.042 INFO  [Thread-60] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1058 showtimeId=1 seatId=109
+2026-12-04 17:30:54.042 INFO  [Thread-200] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=109
+2026-12-04 17:30:54.043 INFO  [Thread-200] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1198 showtimeId=1 seatId=109
+2026-12-04 17:30:54.043 INFO  [Thread-165] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=104
+2026-12-04 17:30:54.045 INFO  [Thread-165] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1163 showtimeId=1 seatId=104
+2026-12-04 17:30:54.045 INFO  [Thread-174] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=103
+2026-12-04 17:30:54.045 INFO  [Thread-174] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1172 showtimeId=1 seatId=103
+2026-12-04 17:30:54.046 INFO  [Thread-89] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=108
+2026-12-04 17:30:54.046 INFO  [Thread-89] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1087 showtimeId=1 seatId=108
+2026-12-04 17:30:54.047 INFO  [Thread-171] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=110
+2026-12-04 17:30:54.047 INFO  [Thread-171] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1169 showtimeId=1 seatId=110
+2026-12-04 17:30:54.050 INFO  [Thread-81] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=110
+2026-12-04 17:30:54.050 INFO  [Thread-81] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1079 showtimeId=1 seatId=110
+2026-12-04 17:30:54.051 INFO  [Thread-156] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=105
+2026-12-04 17:30:54.051 INFO  [Thread-156] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1154 showtimeId=1 seatId=105
+2026-12-04 17:30:54.051 INFO  [Thread-65] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=104
+2026-12-04 17:30:54.051 INFO  [Thread-65] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1063 showtimeId=1 seatId=104
+2026-12-04 17:30:54.053 INFO  [Thread-84] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=103
+2026-12-04 17:30:54.053 INFO  [Thread-84] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1082 showtimeId=1 seatId=103
+2026-12-04 17:30:54.056 INFO  [Thread-197] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=106
+2026-12-04 17:30:54.057 INFO  [Thread-197] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1195 showtimeId=1 seatId=106
+2026-12-04 17:30:54.057 INFO  [Thread-122] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=101
+2026-12-04 17:30:54.059 INFO  [Thread-122] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1120 showtimeId=1 seatId=101
+2026-12-04 17:30:54.060 INFO  [Thread-45] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=104
+2026-12-04 17:30:54.060 INFO  [Thread-45] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1043 showtimeId=1 seatId=104
+2026-12-04 17:30:54.061 INFO  [Thread-113] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=102
+2026-12-04 17:30:54.061 INFO  [Thread-113] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1111 showtimeId=1 seatId=102
+2026-12-04 17:30:54.062 INFO  [Thread-126] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=105
+2026-12-04 17:30:54.062 INFO  [Thread-126] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1124 showtimeId=1 seatId=105
+2026-12-04 17:30:54.063 INFO  [Thread-133] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=102
+2026-12-04 17:30:54.063 INFO  [Thread-133] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1131 showtimeId=1 seatId=102
+2026-12-04 17:30:54.064 INFO  [Thread-87] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=106
+2026-12-04 17:30:54.064 INFO  [Thread-87] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1085 showtimeId=1 seatId=106
+2026-12-04 17:30:54.064 INFO  [Thread-16] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=105
+2026-12-04 17:30:54.064 INFO  [Thread-16] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1014 showtimeId=1 seatId=105
+2026-12-04 17:30:54.066 INFO  [Thread-95] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=104
+2026-12-04 17:30:54.066 INFO  [Thread-95] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1093 showtimeId=1 seatId=104
+2026-12-04 17:30:54.067 INFO  [Thread-183] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=102
+2026-12-04 17:30:54.068 INFO  [Thread-183] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1181 showtimeId=1 seatId=102
+2026-12-04 17:30:54.069 INFO  [Thread-82] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=101
+2026-12-04 17:30:54.069 INFO  [Thread-82] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1080 showtimeId=1 seatId=101
+2026-12-04 17:30:54.072 INFO  [Thread-132] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=101
+2026-12-04 17:30:54.072 INFO  [Thread-132] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1130 showtimeId=1 seatId=101
+2026-12-04 17:30:54.073 INFO  [Thread-116] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=105
+2026-12-04 17:30:54.073 INFO  [Thread-116] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1114 showtimeId=1 seatId=105
+2026-12-04 17:30:54.075 INFO  [Thread-167] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=106
+2026-12-04 17:30:54.075 INFO  [Thread-167] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1165 showtimeId=1 seatId=106
+2026-12-04 17:30:54.076 INFO  [Thread-148] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=107
+2026-12-04 17:30:54.076 INFO  [Thread-148] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1146 showtimeId=1 seatId=107
+2026-12-04 17:30:54.077 INFO  [Thread-154] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=103
+2026-12-04 17:30:54.077 INFO  [Thread-154] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1152 showtimeId=1 seatId=103
+2026-12-04 17:30:54.078 INFO  [Thread-94] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=103
+2026-12-04 17:30:54.079 INFO  [Thread-94] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1092 showtimeId=1 seatId=103
+2026-12-04 17:30:54.080 INFO  [Thread-73] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=102
+2026-12-04 17:30:54.080 INFO  [Thread-73] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1071 showtimeId=1 seatId=102
+2026-12-04 17:30:54.080 INFO  [Thread-75] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=104
+2026-12-04 17:30:54.082 INFO  [Thread-75] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1073 showtimeId=1 seatId=104
+2026-12-04 17:30:54.082 INFO  [Thread-101] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=110
+2026-12-04 17:30:54.082 INFO  [Thread-101] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1099 showtimeId=1 seatId=110
+2026-12-04 17:30:54.083 INFO  [Thread-76] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=105
+2026-12-04 17:30:54.083 INFO  [Thread-76] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1074 showtimeId=1 seatId=105
+2026-12-04 17:30:54.085 INFO  [Thread-102] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=101
+2026-12-04 17:30:54.086 INFO  [Thread-102] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1100 showtimeId=1 seatId=101
+2026-12-04 17:30:54.086 INFO  [Thread-61] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=110
+2026-12-04 17:30:54.086 INFO  [Thread-61] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1059 showtimeId=1 seatId=110
+2026-12-04 17:30:54.088 INFO  [Thread-161] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=110
+2026-12-04 17:30:54.088 INFO  [Thread-161] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1159 showtimeId=1 seatId=110
+2026-12-04 17:30:54.088 INFO  [Thread-49] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=108
+2026-12-04 17:30:54.088 INFO  [Thread-49] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1047 showtimeId=1 seatId=108
+2026-12-04 17:30:54.090 INFO  [Thread-150] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=109
+2026-12-04 17:30:54.090 INFO  [Thread-150] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1148 showtimeId=1 seatId=109
+2026-12-04 17:30:54.091 INFO  [Thread-17] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=106
+2026-12-04 17:30:54.091 INFO  [Thread-17] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1015 showtimeId=1 seatId=106
+2026-12-04 17:30:54.092 INFO  [Thread-163] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=102
+2026-12-04 17:30:54.092 INFO  [Thread-163] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1161 showtimeId=1 seatId=102
+2026-12-04 17:30:54.103 INFO  [Thread-68] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=107
+2026-12-04 17:30:54.104 INFO  [Thread-68] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1066 showtimeId=1 seatId=107
+2026-12-04 17:30:54.104 INFO  [Thread-15] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=104
+2026-12-04 17:30:54.104 INFO  [Thread-15] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1013 showtimeId=1 seatId=104
+2026-12-04 17:30:54.104 INFO  [Thread-117] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=106
+2026-12-04 17:30:54.104 INFO  [Thread-117] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1115 showtimeId=1 seatId=106
+2026-12-04 17:30:54.106 INFO  [Thread-34] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=103
+2026-12-04 17:30:54.106 INFO  [Thread-34] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1032 showtimeId=1 seatId=103
+2026-12-04 17:30:54.107 INFO  [Thread-29] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=108
+2026-12-04 17:30:54.107 INFO  [Thread-29] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1027 showtimeId=1 seatId=108
+2026-12-04 17:30:54.107 INFO  [Thread-74] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=103
+2026-12-04 17:30:54.108 INFO  [Thread-74] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1072 showtimeId=1 seatId=103
+2026-12-04 17:30:54.109 INFO  [Thread-140] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=109
+2026-12-04 17:30:54.109 INFO  [Thread-140] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1138 showtimeId=1 seatId=109
+2026-12-04 17:30:54.109 INFO  [Thread-63] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=102
+2026-12-04 17:30:54.109 INFO  [Thread-63] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1061 showtimeId=1 seatId=102
+2026-12-04 17:30:54.110 INFO  [Thread-142] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=101
+2026-12-04 17:30:54.110 INFO  [Thread-142] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1140 showtimeId=1 seatId=101
+2026-12-04 17:30:54.111 INFO  [Thread-153] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=102
+2026-12-04 17:30:54.111 INFO  [Thread-153] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1151 showtimeId=1 seatId=102
+2026-12-04 17:30:54.112 INFO  [Thread-110] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=109
+2026-12-04 17:30:54.112 INFO  [Thread-110] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1108 showtimeId=1 seatId=109
+2026-12-04 17:30:54.112 INFO  [Thread-58] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=107
+2026-12-04 17:30:54.112 INFO  [Thread-58] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1056 showtimeId=1 seatId=107
+2026-12-04 17:30:54.113 INFO  [Thread-22] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=101
+2026-12-04 17:30:54.113 INFO  [Thread-22] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1020 showtimeId=1 seatId=101
+2026-12-04 17:30:54.116 INFO  [Thread-53] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=102
+2026-12-04 17:30:54.116 INFO  [Thread-53] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1051 showtimeId=1 seatId=102
+2026-12-04 17:30:54.117 INFO  [Thread-190] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=109
+2026-12-04 17:30:54.117 INFO  [Thread-190] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1188 showtimeId=1 seatId=109
+2026-12-04 17:30:54.119 INFO  [Thread-111] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=110
+2026-12-04 17:30:54.119 INFO  [Thread-111] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1109 showtimeId=1 seatId=110
+2026-12-04 17:30:54.120 INFO  [Thread-146] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=105
+2026-12-04 17:30:54.120 INFO  [Thread-146] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1144 showtimeId=1 seatId=105
+2026-12-04 17:30:54.121 INFO  [Thread-123] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=102
+2026-12-04 17:30:54.121 INFO  [Thread-123] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1121 showtimeId=1 seatId=102
+2026-12-04 17:30:54.122 INFO  [Thread-32] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=101
+2026-12-04 17:30:54.122 INFO  [Thread-32] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1030 showtimeId=1 seatId=101
+2026-12-04 17:30:54.123 INFO  [Thread-136] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=105
+2026-12-04 17:30:54.123 INFO  [Thread-136] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1134 showtimeId=1 seatId=105
+2026-12-04 17:30:54.124 INFO  [Thread-178] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=107
+2026-12-04 17:30:54.124 INFO  [Thread-178] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1176 showtimeId=1 seatId=107
+2026-12-04 17:30:54.125 INFO  [Thread-107] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=106
+2026-12-04 17:30:54.125 INFO  [Thread-107] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1105 showtimeId=1 seatId=106
+2026-12-04 17:30:54.126 INFO  [Thread-109] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=108
+2026-12-04 17:30:54.126 INFO  [Thread-109] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1107 showtimeId=1 seatId=108
+2026-12-04 17:30:54.127 INFO  [Thread-138] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=107
+2026-12-04 17:30:54.127 INFO  [Thread-138] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1136 showtimeId=1 seatId=107
+2026-12-04 17:30:54.128 INFO  [Thread-91] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=110
+2026-12-04 17:30:54.128 INFO  [Thread-91] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1089 showtimeId=1 seatId=110
+2026-12-04 17:30:54.128 INFO  [Thread-193] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=102
+2026-12-04 17:30:54.129 INFO  [Thread-193] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1191 showtimeId=1 seatId=102
+2026-12-04 17:30:54.129 INFO  [Thread-108] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=107
+2026-12-04 17:30:54.129 INFO  [Thread-108] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1106 showtimeId=1 seatId=107
+2026-12-04 17:30:54.130 INFO  [Thread-159] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=108
+2026-12-04 17:30:54.131 INFO  [Thread-159] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1157 showtimeId=1 seatId=108
+2026-12-04 17:30:54.131 INFO  [Thread-152] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=101
+2026-12-04 17:30:54.132 INFO  [Thread-152] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1150 showtimeId=1 seatId=101
+2026-12-04 17:30:54.133 INFO  [Thread-30] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=109
+2026-12-04 17:30:54.133 INFO  [Thread-30] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1028 showtimeId=1 seatId=109
+2026-12-04 17:30:54.133 INFO  [Thread-66] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=105
+2026-12-04 17:30:54.134 INFO  [Thread-66] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1064 showtimeId=1 seatId=105
+2026-12-04 17:30:54.134 INFO  [Thread-18] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=107
+2026-12-04 17:30:54.134 INFO  [Thread-18] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1016 showtimeId=1 seatId=107
+2026-12-04 17:30:54.135 INFO  [Thread-51] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=110
+2026-12-04 17:30:54.135 INFO  [Thread-51] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1049 showtimeId=1 seatId=110
+2026-12-04 17:30:54.136 INFO  [Thread-120] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=109
+2026-12-04 17:30:54.136 INFO  [Thread-120] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1118 showtimeId=1 seatId=109
+2026-12-04 17:30:54.137 INFO  [Thread-196] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=105
+2026-12-04 17:30:54.137 INFO  [Thread-196] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1194 showtimeId=1 seatId=105
+2026-12-04 17:30:54.138 INFO  [Thread-169] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=108
+2026-12-04 17:30:54.138 INFO  [Thread-169] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1167 showtimeId=1 seatId=108
+2026-12-04 17:30:54.138 INFO  [Thread-199] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=108
+2026-12-04 17:30:54.139 INFO  [Thread-199] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1197 showtimeId=1 seatId=108
+2026-12-04 17:30:54.139 INFO  [Thread-151] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=110
+2026-12-04 17:30:54.139 INFO  [Thread-151] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1149 showtimeId=1 seatId=110
+2026-12-04 17:30:54.139 INFO  [Thread-52] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=101
+2026-12-04 17:30:54.139 INFO  [Thread-52] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1050 showtimeId=1 seatId=101
+2026-12-04 17:30:54.140 INFO  [Thread-137] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=106
+2026-12-04 17:30:54.141 INFO  [Thread-137] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1135 showtimeId=1 seatId=106
+2026-12-04 17:30:54.141 INFO  [Thread-114] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=103
+2026-12-04 17:30:54.141 INFO  [Thread-114] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1112 showtimeId=1 seatId=103
+2026-12-04 17:30:54.143 INFO  [Thread-28] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=107
+2026-12-04 17:30:54.143 INFO  [Thread-28] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1026 showtimeId=1 seatId=107
+2026-12-04 17:30:54.144 INFO  [Thread-7] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=106
+2026-12-04 17:30:54.144 INFO  [Thread-7] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1005 showtimeId=1 seatId=106
+2026-12-04 17:30:54.144 INFO  [Thread-145] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=104
+2026-12-04 17:30:54.144 INFO  [Thread-145] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1143 showtimeId=1 seatId=104
+2026-12-04 17:30:54.145 INFO  [Thread-164] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=103
+2026-12-04 17:30:54.146 INFO  [Thread-164] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1162 showtimeId=1 seatId=103
+2026-12-04 17:30:54.147 INFO  [Thread-131] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=110
+2026-12-04 17:30:54.147 INFO  [Thread-131] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1129 showtimeId=1 seatId=110
+2026-12-04 17:30:54.148 INFO  [Thread-103] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=102
+2026-12-04 17:30:54.148 INFO  [Thread-103] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1101 showtimeId=1 seatId=102
+2026-12-04 17:30:54.148 INFO  [Thread-177] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=106
+2026-12-04 17:30:54.148 INFO  [Thread-177] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1175 showtimeId=1 seatId=106
+2026-12-04 17:30:54.150 INFO  [Thread-69] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=108
+2026-12-04 17:30:54.150 INFO  [Thread-69] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1067 showtimeId=1 seatId=108
+2026-12-04 17:30:54.151 INFO  [Thread-144] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=103
+2026-12-04 17:30:54.151 INFO  [Thread-144] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1142 showtimeId=1 seatId=103
+2026-12-04 17:30:54.151 INFO  [Thread-194] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=103
+2026-12-04 17:30:54.152 INFO  [Thread-194] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1192 showtimeId=1 seatId=103
+2026-12-04 17:30:54.152 INFO  [Thread-130] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=109
+2026-12-04 17:30:54.152 INFO  [Thread-130] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1128 showtimeId=1 seatId=109
+2026-12-04 17:30:54.154 INFO  [Thread-78] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=107
+2026-12-04 17:30:54.154 INFO  [Thread-78] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1076 showtimeId=1 seatId=107
+2026-12-04 17:30:54.155 INFO  [Thread-189] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=108
+2026-12-04 17:30:54.155 INFO  [Thread-189] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1187 showtimeId=1 seatId=108
+2026-12-04 17:30:54.155 INFO  [Thread-13] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=102
+2026-12-04 17:30:54.155 INFO  [Thread-13] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1011 showtimeId=1 seatId=102
+2026-12-04 17:30:54.156 INFO  [Thread-198] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=107
+2026-12-04 17:30:54.156 INFO  [Thread-198] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1196 showtimeId=1 seatId=107
+2026-12-04 17:30:54.156 INFO  [Thread-125] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=104
+2026-12-04 17:30:54.156 INFO  [Thread-125] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1123 showtimeId=1 seatId=104
+2026-12-04 17:30:54.158 INFO  [Thread-39] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=108
+2026-12-04 17:30:54.158 INFO  [Thread-39] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1037 showtimeId=1 seatId=108
+2026-12-04 17:30:54.159 INFO  [Thread-187] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=106
+2026-12-04 17:30:54.159 INFO  [Thread-187] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1185 showtimeId=1 seatId=106
+2026-12-04 17:30:54.161 INFO  [Thread-67] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=106
+2026-12-04 17:30:54.161 INFO  [Thread-67] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1065 showtimeId=1 seatId=106
+2026-12-04 17:30:54.162 INFO  [Thread-25] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=104
+2026-12-04 17:30:54.162 INFO  [Thread-25] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1023 showtimeId=1 seatId=104
+2026-12-04 17:30:54.163 INFO  [Thread-92] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=101
+2026-12-04 17:30:54.163 INFO  [Thread-92] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1090 showtimeId=1 seatId=101
+2026-12-04 17:30:54.164 INFO  [Thread-37] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=106
+2026-12-04 17:30:54.164 INFO  [Thread-37] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1035 showtimeId=1 seatId=106
+2026-12-04 17:30:54.164 INFO  [Thread-173] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=102
+2026-12-04 17:30:54.164 INFO  [Thread-173] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1171 showtimeId=1 seatId=102
+2026-12-04 17:30:54.166 INFO  [Thread-191] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=110
+2026-12-04 17:30:54.166 INFO  [Thread-191] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1189 showtimeId=1 seatId=110
+2026-12-04 17:30:54.167 INFO  [Thread-179] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=108
+2026-12-04 17:30:54.167 INFO  [Thread-179] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1177 showtimeId=1 seatId=108
+2026-12-04 17:30:54.168 INFO  [Thread-6] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=105
+2026-12-04 17:30:54.168 INFO  [Thread-6] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1004 showtimeId=1 seatId=105
+2026-12-04 17:30:54.168 INFO  [Thread-182] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=101
+2026-12-04 17:30:54.168 INFO  [Thread-182] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1180 showtimeId=1 seatId=101
+2026-12-04 17:30:54.170 INFO  [Thread-27] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=106
+2026-12-04 17:30:54.170 INFO  [Thread-27] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1025 showtimeId=1 seatId=106
+2026-12-04 17:30:54.170 INFO  [Thread-158] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=107
+2026-12-04 17:30:54.170 INFO  [Thread-158] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1156 showtimeId=1 seatId=107
+2026-12-04 17:30:54.171 INFO  [Thread-176] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=105
+2026-12-04 17:30:54.171 INFO  [Thread-176] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1174 showtimeId=1 seatId=105
+2026-12-04 17:30:54.171 INFO  [Thread-62] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=101
+2026-12-04 17:30:54.173 INFO  [Thread-62] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1060 showtimeId=1 seatId=101
+2026-12-04 17:30:54.173 INFO  [Thread-105] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=104
+2026-12-04 17:30:54.173 INFO  [Thread-105] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1103 showtimeId=1 seatId=104
+2026-12-04 17:30:54.174 INFO  [Thread-160] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=109
+2026-12-04 17:30:54.174 INFO  [Thread-160] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1158 showtimeId=1 seatId=109
+2026-12-04 17:30:54.177 INFO  [Thread-26] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=105
+2026-12-04 17:30:54.177 INFO  [Thread-26] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1024 showtimeId=1 seatId=105
+2026-12-04 17:30:54.177 INFO  [Thread-141] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=110
+2026-12-04 17:30:54.177 INFO  [Thread-141] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1139 showtimeId=1 seatId=110
+2026-12-04 17:30:54.179 INFO  [Thread-188] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=107
+2026-12-04 17:30:54.179 INFO  [Thread-188] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1186 showtimeId=1 seatId=107
+2026-12-04 17:30:54.179 INFO  [Thread-35] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=104
+2026-12-04 17:30:54.179 INFO  [Thread-35] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1033 showtimeId=1 seatId=104
+2026-12-04 17:30:54.180 INFO  [Thread-98] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=107
+2026-12-04 17:30:54.180 INFO  [Thread-98] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1096 showtimeId=1 seatId=107
+2026-12-04 17:30:54.180 INFO  [Thread-106] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=105
+2026-12-04 17:30:54.180 INFO  [Thread-106] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1104 showtimeId=1 seatId=105
+2026-12-04 17:30:54.180 INFO  [Thread-172] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=101
+2026-12-04 17:30:54.182 INFO  [Thread-172] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1170 showtimeId=1 seatId=101
+2026-12-04 17:30:54.182 INFO  [Thread-23] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=102
+2026-12-04 17:30:54.182 INFO  [Thread-23] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1021 showtimeId=1 seatId=102
+2026-12-04 17:30:54.183 INFO  [Thread-143] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=102
+2026-12-04 17:30:54.183 INFO  [Thread-143] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1141 showtimeId=1 seatId=102
+2026-12-04 17:30:54.183 INFO  [Thread-59] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=108
+2026-12-04 17:30:54.183 INFO  [Thread-59] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1057 showtimeId=1 seatId=108
+2026-12-04 17:30:54.185 INFO  [Thread-24] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=103
+2026-12-04 17:30:54.185 INFO  [Thread-24] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1022 showtimeId=1 seatId=103
+2026-12-04 17:30:54.185 INFO  [Thread-72] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=101
+2026-12-04 17:30:54.185 INFO  [Thread-72] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1070 showtimeId=1 seatId=101
+2026-12-04 17:30:54.185 INFO  [Thread-57] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=106
+2026-12-04 17:30:54.186 INFO  [Thread-57] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1055 showtimeId=1 seatId=106
+2026-12-04 17:30:54.186 INFO  [Thread-128] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=107
+2026-12-04 17:30:54.186 INFO  [Thread-128] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1126 showtimeId=1 seatId=107
+2026-12-04 17:30:54.186 INFO  [Thread-93] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=102
+2026-12-04 17:30:54.186 INFO  [Thread-93] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1091 showtimeId=1 seatId=102
+2026-12-04 17:30:54.188 INFO  [Thread-195] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=104
+2026-12-04 17:30:54.188 INFO  [Thread-195] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1193 showtimeId=1 seatId=104
+2026-12-04 17:30:54.193 INFO  [Thread-38] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=107
+2026-12-04 17:30:54.193 INFO  [Thread-38] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1036 showtimeId=1 seatId=107
+2026-12-04 17:30:54.194 INFO  [Thread-10] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=109
+2026-12-04 17:30:54.194 INFO  [Thread-10] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1008 showtimeId=1 seatId=109
+2026-12-04 17:30:54.194 INFO  [Thread-36] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=105
+2026-12-04 17:30:54.194 INFO  [Thread-36] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1034 showtimeId=1 seatId=105
+2026-12-04 17:30:54.209 INFO  [Thread-71] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=110
+2026-12-04 17:30:54.209 INFO  [Thread-71] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1069 showtimeId=1 seatId=110
+2026-12-04 17:30:54.223 INFO  [Thread-21] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=110
+2026-12-04 17:30:54.225 INFO  [Thread-21] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1019 showtimeId=1 seatId=110
+2026-12-04 17:30:54.227 INFO  [Thread-149] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=108
+2026-12-04 17:30:54.227 INFO  [Thread-149] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1147 showtimeId=1 seatId=108
+2026-12-04 17:30:54.240 INFO  [Thread-135] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=104
+2026-12-04 17:30:54.241 INFO  [Thread-135] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=1133 showtimeId=1 seatId=104
+T01 summary: total=200 success=10 seatTaken=190 otherErrors=0 avgLatencyMs=312 maxLatencyMs=467
+T01 db check: validOrders=10 heldOrSold=10 dupSeats=0
+2026-12-04 17:30:54.269 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderCreated aggregateId=O20261204173053E4G24HY7 payload={"orderNo":"O20261204173053E4G24HY7","status":"PENDING","stateVersion":1,"userId":1062,"showtimeId":1,"seatId":103,"amount":35.0,"occurredAt":"2026-12-04T17:30:53.818331800","traceId":null}
+2026-12-04 17:30:54.274 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderCreated-O20261204173053E4G24HY7 eventType=OrderCreated aggregateId=O20261204173053E4G24HY7
+2026-12-04 17:30:54.276 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderTimeoutCheck aggregateId=O20261204173053E4G24HY7 payload={"orderNo":"O20261204173053E4G24HY7","status":"PENDING","stateVersion":1,"userId":1062,"showtimeId":1,"seatId":103,"amount":35.0,"occurredAt":"2026-12-04T17:30:53.818331800","traceId":null}
+2026-12-04 17:30:54.276 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderTimeoutCheck-O20261204173053E4G24HY7 eventType=OrderTimeoutCheck aggregateId=O20261204173053E4G24HY7
+2026-12-04 17:30:54.277 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderCreated aggregateId=O202612041730533TDA1TNG payload={"orderNo":"O202612041730533TDA1TNG","status":"PENDING","stateVersion":1,"userId":1017,"showtimeId":1,"seatId":108,"amount":35.0,"occurredAt":"2026-12-04T17:30:53.823076400","traceId":null}
+2026-12-04 17:30:54.278 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderCreated-O202612041730533TDA1TNG eventType=OrderCreated aggregateId=O202612041730533TDA1TNG
+2026-12-04 17:30:54.279 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderTimeoutCheck aggregateId=O202612041730533TDA1TNG payload={"orderNo":"O202612041730533TDA1TNG","status":"PENDING","stateVersion":1,"userId":1017,"showtimeId":1,"seatId":108,"amount":35.0,"occurredAt":"2026-12-04T17:30:53.823076400","traceId":null}
+2026-12-04 17:30:54.279 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderTimeoutCheck-O202612041730533TDA1TNG eventType=OrderTimeoutCheck aggregateId=O202612041730533TDA1TNG
+2026-12-04 17:30:54.279 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderCreated aggregateId=O20261204173053E6JUAD0V payload={"orderNo":"O20261204173053E6JUAD0V","status":"PENDING","stateVersion":1,"userId":1088,"showtimeId":1,"seatId":109,"amount":35.0,"occurredAt":"2026-12-04T17:30:53.823076400","traceId":null}
+2026-12-04 17:30:54.280 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderCreated-O20261204173053E6JUAD0V eventType=OrderCreated aggregateId=O20261204173053E6JUAD0V
+2026-12-04 17:30:54.280 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderTimeoutCheck aggregateId=O20261204173053E6JUAD0V payload={"orderNo":"O20261204173053E6JUAD0V","status":"PENDING","stateVersion":1,"userId":1088,"showtimeId":1,"seatId":109,"amount":35.0,"occurredAt":"2026-12-04T17:30:53.823076400","traceId":null}
+2026-12-04 17:30:54.281 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderTimeoutCheck-O20261204173053E6JUAD0V eventType=OrderTimeoutCheck aggregateId=O20261204173053E6JUAD0V
+2026-12-04 17:30:54.281 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderCreated aggregateId=O20261204173053AZXQ83CE payload={"orderNo":"O20261204173053AZXQ83CE","status":"PENDING","stateVersion":1,"userId":1000,"showtimeId":1,"seatId":101,"amount":35.0,"occurredAt":"2026-12-04T17:30:53.823076400","traceId":null}
+2026-12-04 17:30:54.282 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderCreated-O20261204173053AZXQ83CE eventType=OrderCreated aggregateId=O20261204173053AZXQ83CE
+2026-12-04 17:30:54.283 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderTimeoutCheck aggregateId=O20261204173053AZXQ83CE payload={"orderNo":"O20261204173053AZXQ83CE","status":"PENDING","stateVersion":1,"userId":1000,"showtimeId":1,"seatId":101,"amount":35.0,"occurredAt":"2026-12-04T17:30:53.823076400","traceId":null}
+2026-12-04 17:30:54.284 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderTimeoutCheck-O20261204173053AZXQ83CE eventType=OrderTimeoutCheck aggregateId=O20261204173053AZXQ83CE
+2026-12-04 17:30:54.285 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderCreated aggregateId=O20261204173053MJHWJ12T payload={"orderNo":"O20261204173053MJHWJ12T","status":"PENDING","stateVersion":1,"userId":1054,"showtimeId":1,"seatId":105,"amount":35.0,"occurredAt":"2026-12-04T17:30:53.821553","traceId":null}
+2026-12-04 17:30:54.285 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderCreated-O20261204173053MJHWJ12T eventType=OrderCreated aggregateId=O20261204173053MJHWJ12T
+2026-12-04 17:30:54.286 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderTimeoutCheck aggregateId=O20261204173053MJHWJ12T payload={"orderNo":"O20261204173053MJHWJ12T","status":"PENDING","stateVersion":1,"userId":1054,"showtimeId":1,"seatId":105,"amount":35.0,"occurredAt":"2026-12-04T17:30:53.821553","traceId":null}
+2026-12-04 17:30:54.287 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderTimeoutCheck-O20261204173053MJHWJ12T eventType=OrderTimeoutCheck aggregateId=O20261204173053MJHWJ12T
+2026-12-04 17:30:54.287 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderCreated aggregateId=O20261204173053E91GVT92 payload={"orderNo":"O20261204173053E91GVT92","status":"PENDING","stateVersion":1,"userId":1083,"showtimeId":1,"seatId":104,"amount":35.0,"occurredAt":"2026-12-04T17:30:53.910311","traceId":null}
+2026-12-04 17:30:54.288 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderCreated-O20261204173053E91GVT92 eventType=OrderCreated aggregateId=O20261204173053E91GVT92
+2026-12-04 17:30:54.288 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderTimeoutCheck aggregateId=O20261204173053E91GVT92 payload={"orderNo":"O20261204173053E91GVT92","status":"PENDING","stateVersion":1,"userId":1083,"showtimeId":1,"seatId":104,"amount":35.0,"occurredAt":"2026-12-04T17:30:53.910311","traceId":null}
+2026-12-04 17:30:54.289 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderTimeoutCheck-O20261204173053E91GVT92 eventType=OrderTimeoutCheck aggregateId=O20261204173053E91GVT92
+2026-12-04 17:30:54.289 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderCreated aggregateId=O20261204173053VERZKTF4 payload={"orderNo":"O20261204173053VERZKTF4","status":"PENDING","stateVersion":1,"userId":1006,"showtimeId":1,"seatId":107,"amount":35.0,"occurredAt":"2026-12-04T17:30:53.824607100","traceId":null}
+2026-12-04 17:30:54.289 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderCreated-O20261204173053VERZKTF4 eventType=OrderCreated aggregateId=O20261204173053VERZKTF4
+2026-12-04 17:30:54.289 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderTimeoutCheck aggregateId=O20261204173053VERZKTF4 payload={"orderNo":"O20261204173053VERZKTF4","status":"PENDING","stateVersion":1,"userId":1006,"showtimeId":1,"seatId":107,"amount":35.0,"occurredAt":"2026-12-04T17:30:53.824607100","traceId":null}
+2026-12-04 17:30:54.290 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderTimeoutCheck-O20261204173053VERZKTF4 eventType=OrderTimeoutCheck aggregateId=O20261204173053VERZKTF4
+2026-12-04 17:30:54.290 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderCreated aggregateId=O20261204173053KXQQCKP7 payload={"orderNo":"O20261204173053KXQQCKP7","status":"PENDING","stateVersion":1,"userId":1045,"showtimeId":1,"seatId":106,"amount":35.0,"occurredAt":"2026-12-04T17:30:53.965659400","traceId":null}
+2026-12-04 17:30:54.290 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderCreated-O20261204173053KXQQCKP7 eventType=OrderCreated aggregateId=O20261204173053KXQQCKP7
+2026-12-04 17:30:54.290 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderTimeoutCheck aggregateId=O20261204173053KXQQCKP7 payload={"orderNo":"O20261204173053KXQQCKP7","status":"PENDING","stateVersion":1,"userId":1045,"showtimeId":1,"seatId":106,"amount":35.0,"occurredAt":"2026-12-04T17:30:53.965659400","traceId":null}
+2026-12-04 17:30:54.291 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderTimeoutCheck-O20261204173053KXQQCKP7 eventType=OrderTimeoutCheck aggregateId=O20261204173053KXQQCKP7
+2026-12-04 17:30:54.291 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderCreated aggregateId=O2026120417305363N8JBSY payload={"orderNo":"O2026120417305363N8JBSY","status":"PENDING","stateVersion":1,"userId":1001,"showtimeId":1,"seatId":102,"amount":35.0,"occurredAt":"2026-12-04T17:30:53.923894500","traceId":null}
+2026-12-04 17:30:54.291 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderCreated-O2026120417305363N8JBSY eventType=OrderCreated aggregateId=O2026120417305363N8JBSY
+2026-12-04 17:30:54.291 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderTimeoutCheck aggregateId=O2026120417305363N8JBSY payload={"orderNo":"O2026120417305363N8JBSY","status":"PENDING","stateVersion":1,"userId":1001,"showtimeId":1,"seatId":102,"amount":35.0,"occurredAt":"2026-12-04T17:30:53.923894500","traceId":null}
+2026-12-04 17:30:54.292 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderTimeoutCheck-O2026120417305363N8JBSY eventType=OrderTimeoutCheck aggregateId=O2026120417305363N8JBSY
+2026-12-04 17:30:54.292 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderCreated aggregateId=O20261204173053YUYDNSNR payload={"orderNo":"O20261204173053YUYDNSNR","status":"PENDING","stateVersion":1,"userId":1179,"showtimeId":1,"seatId":110,"amount":35.0,"occurredAt":"2026-12-04T17:30:53.984322500","traceId":null}
+2026-12-04 17:30:54.292 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderCreated-O20261204173053YUYDNSNR eventType=OrderCreated aggregateId=O20261204173053YUYDNSNR
+2026-12-04 17:30:54.292 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderTimeoutCheck aggregateId=O20261204173053YUYDNSNR payload={"orderNo":"O20261204173053YUYDNSNR","status":"PENDING","stateVersion":1,"userId":1179,"showtimeId":1,"seatId":110,"amount":35.0,"occurredAt":"2026-12-04T17:30:53.984322500","traceId":null}
+2026-12-04 17:30:54.293 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderTimeoutCheck-O20261204173053YUYDNSNR eventType=OrderTimeoutCheck aggregateId=O20261204173053YUYDNSNR
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.990 s -- in edu.cinema.order.ConcurrencyTest
+[INFO] Running edu.cinema.order.OrderApiWebTest
+2026-12-04 17:30:54.358 INFO  [main] [] [] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.cinema.order.OrderApiWebTest]: OrderApiWebTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-04 17:30:54.366 INFO  [main] [] [] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.cinema.order.OrderServiceApplication for test class edu.cinema.order.OrderApiWebTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.9)
+
+2026-12-04 17:30:54.440 INFO  [main] [] [] edu.cinema.order.OrderApiWebTest - Starting OrderApiWebTest using Java 17.0.20.1 with PID 27848 (started by Administrator in E:\jjq\��ҵ��\�����ܹ�\ӰԺ\smart-cinema-local-run\backend\member4\order-service)
+2026-12-04 17:30:54.441 INFO  [main] [] [] edu.cinema.order.OrderApiWebTest - The following 2 profiles are active: "local", "test"
+2026-12-04 17:30:55.123 INFO  [main] [] [] com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Starting...
+2026-12-04 17:30:55.125 INFO  [main] [] [] com.zaxxer.hikari.pool.HikariPool - HikariPool-3 - Added connection conn20: url=jdbc:h2:mem:cinema user=SA
+2026-12-04 17:30:55.125 INFO  [main] [] [] com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Start completed.
+2026-12-04 17:30:55.128 INFO  [main] [] [] e.c.o.config.LocalSchemaInitializer - local_schema applied on master datasource
+2026-12-04 17:30:55.128 INFO  [main] [] [] com.zaxxer.hikari.HikariDataSource - HikariPool-4 - Starting...
+2026-12-04 17:30:55.129 INFO  [main] [] [] com.zaxxer.hikari.pool.HikariPool - HikariPool-4 - Added connection conn21: url=jdbc:h2:mem:cinema user=SA
+2026-12-04 17:30:55.129 INFO  [main] [] [] com.zaxxer.hikari.HikariDataSource - HikariPool-4 - Start completed.
+2026-12-04 17:30:55.132 INFO  [main] [] [] e.c.o.config.LocalSchemaInitializer - local_schema applied on replica datasource
+2026-12-04 17:30:55.717 INFO  [main] [] [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-04 17:30:55.717 INFO  [main] [] [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-04 17:30:55.724 INFO  [main] [] [] o.s.b.a.e.web.EndpointLinksResolver - Exposing 2 endpoint(s) beneath base path '/actuator'
+2026-12-04 17:30:55.744 INFO  [main] [] [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 26 ms
+2026-12-04 17:30:55.762 INFO  [main] [] [] edu.cinema.order.OrderApiWebTest - Started OrderApiWebTest in 1.37 seconds (process running for 6.918)
+2026-12-04 17:30:55.800 INFO  [main] [] [] e.cinema.order.config.BootstrapData - bootstrap showtimeId=1 seats initialized=0 total=10
+2026-12-04 17:30:56.105 INFO  [main] [a2c8b63f] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=101 token=1QTS60GH��
+2026-12-04 17:30:56.114 INFO  [main] [a2c8b63f] [] e.c.o.service.OrderCreationService - order_created userId=1 orderNo=O20261204173056DEUW200S showtimeId=1 seatId=101 amount=35.00
+2026-12-04 17:30:56.130 INFO  [main] [425d83c3] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=102 token=FCVC3HG2��
+2026-12-04 17:30:56.133 INFO  [main] [425d83c3] [] e.c.o.service.OrderCreationService - order_created userId=2 orderNo=O202612041730563A43VPVU showtimeId=1 seatId=102 amount=35.00
+2026-12-04 17:30:56.164 INFO  [main] [76a49684] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=101 token=6ZJGFXM6��
+2026-12-04 17:30:56.167 INFO  [main] [76a49684] [] e.c.o.service.OrderCreationService - order_created userId=1 orderNo=O20261204173056ZJKTM0Q5 showtimeId=1 seatId=101 amount=35.00
+2026-12-04 17:30:56.178 INFO  [main] [ed414c8d] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock released showtimeId=1 seatId=101 token=6ZJGFXM6��
+2026-12-04 17:30:56.178 INFO  [main] [ed414c8d] [O20261204173056ZJKTM0Q5] e.c.o.service.OrderPaymentService - order_paid userId=1 orderNo=O20261204173056ZJKTM0Q5 state=PAID ticketCode=TNPGYGU3AQ3ME3KUE
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.834 s -- in edu.cinema.order.OrderApiWebTest
+[INFO] Running edu.cinema.order.OrderFlowTest
+2026-12-04 17:30:56.196 INFO  [main] [] [] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [edu.cinema.order.OrderFlowTest]: OrderFlowTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-04 17:30:56.197 INFO  [main] [] [] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration edu.cinema.order.OrderServiceApplication for test class edu.cinema.order.OrderFlowTest
+2026-12-04 17:30:56.211 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=101 token=6EX8UPPQ��
+2026-12-04 17:30:56.213 INFO  [main] [] [] e.c.o.service.OrderCreationService - order_created userId=1 orderNo=O202612041730569CD139ZN showtimeId=1 seatId=101 amount=35.00
+2026-12-04 17:30:56.214 INFO  [main] [] [] e.c.order.service.TimeoutService - order_timeout not due yet orderNo=O202612041730569CD139ZN expireAt=2026-12-04T18:30:56.210970
+2026-12-04 17:30:56.252 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=101 token=QJK7B84Y��
+2026-12-04 17:30:56.254 INFO  [main] [] [] e.c.o.service.OrderCreationService - order_created userId=1 orderNo=O20261204173056QW2VUFMF showtimeId=1 seatId=101 amount=35.00
+2026-12-04 17:30:56.256 INFO  [pool-6-thread-1] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock released showtimeId=1 seatId=101 token=QJK7B84Y��
+2026-12-04 17:30:56.258 INFO  [pool-6-thread-1] [] [O20261204173056QW2VUFMF] e.c.o.service.OrderPaymentService - order_paid userId=1 orderNo=O20261204173056QW2VUFMF state=PAID ticketCode=TPCRUN7C17DWKS1Z9
+2026-12-04 17:30:56.268 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderCreated aggregateId=O20261204173056QW2VUFMF payload={"orderNo":"O20261204173056QW2VUFMF","status":"PENDING","stateVersion":1,"userId":1,"showtimeId":1,"seatId":101,"amount":35.0,"occurredAt":"2026-12-04T17:30:56.252238900","traceId":null}
+2026-12-04 17:30:56.269 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderCreated-O20261204173056QW2VUFMF eventType=OrderCreated aggregateId=O20261204173056QW2VUFMF
+2026-12-04 17:30:56.269 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderTimeoutCheck aggregateId=O20261204173056QW2VUFMF payload={"orderNo":"O20261204173056QW2VUFMF","status":"PENDING","stateVersion":1,"userId":1,"showtimeId":1,"seatId":101,"amount":35.0,"occurredAt":"2026-12-04T17:30:56.252238900","traceId":null}
+2026-12-04 17:30:56.269 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderTimeoutCheck-O20261204173056QW2VUFMF eventType=OrderTimeoutCheck aggregateId=O20261204173056QW2VUFMF
+2026-12-04 17:30:56.269 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderPaid aggregateId=O20261204173056QW2VUFMF payload={"orderNo":"O20261204173056QW2VUFMF","status":"PAID","stateVersion":2,"userId":1,"showtimeId":1,"seatId":101,"ticketCode":"TPCRUN7C17DWKS1Z9","amount":35.0,"traceId":null}
+2026-12-04 17:30:56.269 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderPaid-O20261204173056QW2VUFMF eventType=OrderPaid aggregateId=O20261204173056QW2VUFMF
+2026-12-04 17:30:56.277 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=102 token=JD1QHQU9��
+2026-12-04 17:30:56.280 INFO  [main] [] [] e.c.o.service.OrderCreationService - order_created userId=1 orderNo=O20261204173056BQ4E22XX showtimeId=1 seatId=102 amount=35.00
+2026-12-04 17:30:56.283 INFO  [pool-7-thread-2] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock released showtimeId=1 seatId=102 token=JD1QHQU9��
+2026-12-04 17:30:56.283 INFO  [pool-7-thread-2] [] [O20261204173056BQ4E22XX] e.c.order.service.OrderCancelService - order_cancelled userId=1 orderNo=O20261204173056BQ4E22XX reason=user state=CANCELLED
+2026-12-04 17:30:56.283 INFO  [pool-7-thread-1] [] [] e.c.o.service.OrderPaymentService - order_pay conflict orderNo=O20261204173056BQ4E22XX currentStatus=CANCELLED
+2026-12-04 17:30:56.286 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=103 token=FS5WHDMA��
+2026-12-04 17:30:56.287 INFO  [main] [] [] e.c.o.service.OrderCreationService - order_created userId=1 orderNo=O20261204173056QN4445N0 showtimeId=1 seatId=103 amount=35.00
+2026-12-04 17:30:56.290 INFO  [pool-8-thread-2] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock released showtimeId=1 seatId=103 token=FS5WHDMA��
+2026-12-04 17:30:56.290 INFO  [pool-8-thread-2] [] [O20261204173056QN4445N0] e.c.order.service.OrderCancelService - order_cancelled userId=1 orderNo=O20261204173056QN4445N0 reason=user state=CANCELLED
+2026-12-04 17:30:56.292 INFO  [pool-8-thread-1] [] [] e.c.o.service.OrderPaymentService - order_pay conflict orderNo=O20261204173056QN4445N0 currentStatus=CANCELLED
+2026-12-04 17:30:56.293 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=104 token=GZUH81Y8��
+2026-12-04 17:30:56.295 INFO  [main] [] [] e.c.o.service.OrderCreationService - order_created userId=1 orderNo=O20261204173056EUJKGXUH showtimeId=1 seatId=104 amount=35.00
+2026-12-04 17:30:56.298 INFO  [pool-9-thread-2] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock released showtimeId=1 seatId=104 token=GZUH81Y8��
+2026-12-04 17:30:56.298 INFO  [pool-9-thread-2] [] [O20261204173056EUJKGXUH] e.c.order.service.OrderCancelService - order_cancelled userId=1 orderNo=O20261204173056EUJKGXUH reason=user state=CANCELLED
+2026-12-04 17:30:56.298 INFO  [pool-9-thread-1] [] [] e.c.o.service.OrderPaymentService - order_pay conflict orderNo=O20261204173056EUJKGXUH currentStatus=CANCELLED
+2026-12-04 17:30:56.301 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=105 token=ZXTFCJS7��
+2026-12-04 17:30:56.302 INFO  [main] [] [] e.c.o.service.OrderCreationService - order_created userId=1 orderNo=O20261204173056RDBXA3RU showtimeId=1 seatId=105 amount=35.00
+2026-12-04 17:30:56.305 INFO  [pool-10-thread-2] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock released showtimeId=1 seatId=105 token=ZXTFCJS7��
+2026-12-04 17:30:56.305 INFO  [pool-10-thread-2] [] [O20261204173056RDBXA3RU] e.c.order.service.OrderCancelService - order_cancelled userId=1 orderNo=O20261204173056RDBXA3RU reason=user state=CANCELLED
+2026-12-04 17:30:56.305 INFO  [pool-10-thread-1] [] [] e.c.o.service.OrderPaymentService - order_pay conflict orderNo=O20261204173056RDBXA3RU currentStatus=CANCELLED
+2026-12-04 17:30:56.307 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=106 token=5TT497ZK��
+2026-12-04 17:30:56.309 INFO  [main] [] [] e.c.o.service.OrderCreationService - order_created userId=1 orderNo=O20261204173056K87CDEE4 showtimeId=1 seatId=106 amount=35.00
+2026-12-04 17:30:56.310 INFO  [pool-11-thread-2] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock released showtimeId=1 seatId=106 token=5TT497ZK��
+2026-12-04 17:30:56.310 INFO  [pool-11-thread-2] [] [O20261204173056K87CDEE4] e.c.order.service.OrderCancelService - order_cancelled userId=1 orderNo=O20261204173056K87CDEE4 reason=user state=CANCELLED
+2026-12-04 17:30:56.312 INFO  [pool-11-thread-1] [] [] e.c.o.service.OrderPaymentService - order_pay conflict orderNo=O20261204173056K87CDEE4 currentStatus=CANCELLED
+2026-12-04 17:30:56.313 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=107 token=EU2F819E��
+2026-12-04 17:30:56.315 INFO  [main] [] [] e.c.o.service.OrderCreationService - order_created userId=1 orderNo=O202612041730565QX6USGX showtimeId=1 seatId=107 amount=35.00
+2026-12-04 17:30:56.316 INFO  [pool-12-thread-2] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock released showtimeId=1 seatId=107 token=EU2F819E��
+2026-12-04 17:30:56.316 INFO  [pool-12-thread-2] [] [O202612041730565QX6USGX] e.c.order.service.OrderCancelService - order_cancelled userId=1 orderNo=O202612041730565QX6USGX reason=user state=CANCELLED
+2026-12-04 17:30:56.318 INFO  [pool-12-thread-1] [] [] e.c.o.service.OrderPaymentService - order_pay conflict orderNo=O202612041730565QX6USGX currentStatus=CANCELLED
+2026-12-04 17:30:56.319 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=108 token=EQZEGAAY��
+2026-12-04 17:30:56.321 INFO  [main] [] [] e.c.o.service.OrderCreationService - order_created userId=1 orderNo=O202612041730567P16GG7P showtimeId=1 seatId=108 amount=35.00
+2026-12-04 17:30:56.323 INFO  [pool-13-thread-2] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock released showtimeId=1 seatId=108 token=EQZEGAAY��
+2026-12-04 17:30:56.323 INFO  [pool-13-thread-2] [] [O202612041730567P16GG7P] e.c.order.service.OrderCancelService - order_cancelled userId=1 orderNo=O202612041730567P16GG7P reason=user state=CANCELLED
+2026-12-04 17:30:56.323 INFO  [pool-13-thread-1] [] [] e.c.o.service.OrderPaymentService - order_pay conflict orderNo=O202612041730567P16GG7P currentStatus=CANCELLED
+2026-12-04 17:30:56.325 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=109 token=K72UM4M4��
+2026-12-04 17:30:56.328 INFO  [main] [] [] e.c.o.service.OrderCreationService - order_created userId=1 orderNo=O20261204173056VPAS44QR showtimeId=1 seatId=109 amount=35.00
+2026-12-04 17:30:56.328 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderCreated aggregateId=O20261204173056BQ4E22XX payload={"orderNo":"O20261204173056BQ4E22XX","status":"PENDING","stateVersion":1,"userId":1,"showtimeId":1,"seatId":102,"amount":35.0,"occurredAt":"2026-12-04T17:30:56.275929600","traceId":null}
+2026-12-04 17:30:56.328 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderCreated-O20261204173056BQ4E22XX eventType=OrderCreated aggregateId=O20261204173056BQ4E22XX
+2026-12-04 17:30:56.328 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderTimeoutCheck aggregateId=O20261204173056BQ4E22XX payload={"orderNo":"O20261204173056BQ4E22XX","status":"PENDING","stateVersion":1,"userId":1,"showtimeId":1,"seatId":102,"amount":35.0,"occurredAt":"2026-12-04T17:30:56.275929600","traceId":null}
+2026-12-04 17:30:56.328 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderTimeoutCheck-O20261204173056BQ4E22XX eventType=OrderTimeoutCheck aggregateId=O20261204173056BQ4E22XX
+2026-12-04 17:30:56.329 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderCancelled aggregateId=O20261204173056BQ4E22XX payload={"orderNo":"O20261204173056BQ4E22XX","status":"CANCELLED","stateVersion":2,"userId":1,"showtimeId":1,"seatId":102,"reason":"user","traceId":null}
+2026-12-04 17:30:56.329 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderCancelled-O20261204173056BQ4E22XX eventType=OrderCancelled aggregateId=O20261204173056BQ4E22XX
+2026-12-04 17:30:56.329 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderCreated aggregateId=O20261204173056QN4445N0 payload={"orderNo":"O20261204173056QN4445N0","status":"PENDING","stateVersion":1,"userId":1,"showtimeId":1,"seatId":103,"amount":35.0,"occurredAt":"2026-12-04T17:30:56.285739900","traceId":null}
+2026-12-04 17:30:56.329 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderCreated-O20261204173056QN4445N0 eventType=OrderCreated aggregateId=O20261204173056QN4445N0
+2026-12-04 17:30:56.329 INFO  [pool-14-thread-2] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock released showtimeId=1 seatId=109 token=K72UM4M4��
+2026-12-04 17:30:56.329 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderTimeoutCheck aggregateId=O20261204173056QN4445N0 payload={"orderNo":"O20261204173056QN4445N0","status":"PENDING","stateVersion":1,"userId":1,"showtimeId":1,"seatId":103,"amount":35.0,"occurredAt":"2026-12-04T17:30:56.285739900","traceId":null}
+2026-12-04 17:30:56.329 INFO  [pool-14-thread-2] [] [O20261204173056VPAS44QR] e.c.order.service.OrderCancelService - order_cancelled userId=1 orderNo=O20261204173056VPAS44QR reason=user state=CANCELLED
+2026-12-04 17:30:56.329 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderTimeoutCheck-O20261204173056QN4445N0 eventType=OrderTimeoutCheck aggregateId=O20261204173056QN4445N0
+2026-12-04 17:30:56.329 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderCancelled aggregateId=O20261204173056QN4445N0 payload={"orderNo":"O20261204173056QN4445N0","status":"CANCELLED","stateVersion":2,"userId":1,"showtimeId":1,"seatId":103,"reason":"user","traceId":null}
+2026-12-04 17:30:56.331 INFO  [pool-14-thread-1] [] [] e.c.o.service.OrderPaymentService - order_pay conflict orderNo=O20261204173056VPAS44QR currentStatus=CANCELLED
+2026-12-04 17:30:56.331 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderCancelled-O20261204173056QN4445N0 eventType=OrderCancelled aggregateId=O20261204173056QN4445N0
+2026-12-04 17:30:56.331 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderCreated aggregateId=O20261204173056EUJKGXUH payload={"orderNo":"O20261204173056EUJKGXUH","status":"PENDING","stateVersion":1,"userId":1,"showtimeId":1,"seatId":104,"amount":35.0,"occurredAt":"2026-12-04T17:30:56.292376700","traceId":null}
+2026-12-04 17:30:56.331 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderCreated-O20261204173056EUJKGXUH eventType=OrderCreated aggregateId=O20261204173056EUJKGXUH
+2026-12-04 17:30:56.331 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderTimeoutCheck aggregateId=O20261204173056EUJKGXUH payload={"orderNo":"O20261204173056EUJKGXUH","status":"PENDING","stateVersion":1,"userId":1,"showtimeId":1,"seatId":104,"amount":35.0,"occurredAt":"2026-12-04T17:30:56.292376700","traceId":null}
+2026-12-04 17:30:56.331 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderTimeoutCheck-O20261204173056EUJKGXUH eventType=OrderTimeoutCheck aggregateId=O20261204173056EUJKGXUH
+2026-12-04 17:30:56.331 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderCancelled aggregateId=O20261204173056EUJKGXUH payload={"orderNo":"O20261204173056EUJKGXUH","status":"CANCELLED","stateVersion":2,"userId":1,"showtimeId":1,"seatId":104,"reason":"user","traceId":null}
+2026-12-04 17:30:56.331 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderCancelled-O20261204173056EUJKGXUH eventType=OrderCancelled aggregateId=O20261204173056EUJKGXUH
+2026-12-04 17:30:56.331 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderCreated aggregateId=O20261204173056RDBXA3RU payload={"orderNo":"O20261204173056RDBXA3RU","status":"PENDING","stateVersion":1,"userId":1,"showtimeId":1,"seatId":105,"amount":35.0,"occurredAt":"2026-12-04T17:30:56.299827","traceId":null}
+2026-12-04 17:30:56.331 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderCreated-O20261204173056RDBXA3RU eventType=OrderCreated aggregateId=O20261204173056RDBXA3RU
+2026-12-04 17:30:56.333 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderTimeoutCheck aggregateId=O20261204173056RDBXA3RU payload={"orderNo":"O20261204173056RDBXA3RU","status":"PENDING","stateVersion":1,"userId":1,"showtimeId":1,"seatId":105,"amount":35.0,"occurredAt":"2026-12-04T17:30:56.299827","traceId":null}
+2026-12-04 17:30:56.333 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderTimeoutCheck-O20261204173056RDBXA3RU eventType=OrderTimeoutCheck aggregateId=O20261204173056RDBXA3RU
+2026-12-04 17:30:56.333 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderCancelled aggregateId=O20261204173056RDBXA3RU payload={"orderNo":"O20261204173056RDBXA3RU","status":"CANCELLED","stateVersion":2,"userId":1,"showtimeId":1,"seatId":105,"reason":"user","traceId":null}
+2026-12-04 17:30:56.333 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderCancelled-O20261204173056RDBXA3RU eventType=OrderCancelled aggregateId=O20261204173056RDBXA3RU
+2026-12-04 17:30:56.333 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=110 token=3FE9X5NM��
+2026-12-04 17:30:56.333 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderCreated aggregateId=O20261204173056K87CDEE4 payload={"orderNo":"O20261204173056K87CDEE4","status":"PENDING","stateVersion":1,"userId":1,"showtimeId":1,"seatId":106,"amount":35.0,"occurredAt":"2026-12-04T17:30:56.307472800","traceId":null}
+2026-12-04 17:30:56.333 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderCreated-O20261204173056K87CDEE4 eventType=OrderCreated aggregateId=O20261204173056K87CDEE4
+2026-12-04 17:30:56.333 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderTimeoutCheck aggregateId=O20261204173056K87CDEE4 payload={"orderNo":"O20261204173056K87CDEE4","status":"PENDING","stateVersion":1,"userId":1,"showtimeId":1,"seatId":106,"amount":35.0,"occurredAt":"2026-12-04T17:30:56.307472800","traceId":null}
+2026-12-04 17:30:56.333 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderTimeoutCheck-O20261204173056K87CDEE4 eventType=OrderTimeoutCheck aggregateId=O20261204173056K87CDEE4
+2026-12-04 17:30:56.334 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderCancelled aggregateId=O20261204173056K87CDEE4 payload={"orderNo":"O20261204173056K87CDEE4","status":"CANCELLED","stateVersion":2,"userId":1,"showtimeId":1,"seatId":106,"reason":"user","traceId":null}
+2026-12-04 17:30:56.334 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderCancelled-O20261204173056K87CDEE4 eventType=OrderCancelled aggregateId=O20261204173056K87CDEE4
+2026-12-04 17:30:56.334 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderCreated aggregateId=O202612041730565QX6USGX payload={"orderNo":"O202612041730565QX6USGX","status":"PENDING","stateVersion":1,"userId":1,"showtimeId":1,"seatId":107,"amount":35.0,"occurredAt":"2026-12-04T17:30:56.312204800","traceId":null}
+2026-12-04 17:30:56.334 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderCreated-O202612041730565QX6USGX eventType=OrderCreated aggregateId=O202612041730565QX6USGX
+2026-12-04 17:30:56.334 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderTimeoutCheck aggregateId=O202612041730565QX6USGX payload={"orderNo":"O202612041730565QX6USGX","status":"PENDING","stateVersion":1,"userId":1,"showtimeId":1,"seatId":107,"amount":35.0,"occurredAt":"2026-12-04T17:30:56.312204800","traceId":null}
+2026-12-04 17:30:56.334 INFO  [main] [] [] e.c.o.service.OrderCreationService - order_created userId=1 orderNo=O20261204173056R2B3CVVM showtimeId=1 seatId=110 amount=35.00
+2026-12-04 17:30:56.334 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderTimeoutCheck-O202612041730565QX6USGX eventType=OrderTimeoutCheck aggregateId=O202612041730565QX6USGX
+2026-12-04 17:30:56.334 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderCancelled aggregateId=O202612041730565QX6USGX payload={"orderNo":"O202612041730565QX6USGX","status":"CANCELLED","stateVersion":2,"userId":1,"showtimeId":1,"seatId":107,"reason":"user","traceId":null}
+2026-12-04 17:30:56.334 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderCancelled-O202612041730565QX6USGX eventType=OrderCancelled aggregateId=O202612041730565QX6USGX
+2026-12-04 17:30:56.335 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderCreated aggregateId=O202612041730567P16GG7P payload={"orderNo":"O202612041730567P16GG7P","status":"PENDING","stateVersion":1,"userId":1,"showtimeId":1,"seatId":108,"amount":35.0,"occurredAt":"2026-12-04T17:30:56.318359400","traceId":null}
+2026-12-04 17:30:56.335 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderCreated-O202612041730567P16GG7P eventType=OrderCreated aggregateId=O202612041730567P16GG7P
+2026-12-04 17:30:56.335 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderTimeoutCheck aggregateId=O202612041730567P16GG7P payload={"orderNo":"O202612041730567P16GG7P","status":"PENDING","stateVersion":1,"userId":1,"showtimeId":1,"seatId":108,"amount":35.0,"occurredAt":"2026-12-04T17:30:56.318359400","traceId":null}
+2026-12-04 17:30:56.335 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderTimeoutCheck-O202612041730567P16GG7P eventType=OrderTimeoutCheck aggregateId=O202612041730567P16GG7P
+2026-12-04 17:30:56.335 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderCancelled aggregateId=O202612041730567P16GG7P payload={"orderNo":"O202612041730567P16GG7P","status":"CANCELLED","stateVersion":2,"userId":1,"showtimeId":1,"seatId":108,"reason":"user","traceId":null}
+2026-12-04 17:30:56.335 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderCancelled-O202612041730567P16GG7P eventType=OrderCancelled aggregateId=O202612041730567P16GG7P
+2026-12-04 17:30:56.336 INFO  [pool-15-thread-2] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock released showtimeId=1 seatId=110 token=3FE9X5NM��
+2026-12-04 17:30:56.336 INFO  [pool-15-thread-2] [] [O20261204173056R2B3CVVM] e.c.order.service.OrderCancelService - order_cancelled userId=1 orderNo=O20261204173056R2B3CVVM reason=user state=CANCELLED
+2026-12-04 17:30:56.336 INFO  [pool-15-thread-1] [] [] e.c.o.service.OrderPaymentService - order_pay conflict orderNo=O20261204173056R2B3CVVM currentStatus=CANCELLED
+2026-12-04 17:30:56.348 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=101 token=FR7MBN12��
+2026-12-04 17:30:56.350 INFO  [main] [] [] e.c.o.service.OrderCreationService - order_created userId=1 orderNo=O20261204173056ND7AVD13 showtimeId=1 seatId=101 amount=35.00
+2026-12-04 17:30:56.352 INFO  [main] [] [] e.c.o.service.OrderCreationService - order_create idempotent_replay orderNo=O20261204173056ND7AVD13
+2026-12-04 17:30:56.352 INFO  [main] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderCreated aggregateId=O20261204173056ND7AVD13 payload={"orderNo":"O20261204173056ND7AVD13","status":"PENDING","stateVersion":1,"userId":1,"showtimeId":1,"seatId":101,"amount":35.0,"occurredAt":"2026-12-04T17:30:56.347027800","traceId":null}
+2026-12-04 17:30:56.352 INFO  [main] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderCreated-O20261204173056ND7AVD13 eventType=OrderCreated aggregateId=O20261204173056ND7AVD13
+2026-12-04 17:30:56.354 INFO  [main] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderTimeoutCheck aggregateId=O20261204173056ND7AVD13 payload={"orderNo":"O20261204173056ND7AVD13","status":"PENDING","stateVersion":1,"userId":1,"showtimeId":1,"seatId":101,"amount":35.0,"occurredAt":"2026-12-04T17:30:56.347027800","traceId":null}
+2026-12-04 17:30:56.354 INFO  [main] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderTimeoutCheck-O20261204173056ND7AVD13 eventType=OrderTimeoutCheck aggregateId=O20261204173056ND7AVD13
+2026-12-04 17:30:56.363 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=101 token=UHVFF4K8��
+2026-12-04 17:30:56.364 INFO  [main] [] [] e.c.o.service.OrderCreationService - order_created userId=1 orderNo=O202612041730569S8SAJJG showtimeId=1 seatId=101 amount=35.00
+2026-12-04 17:30:56.386 INFO  [main] [] [] e.c.o.service.ShowtimeActionService - showtime_freeze operationId=op-freeze-test-1 showtimeId=1 pending=0 paid=0
+2026-12-04 17:30:56.395 INFO  [main] [] [] e.c.o.service.ShowtimeActionService - showtime_unfreeze operationId=op-unfreeze-test-1 showtimeId=1
+2026-12-04 17:30:56.396 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=101 token=1MTH0C0E��
+2026-12-04 17:30:56.399 INFO  [main] [] [] e.c.o.service.OrderCreationService - order_created userId=1 orderNo=O20261204173056D1XNP7VE showtimeId=1 seatId=101 amount=35.00
+2026-12-04 17:30:56.405 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=101 token=U8DKA8CR��
+2026-12-04 17:30:56.408 INFO  [main] [] [] e.c.o.service.OrderCreationService - order_created userId=1 orderNo=O202612041730569TQP6ZAA showtimeId=1 seatId=101 amount=35.00
+2026-12-04 17:30:56.416 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=101 token=BNA889QZ��
+2026-12-04 17:30:56.418 INFO  [main] [] [] e.c.o.service.OrderCreationService - order_created userId=1 orderNo=O20261204173056599BPMZU showtimeId=1 seatId=101 amount=35.00
+2026-12-04 17:30:56.419 INFO  [main] [] [] e.c.o.service.ShowtimeActionService - showtime_freeze operationId=freeze-payment-1 showtimeId=1 pending=1 paid=0
+2026-12-04 17:30:56.430 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=101 token=EKSRTEMU��
+2026-12-04 17:30:56.431 INFO  [main] [] [] e.c.o.service.OrderCreationService - order_created userId=1 orderNo=O2026120417305638QK6BRM showtimeId=1 seatId=101 amount=35.00
+2026-12-04 17:30:56.433 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock fail showtimeId=1 seatId=101
+2026-12-04 17:30:56.433 INFO  [main] [] [] e.c.o.service.OrderCreationService - order_create seat_locked userId=2 showtimeId=1 seatId=101
+2026-12-04 17:30:56.434 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock released showtimeId=1 seatId=101 token=EKSRTEMU��
+2026-12-04 17:30:56.434 INFO  [main] [] [O2026120417305638QK6BRM] e.c.order.service.OrderCancelService - order_cancelled userId=1 orderNo=O2026120417305638QK6BRM reason=user state=CANCELLED
+2026-12-04 17:30:56.436 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=101 token=M9BW9TYR��
+2026-12-04 17:30:56.437 INFO  [main] [] [] e.c.o.service.OrderCreationService - order_created userId=2 orderNo=O20261204173056JA06MB54 showtimeId=1 seatId=101 amount=35.00
+2026-12-04 17:30:56.445 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=101 token=PVA522C3��
+2026-12-04 17:30:56.447 INFO  [main] [] [] e.c.o.service.OrderCreationService - order_created userId=1 orderNo=O20261204173056HTY7XQJ5 showtimeId=1 seatId=101 amount=35.00
+2026-12-04 17:30:56.447 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=102 token=NPT4YB17��
+2026-12-04 17:30:56.448 INFO  [main] [] [] e.c.o.service.OrderCreationService - order_created userId=1 orderNo=O2026120417305605KHM3JK showtimeId=1 seatId=102 amount=35.00
+2026-12-04 17:30:56.451 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock released showtimeId=1 seatId=102 token=NPT4YB17��
+2026-12-04 17:30:56.453 INFO  [main] [] [O2026120417305605KHM3JK] e.c.o.service.OrderPaymentService - order_paid userId=1 orderNo=O2026120417305605KHM3JK state=PAID ticketCode=TENW0FGG9D81NFPC5
+2026-12-04 17:30:56.462 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock released showtimeId=1 seatId=101 token=PVA522C3��
+2026-12-04 17:30:56.462 INFO  [main] [] [O20261204173056HTY7XQJ5] e.c.order.service.OrderCancelService - order_cancelled userId=1 orderNo=O20261204173056HTY7XQJ5 reason=showtime-cancel state=CANCELLED
+2026-12-04 17:30:56.464 INFO  [main] [] [] e.c.o.service.ShowtimeActionService - showtime_cancel simulated_refund orderNo=O2026120417305605KHM3JK amount=35.00 voidedTickets=1
+2026-12-04 17:30:56.464 INFO  [main] [] [] e.c.o.service.ShowtimeActionService - showtime_cancel operationId=cancel-refund-1 showtimeId=1 cancelled=1 refunded=1 voided=1 anomalies=0
+2026-12-04 17:30:56.466 INFO  [main] [] [] e.c.o.service.ShowtimeActionService - showtime_action replay operationId=cancel-refund-1
+2026-12-04 17:30:56.487 INFO  [main] [] [] e.c.o.service.ShowtimeActionService - showtime_cancel operationId=cancel-refund-2 showtimeId=1 cancelled=0 refunded=0 voided=0 anomalies=0
+2026-12-04 17:30:56.509 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=101 token=D8J48RHZ��
+2026-12-04 17:30:56.511 INFO  [main] [] [] e.c.o.service.OrderCreationService - order_created userId=1 orderNo=O20261204173056CA951EBU showtimeId=1 seatId=101 amount=35.00
+2026-12-04 17:30:56.513 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock released showtimeId=1 seatId=101 token=D8J48RHZ��
+2026-12-04 17:30:56.513 INFO  [main] [] [O20261204173056CA951EBU] e.c.o.service.OrderPaymentService - order_paid userId=1 orderNo=O20261204173056CA951EBU state=PAID ticketCode=TXN6MVVF656MZPK7R
+2026-12-04 17:30:56.516 INFO  [main] [] [] e.c.o.service.ShowtimeActionService - showtime_cancel simulated_refund orderNo=O20261204173056CA951EBU amount=35.00 voidedTickets=1
+2026-12-04 17:30:56.517 INFO  [main] [] [] e.c.o.service.ShowtimeActionService - showtime_cancel operationId=statistics-cancel showtimeId=1 cancelled=0 refunded=1 voided=1 anomalies=0
+2026-12-04 17:30:56.556 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=101 token=TPUEV2K9��
+2026-12-04 17:30:56.559 INFO  [main] [] [] e.c.o.service.OrderCreationService - order_created userId=1 orderNo=O20261204173056QWW9SUFV showtimeId=1 seatId=101 amount=35.00
+2026-12-04 17:30:56.562 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock released showtimeId=1 seatId=101 token=TPUEV2K9��
+2026-12-04 17:30:56.562 INFO  [main] [] [O20261204173056QWW9SUFV] e.c.o.service.OrderPaymentService - order_paid userId=1 orderNo=O20261204173056QWW9SUFV state=PAID ticketCode=T181NRXMERGTK2UP1
+2026-12-04 17:30:56.566 INFO  [main] [] [] e.c.o.service.ShowtimeActionService - showtime_cancel simulated_refund orderNo=O20261204173056QWW9SUFV amount=35.00 voidedTickets=1
+2026-12-04 17:30:56.566 INFO  [main] [] [] e.c.o.service.ShowtimeActionService - showtime_cancel operationId=refund-event-root showtimeId=1 cancelled=0 refunded=1 voided=1 anomalies=0
+2026-12-04 17:30:56.568 INFO  [main] [] [] e.c.o.service.ShowtimeActionService - showtime_cancel operationId=refund-event-next showtimeId=1 cancelled=0 refunded=0 voided=0 anomalies=0
+2026-12-04 17:30:56.587 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=101 token=1WJNASWA��
+2026-12-04 17:30:56.590 INFO  [main] [] [] e.c.o.service.OrderCreationService - order_created userId=1 orderNo=O20261204173056QHW2V55K showtimeId=1 seatId=101 amount=35.00
+2026-12-04 17:30:56.594 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock released showtimeId=1 seatId=101 token=1WJNASWA��
+2026-12-04 17:30:56.594 INFO  [main] [] [O20261204173056QHW2V55K] e.c.o.service.OrderPaymentService - order_paid userId=1 orderNo=O20261204173056QHW2V55K state=PAID ticketCode=TT6W9HR261EX5ZE47
+2026-12-04 17:30:56.614 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=101 token=FJZCRBDM��
+2026-12-04 17:30:56.616 INFO  [main] [] [] e.c.o.service.OrderCreationService - order_created userId=1 orderNo=O202612041730565FGG5F8Q showtimeId=1 seatId=101 amount=35.00
+2026-12-04 17:30:56.617 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock released showtimeId=1 seatId=101 token=FJZCRBDM��
+2026-12-04 17:30:56.619 INFO  [main] [] [O202612041730565FGG5F8Q] e.c.order.service.OrderCancelService - order_cancelled userId=1 orderNo=O202612041730565FGG5F8Q reason=timeout-scan state=CANCELLED
+2026-12-04 17:30:56.621 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=102 token=XKCFTT3P��
+2026-12-04 17:30:56.621 INFO  [main] [] [] e.c.o.service.OrderCreationService - order_created userId=1 orderNo=O20261204173056QEP9K9FJ showtimeId=1 seatId=102 amount=35.00
+2026-12-04 17:30:56.624 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock released showtimeId=1 seatId=102 token=XKCFTT3P��
+2026-12-04 17:30:56.624 INFO  [main] [] [O20261204173056QEP9K9FJ] e.c.o.service.OrderPaymentService - order_paid userId=1 orderNo=O20261204173056QEP9K9FJ state=PAID ticketCode=TP99XUFEFT3XRB05Q
+2026-12-04 17:30:56.861 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=101 token=R060DZXX��
+2026-12-04 17:30:56.866 INFO  [main] [] [] e.c.o.service.OrderCreationService - order_created userId=1 orderNo=O2026120417305642VMTAVA showtimeId=1 seatId=101 amount=35.00
+2026-12-04 17:30:56.869 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock released showtimeId=1 seatId=101 token=R060DZXX��
+2026-12-04 17:30:56.869 INFO  [main] [] [O2026120417305642VMTAVA] e.c.order.service.OrderCancelService - order_cancelled userId=1 orderNo=O2026120417305642VMTAVA reason=user state=CANCELLED
+2026-12-04 17:30:56.874 INFO  [main] [] [] e.c.order.service.ReconcileService - reconcile released HELD seat for cancelled/absent order showtimeId=1 seatId=101
+2026-12-04 17:30:56.876 INFO  [main] [] [] e.c.order.service.ReconcileService - reconcile done requestId=req-1 scanned=1 repaired=1 skipped=0
+2026-12-04 17:30:56.877 INFO  [main] [] [] e.c.order.service.ReconcileService - reconcile replay requestId=req-1 scanned=1 repaired=1 skipped=0
+2026-12-04 17:30:56.901 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=101 token=XBPQVZEY��
+2026-12-04 17:30:56.905 INFO  [main] [] [] e.c.o.service.OrderCreationService - order_created userId=1 orderNo=O20261204173056NFWX9SY3 showtimeId=1 seatId=101 amount=35.00
+2026-12-04 17:30:56.910 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock released showtimeId=1 seatId=101 token=XBPQVZEY��
+2026-12-04 17:30:56.910 INFO  [main] [] [O20261204173056NFWX9SY3] e.c.o.service.OrderPaymentService - order_paid userId=1 orderNo=O20261204173056NFWX9SY3 state=PAID ticketCode=TNPDYZY99E603QM0E
+2026-12-04 17:30:56.916 INFO  [main] [] [] e.c.o.service.OrderPaymentService - order_pay conflict orderNo=O20261204173056NFWX9SY3 currentStatus=PAID
+2026-12-04 17:30:56.935 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=101 token=FTD7Q6JY��
+2026-12-04 17:30:56.940 INFO  [main] [] [] e.c.o.service.OrderCreationService - order_created userId=1 orderNo=O20261204173056D6RBS1VC showtimeId=1 seatId=101 amount=35.00
+2026-12-04 17:30:56.945 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock released showtimeId=1 seatId=101 token=FTD7Q6JY��
+2026-12-04 17:30:56.946 INFO  [main] [] [O20261204173056D6RBS1VC] e.c.o.service.OrderPaymentService - order_paid userId=1 orderNo=O20261204173056D6RBS1VC state=PAID ticketCode=TSSAR64D8GA3F6BB1
+2026-12-04 17:30:56.948 INFO  [main] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderCreated aggregateId=O20261204173056D6RBS1VC payload={"orderNo":"O20261204173056D6RBS1VC","status":"PENDING","stateVersion":1,"userId":1,"showtimeId":1,"seatId":101,"amount":35.0,"occurredAt":"2026-12-04T17:30:56.935867500","traceId":null}
+2026-12-04 17:30:56.949 INFO  [main] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderCreated-O20261204173056D6RBS1VC eventType=OrderCreated aggregateId=O20261204173056D6RBS1VC
+2026-12-04 17:30:56.949 INFO  [main] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderTimeoutCheck aggregateId=O20261204173056D6RBS1VC payload={"orderNo":"O20261204173056D6RBS1VC","status":"PENDING","stateVersion":1,"userId":1,"showtimeId":1,"seatId":101,"amount":35.0,"occurredAt":"2026-12-04T17:30:56.935867500","traceId":null}
+2026-12-04 17:30:56.949 INFO  [main] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderTimeoutCheck-O20261204173056D6RBS1VC eventType=OrderTimeoutCheck aggregateId=O20261204173056D6RBS1VC
+2026-12-04 17:30:56.949 INFO  [main] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderPaid aggregateId=O20261204173056D6RBS1VC payload={"orderNo":"O20261204173056D6RBS1VC","status":"PAID","stateVersion":2,"userId":1,"showtimeId":1,"seatId":101,"ticketCode":"TSSAR64D8GA3F6BB1","amount":35.0,"traceId":null}
+2026-12-04 17:30:56.951 INFO  [main] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderPaid-O20261204173056D6RBS1VC eventType=OrderPaid aggregateId=O20261204173056D6RBS1VC
+2026-12-04 17:30:56.967 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock ok showtimeId=1 seatId=101 token=TGQ681R5��
+2026-12-04 17:30:56.972 INFO  [main] [] [] e.c.o.service.OrderCreationService - order_created userId=1 orderNo=O20261204173056XJ20NHWY showtimeId=1 seatId=101 amount=35.00
+2026-12-04 17:30:56.977 INFO  [main] [] [] e.c.o.i.lock.InMemorySeatLockPort - seat_lock released showtimeId=1 seatId=101 token=TGQ681R5��
+2026-12-04 17:30:56.977 INFO  [main] [] [O20261204173056XJ20NHWY] e.c.o.service.OrderPaymentService - order_paid userId=1 orderNo=O20261204173056XJ20NHWY state=PAID ticketCode=TTX3ES5ERY0S49802
+2026-12-04 17:30:56.982 INFO  [main] [] [] e.c.o.service.ShowtimeActionService - showtime_cancel operationId=cancel-checked-1 showtimeId=1 cancelled=0 refunded=0 voided=0 anomalies=1
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.795 s -- in edu.cinema.order.OrderFlowTest
+[INFO] Running edu.cinema.order.ScheduleGatewayContractTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.072 s -- in edu.cinema.order.ScheduleGatewayContractTest
+[INFO] Running edu.cinema.order.SeatQueryServiceTest
+2026-12-04 17:30:57.291 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderCreated aggregateId=O20261204173056XJ20NHWY payload={"orderNo":"O20261204173056XJ20NHWY","status":"PENDING","stateVersion":1,"userId":1,"showtimeId":1,"seatId":101,"amount":35.0,"occurredAt":"2026-12-04T17:30:56.967722300","traceId":null}
+2026-12-04 17:30:57.293 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderCreated-O20261204173056XJ20NHWY eventType=OrderCreated aggregateId=O20261204173056XJ20NHWY
+2026-12-04 17:30:57.294 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderTimeoutCheck aggregateId=O20261204173056XJ20NHWY payload={"orderNo":"O20261204173056XJ20NHWY","status":"PENDING","stateVersion":1,"userId":1,"showtimeId":1,"seatId":101,"amount":35.0,"occurredAt":"2026-12-04T17:30:56.967722300","traceId":null}
+2026-12-04 17:30:57.295 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderTimeoutCheck-O20261204173056XJ20NHWY eventType=OrderTimeoutCheck aggregateId=O20261204173056XJ20NHWY
+2026-12-04 17:30:57.296 INFO  [scheduling-1] [] [] e.c.o.i.event.LogOrderEventPublisher - order_event_stub eventType=OrderPaid aggregateId=O20261204173056XJ20NHWY payload={"orderNo":"O20261204173056XJ20NHWY","status":"PAID","stateVersion":2,"userId":1,"showtimeId":1,"seatId":101,"ticketCode":"TTX3ES5ERY0S49802","amount":35.0,"traceId":null}
+2026-12-04 17:30:57.298 INFO  [scheduling-1] [] [] e.cinema.order.service.OutboxRelay - outbox sent eventId=OrderPaid-O20261204173056XJ20NHWY eventType=OrderPaid aggregateId=O20261204173056XJ20NHWY
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.246 s -- in edu.cinema.order.SeatQueryServiceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 31, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.3.0:jar (default-jar) @ order-service ---
+[INFO] Building jar: E:\jjq\��ҵ��\�����ܹ�\ӰԺ\smart-cinema-local-run\backend\member4\order-service\target\order-service.jar
+[INFO] 
+[INFO] --- spring-boot:3.2.9:repackage (repackage) @ order-service ---
+[INFO] Replacing main artifact E:\jjq\��ҵ��\�����ܹ�\ӰԺ\smart-cinema-local-run\backend\member4\order-service\target\order-service.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to E:\jjq\��ҵ��\�����ܹ�\ӰԺ\smart-cinema-local-run\backend\member4\order-service\target\order-service.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  14.790 s
+[INFO] Finished at: 2026-12-04T17:30:58+08:00
+[INFO] ------------------------------------------------------------------------

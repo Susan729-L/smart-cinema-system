@@ -54,11 +54,15 @@ public class CheckinIndexListener {
                 String ticketId = payload.path("ticketId").asText();
                 if (ticketId.isBlank()) throw new IllegalArgumentException("Missing ticketId");
                 searchService.indexCheckin("ticket-" + ticketId, payload.toString());
-            } else if (Set.of("OrderCreated", "OrderPaid", "OrderCancelled", "ORDER_CREATED", "ORDER_PAID", "ORDER_CANCELLED").contains(eventType)) {
+            } else if (Set.of("OrderCreated", "OrderPaid", "OrderCancelled", "ORDER_CREATED", "ORDER_PAID", "ORDER_CANCELLED", "OrderRefunded", "ORDER_REFUNDED").contains(eventType)) {
                 String orderId = firstNonBlank(orderNo, firstNonBlank(payload.path("orderId").asText(),
                         root.path("aggregateId").asText()));
                 if (orderId.isBlank()) throw new IllegalArgumentException("Missing order business key");
-                searchService.indexOrder("order-" + orderId, payload.toString());
+                String state=eventType.toUpperCase().contains("REFUND")?"REFUNDED":eventType.toUpperCase().contains("PAID")?"PAID":eventType.toUpperCase().contains("CANCEL")?"CANCELLED":"PENDING";
+                var indexed=payload.deepCopy();
+                if (!(indexed instanceof com.fasterxml.jackson.databind.node.ObjectNode object)) throw new IllegalArgumentException("Order payload must be an object");
+                object.put("status",state);object.put("stateVersion",state.equals("REFUNDED")?3:state.equals("PENDING")?1:2);
+                searchService.indexOrder("order-" + orderId, object.toString());
             } else {
                 log.debug("search.index.skip eventType={}", eventType);
             }

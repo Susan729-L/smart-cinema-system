@@ -73,6 +73,9 @@ public class CheckinService {
         if (view == null) {
             return CheckinResult.of("INVALID_TICKET", "票券不存在或订单记录缺失", code);
         }
+        if ("REFUNDED".equalsIgnoreCase(String.valueOf(view.getOrderStatus()))) {
+            return CheckinResult.of("TICKET_VOIDED", "订单已退款，原票券已作废", code);
+        }
         if (!"PAID".equalsIgnoreCase(String.valueOf(view.getOrderStatus()))) {
             return CheckinResult.of("ORDER_NOT_PAID", "订单未支付，不能检票", code);
         }

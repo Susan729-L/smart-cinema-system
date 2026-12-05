@@ -340,4 +340,38 @@ class OrderFlowTest {
         assertThatThrownBy(()->payment.pay(pending.orderNo())).isInstanceOf(BizException.class)
                 .extracting(e->((BizException)e).code()).isEqualTo("SHOWTIME_FROZEN");
     }
+
+    @Test void retriesCannotCancelAnUnexpiredOrder() {
+        var order=create(1,101,"early-retry");
+        assertThat(timeout.handleTimeoutForced(order.orderNo())).isEqualTo(edu.cinema.order.service.TimeoutService.Outcome.NOT_DUE);
+        assertThat(orders.findById(order.id()).orElseThrow().status()).isEqualTo(OrderStatus.PENDING);
+        assertThat(seats.findByShowtimeAndSeatId(1,101).orElseThrow().status()).isEqualTo(SeatStatus.HELD);
+    }
+    @Test void refundOutboxIsTransactionalAndDoesNotDuplicate() {
+        var order=create(1,101,"refund-event");TestUserConfig.as(1);payment.pay(order.orderNo());
+        actions.cancel("refund-event-root",1,1);actions.cancel("refund-event-next",1,1);
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM outbox_event WHERE event_type='OrderRefunded' AND aggregate_id=?",Long.class,order.orderNo())).isEqualTo(1L);
+        String json=jdbc.queryForObject("SELECT payload FROM outbox_event WHERE event_type='OrderRefunded' AND aggregate_id=?",String.class,order.orderNo());
+        assertThat(json).contains("REFUNDED","stateVersion","VOIDED");
+    }
+    @Test void statisticsUsePaymentAndRefundDatesAndSupportNegativeNet() {
+        var order=create(1,101,"statistics-order");TestUserConfig.as(1);payment.pay(order.orderNo());actions.cancel("statistics-cancel",1,1);
+        jdbc.update("UPDATE orders SET created_at='2026-12-02 10:00:00',paid_at='2026-12-02 10:01:00',refunded_at='2026-12-04 10:00:00' WHERE id=?",order.id());
+        var clock=java.time.Clock.fixed(java.time.Instant.parse("2026-12-04T06:00:00Z"),java.time.ZoneId.of("Asia/Shanghai"));
+        var reports=new edu.cinema.order.service.StatisticsService(jdbc,clock);
+        var week=reports.report(7);assertThat(week.daily()).hasSize(7);
+        assertThat(week.totals().orders()).isEqualTo(1);assertThat(week.totals().paidAmount()).isEqualByComparingTo("35.00");
+        assertThat(week.totals().refundedAmount()).isEqualByComparingTo("35.00");assertThat(week.totals().netAmount()).isEqualByComparingTo("0.00");
+        var today=reports.report(1);assertThat(today.totals().orders()).isZero();
+        assertThat(today.totals().netAmount()).isEqualByComparingTo("-35.00");
+        assertThat(today.rangeStart()).isEqualTo("2026-12-04T00:00");
+    }
+    @Test void statisticsRejectInvalidRangeAndNonAdmin() {
+        var reports=new edu.cinema.order.service.StatisticsService(jdbc);
+        assertThatThrownBy(()->reports.report(0)).isInstanceOf(BizException.class);
+        assertThatThrownBy(()->reports.report(32)).isInstanceOf(BizException.class);
+        var user=org.mockito.Mockito.mock(edu.cinema.order.port.CurrentUserPort.class);
+        var controller=new edu.cinema.order.web.StatisticsController(reports,user);
+        assertThatThrownBy(()->controller.report(7)).isInstanceOf(BizException.class).extracting(e->((BizException)e).status()).isEqualTo(org.springframework.http.HttpStatus.FORBIDDEN);
+    }
 }

@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-04T18:06:46.791776",
+  "runtime": "Windows PowerShell 5.1",
+  "newSessionPreservesOrdersTicketsMovies": true,
+  "addedShowtimes": 36,
+  "before": {
+    "orders": "5",
+    "tickets": "3",
+    "movies": "25",
+    "showtimes": "73"
+  },
+  "after": {
+    "orders": "5",
+    "tickets": "3",
+    "movies": "25",
+    "showtimes": "109"
+  },
+  "activeAudienceMovies": 12,
+  "healthyServices": 14,
+  "oldDuplicateMoviesRetainedButArchived": 12
+}

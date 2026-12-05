@@ -80,11 +80,11 @@ public class TimeoutCheckConsumer {
                 if (outcome == TimeoutService.Outcome.DONE) {
                     channel.basicAck(deliveryTag, false);
                 } else if (retries >= props.getTimeoutRetryMaxAttempts()) {
-                    // 延迟设施欠投递（如队列 TTL 与订单超时配置不一致）：重试多次仍未见到期，
-                    // 已明显超过宽限期，强制按到期处理，避免无限循环（T09 补充）
+                    // 消息可能提前投递；达到重试阈值仍须查数据库，到期前继续延迟，禁止提前取消。
                     log.warn("timeout_consumer force_due orderNo={} retries={}", orderNo, retries);
-                    timeoutService.handleTimeoutForced(orderNo);
-                    channel.basicAck(deliveryTag, false);
+                    var retryOutcome = timeoutService.handleTimeoutForced(orderNo);
+                    if (retryOutcome == TimeoutService.Outcome.DONE) channel.basicAck(deliveryTag, false);
+                    else requeueLater(message, 0, orderNo);
                 } else {
                     // 未到期：回重试队列稍后再来
                     requeueLater(message, retries + 1, orderNo);

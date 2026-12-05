@@ -4,7 +4,7 @@ import { request } from './request.js'
 import { getShowtime, getSeatLayout } from './cinema.js'
 import { getSession } from './session.js'
 
-export { orderStatusLabel } from '../mock/orders.js'
+export function orderStatusLabel(order) { return {PENDING:'待支付',PAID:'已支付',CANCELLED:order.expired?'已超时':'已取消',REFUNDED:'已模拟退款'}[order.status] || order.status }
 
 export function expiryTime(value) {
   if (typeof value === 'number') return value
@@ -16,13 +16,13 @@ export function expiryTime(value) {
 async function normalizeOrder(raw, contexts = new Map()) {
   const required = ['orderNo', 'status', 'showtimeId', 'seatId', 'amount']
   if (required.some(key => raw?.[key] == null)) {
-    throw new Error('订单详情字段尚未齐全，请成员4提供 orderNo、status、showtimeId、seatId、amount')
+    throw new Error('订单详情字段尚未齐全，请稍后重试或联系管理员')
   }
-  if (!['PENDING', 'PAID', 'CANCELLED'].includes(raw.status)) {
-    throw new Error('订单状态暂不支持，请联系成员4')
+  if (!['PENDING', 'PAID', 'CANCELLED', 'REFUNDED'].includes(raw.status)) {
+    throw new Error('订单状态暂不支持，请稍后重试或联系管理员')
   }
   if (raw.status === 'PENDING' && !Number.isFinite(expiryTime(raw.expireAt))) {
-    throw new Error('待支付订单缺少有效的 expireAt，请联系成员4')
+    throw new Error('待支付订单缺少有效的 expireAt，请稍后重试或联系管理员')
   }
   const contextKey = String(raw.showtimeId)
   if (!contexts.has(contextKey)) {
@@ -37,7 +37,7 @@ async function normalizeOrder(raw, contexts = new Map()) {
     id: String(raw.seatId), label: raw.seatCode || '座位 #' + raw.seatId
   }
   const amount = Number(raw.amount)
-  if (!Number.isFinite(amount) || amount < 0) throw new Error('订单金额格式不匹配，请联系成员4')
+  if (!Number.isFinite(amount) || amount < 0) throw new Error('订单金额格式不匹配，请稍后重试或联系管理员')
   return { ...raw, amount, showtime, seat }
 }
 
@@ -71,7 +71,7 @@ export async function placeOrder(showtime, seat) {
     headers: { 'Idempotency-Key': key },
     data: { showtimeId: showtime.id, seatId: seat.id }
   })
-  if (!result?.orderNo) throw new Error('创建订单响应缺少 orderNo，请联系成员4')
+  if (!result?.orderNo) throw new Error('创建订单响应缺少 orderNo，请稍后重试或联系管理员')
   const order = await normalizeOrder(result)
   uni.removeStorageSync(draftKey)
   return order

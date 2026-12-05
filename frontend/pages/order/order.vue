@@ -4,7 +4,7 @@
       <view class="order-header">
         <text class="cinema-name">{{ showtime.cinema }}</text>
         <text class="title">{{ order ? '订单详情' : '核对购票信息' }}</text>
-        <text class="demo-note">{{ demo ? '模拟购票' : '真实接口联调' }}</text>
+        <text class="demo-note">{{ demo ? '模拟购票' : '在线购票' }}</text>
       </view>
 
       <view class="order-layout">
@@ -38,7 +38,7 @@
             </view>
           </view>
           <view v-if="order?.status !== 'CANCELLED'" class="total">
-            <text>{{ order?.status === 'PAID' ? '已付金额' : '应付金额' }}</text>
+            <text>{{ order?.status === 'REFUNDED' ? '已模拟退款金额' : order?.status === 'PAID' ? '已付金额（模拟）' : '应付金额' }}</text>
             <text class="price">¥{{ amount }}</text>
           </view>
           <text v-if="error" class="message error">{{ error }}</text>
@@ -59,6 +59,10 @@
             </view>
             <button class="primary-button" @click="openOrders">查看订单列表</button>
             <button class="back-button" @click="goHome">返回首页</button>
+          </template>
+          <template v-else-if="order?.status === 'REFUNDED'">
+            <view class="demo-pass"><text>已全额模拟退款</text><text class="message">原电子票已作废，不能继续用于入场。订单与退款记录已保留。</text></view>
+            <button class="primary-button" @click="openOrders">查看订单列表</button><button class="back-button" @click="goHome">重新选电影</button>
           </template>
           <template v-else-if="order">
             <text class="message">{{ order.expired ? '支付超时，订单已自动取消。' : '订单已取消。' }}</text>
@@ -314,4 +318,5 @@ export default {
   .order-layout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .ticket, .summary { padding: 18px; }
 }
+.status.refunded { color: #9a530a; }
 </style>

@@ -1,0 +1,55 @@
+{
+  "at": "2026-12-05T14:16:50.450936+08:00",
+  "environment": "real Docker Desktop Linux, shared MySQL and existing demonstration volumes; no new order writes",
+  "checks": [
+    {
+      "case": "only14-current-containers-and-all-healthy",
+      "passed": true
+    },
+    {
+      "case": "original-buyer-login",
+      "passed": true
+    },
+    {
+      "case": "original-admin-login",
+      "passed": true
+    },
+    {
+      "case": "12-audience-movies",
+      "passed": true
+    },
+    {
+      "case": "current-saleable-shows-remain",
+      "passed": true
+    },
+    {
+      "case": "40-real-seats",
+      "passed": true
+    },
+    {
+      "case": "5-historical-orders-retained",
+      "passed": true
+    },
+    {
+      "case": "buyer-admin403",
+      "passed": true
+    },
+    {
+      "case": "anonymous-orders401",
+      "passed": true
+    },
+    {
+      "case": "real-statistics-count5",
+      "passed": true
+    },
+    {
+      "case": "50-original-volumes-retained",
+      "passed": true
+    },
+    {
+      "case": "expected-saved-ports-retained",
+      "passed": true
+    }
+  ],
+  "saleableShowsAtProbe": 2
+}

@@ -1,0 +1,370 @@
+linux
+ Image cinema-showcase-nginx:local Building 
+ Image cinema-showcase-coordinator:local Building 
+ Image cinema-showcase-auth-service:local Building 
+ Image cinema-showcase-sentinel-dashboard:local Building 
+ Image cinema-showcase-checkin-service:local Building 
+ Image cinema-showcase-schedule-service:local Building 
+ Image cinema-showcase-order-service:local Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 4.70kB done
+#1 DONE 0.0s
+
+#2 [nginx internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.18kB 0.0s done
+#2 DONE 0.1s
+
+#3 [coordinator internal] load metadata for docker.io/library/eclipse-temurin:17.0.20.1_1-jre
+#3 DONE 0.3s
+
+#4 [nginx internal] load metadata for docker.io/library/nginx:1.28-alpine
+#4 DONE 0.3s
+
+#5 [coordinator internal] load .dockerignore
+#5 transferring context: 78B done
+#5 DONE 0.0s
+
+#6 [order-service runtime 1/3] FROM docker.io/library/eclipse-temurin:17.0.20.1_1-jre@sha256:33de5586014f156ad310ac8e15a671f94b3b57b7699ccfda90bf12e66841e29a
+#6 resolve docker.io/library/eclipse-temurin:17.0.20.1_1-jre@sha256:33de5586014f156ad310ac8e15a671f94b3b57b7699ccfda90bf12e66841e29a 0.0s done
+#6 DONE 0.0s
+
+#7 [nginx gateway 1/3] FROM docker.io/library/nginx:1.28-alpine@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236
+#7 resolve docker.io/library/nginx:1.28-alpine@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236 0.1s done
+#7 DONE 0.1s
+
+#8 [coordinator internal] load build context
+#8 ...
+
+#9 [nginx internal] load build context
+#9 transferring context: 2.44MB 1.8s done
+#9 DONE 1.8s
+
+#10 [nginx gateway 2/3] COPY nginx.conf /etc/nginx/conf.d/default.conf
+#10 CACHED
+
+#11 [nginx gateway 3/3] COPY web/ /usr/share/nginx/html/
+#11 CACHED
+
+#8 [coordinator internal] load build context
+#8 ...
+
+#12 [nginx] exporting to image
+#12 exporting layers done
+#12 exporting manifest sha256:7c94fd1d6a35713aac4af28b482705f4cda82e1eb9ed5157336dbd0f30025640 done
+#12 exporting config sha256:0be96b877368589078316668a0be7ec772a60d2af4fa5ea6978504f86fb6513a done
+#12 exporting attestation manifest sha256:4a1f347f62868700e8931d81b1eb2903afe31c82708a888ad405db84a1ddd3ab 0.0s done
+#12 exporting manifest list sha256:9cc457053207aebecc9da071dd12a7a8f9226f7468af7408d6303557ae7bdfda 0.0s done
+#12 naming to docker.io/library/cinema-showcase-nginx:local done
+#12 unpacking to docker.io/library/cinema-showcase-nginx:local 0.0s done
+#12 DONE 0.2s
+
+#8 [coordinator internal] load build context
+#8 ...
+
+#13 [nginx] resolving provenance for metadata file
+#13 DONE 0.2s
+
+#8 [coordinator internal] load build context
+#8 transferring context: 15.63MB 6.9s
+#8 ...
+
+#14 [sentinel-dashboard internal] load build context
+#14 ...
+
+#8 [coordinator internal] load build context
+#8 ...
+
+#14 [sentinel-dashboard internal] load build context
+#14 transferring context: 22.71MB 9.9s done
+#14 DONE 10.0s
+
+#15 [sentinel-dashboard runtime 2/3] RUN command -v curl >/dev/null && groupadd --gid 10001 cinema && useradd --uid 10001 --gid cinema --create-home cinema
+#15 CACHED
+
+#16 [sentinel-dashboard runtime 3/3] WORKDIR /app
+#16 CACHED
+
+#17 [sentinel-dashboard sentinel-dashboard 1/1] COPY services/sentinel-dashboard.jar /app/service.jar
+#17 CACHED
+
+#8 [coordinator internal] load build context
+#8 ...
+
+#18 [auth-service internal] load build context
+#18 ...
+
+#19 [sentinel-dashboard] exporting to image
+#19 exporting layers done
+#19 exporting manifest sha256:22de437718318115299ed5e18ff281a10e2af6ea3d25e6ba85b400154372b741 done
+#19 exporting config sha256:6051f7e15f13d6165cb81b406960a1d6e221fd0b00970c84a3870276873930fc done
+#19 exporting attestation manifest sha256:f2a951e5ca53a44609c12375c80e8eaf9f3c00eeaeee77547b3ed8d66d824e06 0.0s done
+#19 exporting manifest list sha256:29023ccf1bcc36f264996ce95af3a1455e7c102664a7c36ad3ea2ad9a9b40c47 0.0s done
+#19 naming to docker.io/library/cinema-showcase-sentinel-dashboard:local done
+#19 unpacking to docker.io/library/cinema-showcase-sentinel-dashboard:local 0.0s done
+#19 DONE 0.1s
+
+#18 [auth-service internal] load build context
+#18 ...
+
+#20 [checkin-service internal] load build context
+#20 ...
+
+#21 [schedule-service internal] load build context
+#21 ...
+
+#22 [order-service internal] load build context
+#22 ...
+
+#21 [schedule-service internal] load build context
+#21 ...
+
+#23 [sentinel-dashboard] resolving provenance for metadata file
+#23 DONE 0.2s
+
+#21 [schedule-service internal] load build context
+#21 ...
+
+#18 [auth-service internal] load build context
+#18 transferring context: 34.72MB 14.3s done
+#18 DONE 14.3s
+
+#21 [schedule-service internal] load build context
+#21 ...
+
+#15 [auth-service runtime 2/3] RUN command -v curl >/dev/null && groupadd --gid 10001 cinema && useradd --uid 10001 --gid cinema --create-home cinema
+#15 CACHED
+
+#16 [auth-service runtime 3/3] WORKDIR /app
+#16 CACHED
+
+#24 [auth-service auth-service 1/1] COPY services/auth-service.jar /app/service.jar
+#24 CACHED
+
+#21 [schedule-service internal] load build context
+#21 ...
+
+#25 [auth-service] exporting to image
+#25 exporting layers done
+#25 exporting manifest sha256:7025a08b39323e737a920624c9f842dcd755b9ce4496e303d12f88b6e2f00e41 done
+#25 exporting config sha256:2de2a5bb4b1283a6f464bc98ac6eefbffda339b7e5aff4dd4c128fef2429d392 done
+#25 exporting attestation manifest sha256:f60eb45cb78cc7be9fd737ee3439daf228f10447411a0ec04d8bbc26ca60850c 0.0s done
+#25 exporting manifest list sha256:660799ba6b8d74f058dad1ae88003be6629e51b2c734255461a88ee6b478daa2 0.0s done
+#25 naming to docker.io/library/cinema-showcase-auth-service:local 0.0s done
+#25 unpacking to docker.io/library/cinema-showcase-auth-service:local done
+#25 DONE 0.2s
+
+#21 [schedule-service internal] load build context
+#21 ...
+
+#26 [auth-service] resolving provenance for metadata file
+#26 DONE 0.2s
+
+#21 [schedule-service internal] load build context
+#21 ...
+
+#8 [coordinator internal] load build context
+#8 transferring context: 39.54MB 15.5s done
+#8 DONE 15.5s
+
+#15 [coordinator runtime 2/3] RUN command -v curl >/dev/null && groupadd --gid 10001 cinema && useradd --uid 10001 --gid cinema --create-home cinema
+#15 CACHED
+
+#16 [coordinator runtime 3/3] WORKDIR /app
+#16 CACHED
+
+#27 [coordinator coordinator 1/1] COPY services/coordinator.jar /app/service.jar
+#27 CACHED
+
+#21 [schedule-service internal] load build context
+#21 ...
+
+#28 [coordinator] exporting to image
+#28 exporting layers done
+#28 exporting manifest sha256:b7032c1e776ee9d931e81e7da63691cb4a9b219d0eec11b67e35e4e4c646fa7e done
+#28 exporting config sha256:ecfa3baa9b6d00a74990dff74a5fa1272894de0d4ef04ea8087c49e1bdea31be done
+#28 exporting attestation manifest sha256:0092073b5b65741970d1dc921c776b8421a4f99f25d0f00bcb4de8399d5c4e0f 0.0s done
+#28 exporting manifest list sha256:76cb6af984d8a2edcfa9e5f5adbc45b65330f4c477899e04dd3dd2ed59febcd2 0.0s done
+#28 naming to docker.io/library/cinema-showcase-coordinator:local done
+#28 unpacking to docker.io/library/cinema-showcase-coordinator:local 0.0s done
+#28 DONE 0.2s
+
+#21 [schedule-service internal] load build context
+#21 ...
+
+#29 [coordinator] resolving provenance for metadata file
+#29 DONE 0.2s
+
+#21 [schedule-service internal] load build context
+#21 ...
+
+#22 [order-service internal] load build context
+#22 transferring context: 61.80MB 20.1s done
+#22 DONE 20.1s
+
+#15 [order-service runtime 2/3] RUN command -v curl >/dev/null && groupadd --gid 10001 cinema && useradd --uid 10001 --gid cinema --create-home cinema
+#15 CACHED
+
+#16 [order-service runtime 3/3] WORKDIR /app
+#16 CACHED
+
+#30 [order-service order-service 1/1] COPY services/order-service.jar /app/service.jar
+#30 CACHED
+
+#21 [schedule-service internal] load build context
+#21 ...
+
+#31 [order-service] exporting to image
+#31 exporting layers done
+#31 exporting manifest sha256:33becbc561e9cab59ad14df8806d255f03775aecd639e713f50970167f856549 done
+#31 exporting config sha256:24bf231743fed5a5264368ccd52307ea1e3b43ba17a937addece7471dd3b3a15 done
+#31 exporting attestation manifest sha256:e8c55a1dfdc8987c152a9fcdaa189edc934ce8284a34de9e9d3634acbe1ffd61 0.0s done
+#31 exporting manifest list sha256:98ca3754fa112575d60b96173fc4437a778618f57e9ac5b345ecbf84b8dfbe69 0.0s done
+#31 naming to docker.io/library/cinema-showcase-order-service:local done
+#31 unpacking to docker.io/library/cinema-showcase-order-service:local done
+#31 DONE 0.1s
+
+#21 [schedule-service internal] load build context
+#21 ...
+
+#20 [checkin-service internal] load build context
+#20 ...
+
+#21 [schedule-service internal] load build context
+#21 ...
+
+#32 [order-service] resolving provenance for metadata file
+#32 DONE 0.2s
+
+#21 [schedule-service internal] load build context
+#21 transferring context: 67.99MB 20.9s done
+#21 DONE 20.9s
+
+#20 [checkin-service internal] load build context
+#20 transferring context: 67.79MB 20.9s done
+#20 DONE 20.9s
+
+#33 [schedule-service schedule-service 1/1] COPY services/schedule-service.jar /app/service.jar
+#33 CACHED
+
+#15 [checkin-service runtime 2/3] RUN command -v curl >/dev/null && groupadd --gid 10001 cinema && useradd --uid 10001 --gid cinema --create-home cinema
+#15 CACHED
+
+#16 [checkin-service runtime 3/3] WORKDIR /app
+#16 CACHED
+
+#34 [checkin-service checkin-service 1/1] COPY services/checkin-service.jar /app/service.jar
+#34 CACHED
+
+#35 [schedule-service] exporting to image
+#35 exporting layers done
+#35 exporting manifest sha256:8dd77610635c54750eac3cbc48c3cc389040b99e5fca5d42a2f542cd29ef3373 done
+#35 exporting config sha256:e89903dd7c7736dc002e499465ea4550702bd5aa09a9d00d642906c116f5b56d done
+#35 exporting attestation manifest sha256:549a9fea1579dc4ece6f2694dc9f481beef4080c35c3559d00f38cf6289e9702 0.0s done
+#35 exporting manifest list sha256:78ffeb4f485dbdc9fc93ef6d7df4f6e6894066f103c25d6b8c53e35b9151faa3 0.0s done
+#35 naming to docker.io/library/cinema-showcase-schedule-service:local
+#35 naming to docker.io/library/cinema-showcase-schedule-service:local 0.0s done
+#35 unpacking to docker.io/library/cinema-showcase-schedule-service:local 0.0s done
+#35 DONE 0.2s
+
+#36 [checkin-service] exporting to image
+#36 exporting layers done
+#36 exporting manifest sha256:5e0c3bf1dce9f4d5572b0cf31d721ea2168841dfa8275e67e73c5c07bbf4c999 done
+#36 exporting config sha256:051491025e5695da472e918626b88ff610d3fce93a80186a80315864b940823a done
+#36 exporting attestation manifest sha256:bd983daf434020f3504601ecb061f2553cbd273d50b8d1724f323dfd15ef6c2a 0.0s done
+#36 exporting manifest list sha256:35e96a70e57295c00291fdedfe3bdb65993a5751d1b99d196d5205159ced56a0 0.0s done
+#36 naming to docker.io/library/cinema-showcase-checkin-service:local done
+#36 unpacking to docker.io/library/cinema-showcase-checkin-service:local 0.0s done
+#36 DONE 0.2s
+
+#37 [schedule-service] resolving provenance for metadata file
+#37 DONE 0.1s
+
+#38 [checkin-service] resolving provenance for metadata file
+#38 DONE 0.0s
+ Image cinema-showcase-checkin-service:local Built 
+ Image cinema-showcase-schedule-service:local Built 
+ Image cinema-showcase-order-service:local Built 
+ Image cinema-showcase-nginx:local Built 
+ Image cinema-showcase-coordinator:local Built 
+ Image cinema-showcase-sentinel-dashboard:local Built 
+ Image cinema-showcase-auth-service:local Built 
+ Container cinema-showcase-redis-1 Running 
+ Container cinema-showcase-rabbitmq-1 Running 
+ Container cinema-showcase-sentinel-dashboard-1 Running 
+ Container cinema-showcase-auth-service-1 Running 
+ Container cinema-showcase-prometheus-1 Running 
+ Container cinema-showcase-mysql-1 Running 
+ Container cinema-showcase-zookeeper-1 Running 
+ Container cinema-showcase-nacos-1 Running 
+ Container cinema-showcase-coordinator-1 Running 
+ Container cinema-showcase-schedule-service-1 Running 
+ Container cinema-showcase-nginx-1 Running 
+ Container cinema-showcase-checkin-service-1 Running 
+ Container cinema-showcase-order-service-1 Running 
+ Container cinema-showcase-elasticsearch-1 Running 
+ Container cinema-showcase-nacos-1 Waiting 
+ Container cinema-showcase-mysql-1 Waiting 
+ Container cinema-showcase-elasticsearch-1 Waiting 
+ Container cinema-showcase-rabbitmq-1 Waiting 
+ Container cinema-showcase-zookeeper-1 Waiting 
+ Container cinema-showcase-redis-1 Waiting 
+ Container cinema-showcase-nacos-1 Healthy 
+ Container cinema-showcase-redis-1 Healthy 
+ Container cinema-showcase-rabbitmq-1 Healthy 
+ Container cinema-showcase-mysql-1 Healthy 
+ Container cinema-showcase-auth-service-1 Waiting 
+ Container cinema-showcase-order-service-1 Waiting 
+ Container cinema-showcase-schedule-service-1 Waiting 
+ Container cinema-showcase-zookeeper-1 Healthy 
+ Container cinema-showcase-auth-service-1 Healthy 
+ Container cinema-showcase-elasticsearch-1 Healthy 
+ Container cinema-showcase-order-service-1 Healthy 
+ Container cinema-showcase-checkin-service-1 Waiting 
+ Container cinema-showcase-schedule-service-1 Healthy 
+ Container cinema-showcase-checkin-service-1 Healthy 
+ Container cinema-showcase-prometheus-1 Waiting 
+ Container cinema-showcase-mysql-1 Waiting 
+ Container cinema-showcase-zookeeper-1 Waiting 
+ Container cinema-showcase-nacos-1 Waiting 
+ Container cinema-showcase-coordinator-1 Waiting 
+ Container cinema-showcase-nginx-1 Waiting 
+ Container cinema-showcase-auth-service-1 Waiting 
+ Container cinema-showcase-schedule-service-1 Waiting 
+ Container cinema-showcase-checkin-service-1 Waiting 
+ Container cinema-showcase-order-service-1 Waiting 
+ Container cinema-showcase-elasticsearch-1 Waiting 
+ Container cinema-showcase-redis-1 Waiting 
+ Container cinema-showcase-rabbitmq-1 Waiting 
+ Container cinema-showcase-sentinel-dashboard-1 Waiting 
+ Container cinema-showcase-nginx-1 Healthy 
+ Container cinema-showcase-nacos-1 Healthy 
+ Container cinema-showcase-coordinator-1 Healthy 
+ Container cinema-showcase-zookeeper-1 Healthy 
+ Container cinema-showcase-checkin-service-1 Healthy 
+ Container cinema-showcase-redis-1 Healthy 
+ Container cinema-showcase-prometheus-1 Healthy 
+ Container cinema-showcase-elasticsearch-1 Healthy 
+ Container cinema-showcase-schedule-service-1 Healthy 
+ Container cinema-showcase-mysql-1 Healthy 
+ Container cinema-showcase-rabbitmq-1 Healthy 
+ Container cinema-showcase-order-service-1 Healthy 
+ Container cinema-showcase-auth-service-1 Healthy 
+ Container cinema-showcase-sentinel-dashboard-1 Healthy 
+NAME                                   IMAGE                                                                     COMMAND                  SERVICE              CREATED         STATUS                   PORTS
+cinema-showcase-auth-service-1         sha256:18eb47030241df48d286011f3fc5b91a54d68c9cf0e4f4caf9d9476bf5dcd1fd   "java -jar /app/serv…"   auth-service         6 minutes ago   Up 5 minutes (healthy)   
+cinema-showcase-checkin-service-1      sha256:ba89e22e09783356f039a3d102dcd49ea684ca2315c457d1822686e8381d6462   "java -jar /app/serv…"   checkin-service      6 minutes ago   Up 5 minutes (healthy)   
+cinema-showcase-coordinator-1          sha256:2cd3b84f0c30c2b8c185e6fefb753da3f66771a80d3085b059371a65975b090e   "java -jar /app/serv…"   coordinator          6 minutes ago   Up 5 minutes (healthy)   
+cinema-showcase-elasticsearch-1        docker.elastic.co/elasticsearch/elasticsearch:8.19.26                     "/bin/tini -- /usr/l…"   elasticsearch        6 minutes ago   Up 6 minutes (healthy)   9200/tcp, 9300/tcp
+cinema-showcase-mysql-1                mysql:8.4.13                                                              "docker-entrypoint.s…"   mysql                6 minutes ago   Up 6 minutes (healthy)   3306/tcp, 33060/tcp
+cinema-showcase-nacos-1                nacos/nacos-server:v2.4.3                                                 "sh bin/docker-start…"   nacos                6 minutes ago   Up 6 minutes (healthy)   127.0.0.1:8849->8848/tcp
+cinema-showcase-nginx-1                sha256:9bcc159e64f85fa10e186288d7fa72be93af9eccb6b2e035cfedb19ef79f7285   "/docker-entrypoint.…"   nginx                6 minutes ago   Up 5 minutes (healthy)   127.0.0.1:8086->80/tcp
+cinema-showcase-order-service-1        sha256:32ed50da586fd9f4d63b0f414ac7e76aa67e33553afc174f7de54515fe7d7120   "java -jar /app/serv…"   order-service        6 minutes ago   Up 5 minutes (healthy)   
+cinema-showcase-prometheus-1           prom/prometheus:v3.5.0                                                    "/bin/prometheus --c…"   prometheus           6 minutes ago   Up 5 minutes (healthy)   127.0.0.1:9096->9090/tcp
+cinema-showcase-rabbitmq-1             rabbitmq:4.2-alpine                                                       "docker-entrypoint.s…"   rabbitmq             6 minutes ago   Up 6 minutes (healthy)   4369/tcp, 5671-5672/tcp, 15691-15692/tcp, 25672/tcp
+cinema-showcase-redis-1                redis:7.4-alpine                                                          "docker-entrypoint.s…"   redis                6 minutes ago   Up 6 minutes (healthy)   6379/tcp
+cinema-showcase-schedule-service-1     sha256:73c96bf1ab4428c5318b1468cb0b414211d4dc89092ce5f99b58d1af31ce2b11   "java -jar /app/serv…"   schedule-service     6 minutes ago   Up 5 minutes (healthy)   
+cinema-showcase-sentinel-dashboard-1   sha256:54d17c38ee063565cf2feba5eb8b495eb0d38d8dd751e59de6a2f4cb456bdbef   "sh -c 'exec java -X…"   sentinel-dashboard   6 minutes ago   Up 6 minutes (healthy)   127.0.0.1:8859->8858/tcp
+cinema-showcase-zookeeper-1            zookeeper:3.9.7-jre-17                                                    "/docker-entrypoint.…"   zookeeper            6 minutes ago   Up 6 minutes (healthy)   2181/tcp, 2888/tcp, 3888/tcp, 8080/tcp
+网站已启动：http://127.0.0.1:8086
+随机账号保存在：<RUNTIME_ROOT>\.local\试用账号.txt
+停止时运行 stop-demo.bat；再次启动会保留数据库。请勿执行 down -v。

@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-04T17:58:57.853861",
+  "runtime": "powershell.exe Windows PowerShell 5.1",
+  "normalRestartPreservesRows": true,
+  "before": "orders\t5\ntickets\t3\nmovies\t13\nshowtimes\t37\n",
+  "after": "orders\t5\ntickets\t3\nmovies\t13\nshowtimes\t37\n"
+}

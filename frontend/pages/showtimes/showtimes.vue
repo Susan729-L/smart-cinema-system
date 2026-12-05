@@ -15,7 +15,7 @@
       <view class="booking-guide"><text class="guide-title">观影小贴士</text><view><text>建议提前到场，预留取票与检票时间。</text><text>座位可售情况以选座及下单时的服务端结果为准。</text></view></view>
     </template>
     <view v-else-if="!error && !loading" class="empty-movie"><text>没有找到这部电影</text><button @click="goHome">返回电影列表</button></view><view v-if="loading" class="empty-movie">正在加载…</view><view v-if="error" class="empty-movie"><text>{{ error }}</text><button @click="loadShowtimes">重试</button></view>
-    <text class="footer">{{ demo ? '当前为模拟演示数据' : '日期时间均按北京时间展示' }}</text>
+    <text class="footer">{{ demo ? '当前为离线演示数据' : '日期时间均按北京时间展示' }}</text>
   </view></view>
 </template>
 <script>

@@ -84,6 +84,7 @@ public class OrderPaymentService {
 
         Map<String, Object> payload = new LinkedHashMap<>();
         payload.put("orderNo", orderNo);
+        payload.put("status","PAID");payload.put("stateVersion",2);
         payload.put("userId", order.userId());
         payload.put("showtimeId", order.showtimeId());
         payload.put("seatId", order.seatId());

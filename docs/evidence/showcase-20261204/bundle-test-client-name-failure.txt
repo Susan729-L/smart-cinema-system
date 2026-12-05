@@ -1,0 +1,13 @@
+fresh-generated-accounts-login PASS
+twelve-real-movie-catalog PASS
+all-twelve-posters-served-locally PASS
+anonymous-order-rejected PASS
+buyer-admin-stats-rejected PASS
+invalid-stat-range-rejected PASS
+fresh-boot-initialized-36-showtimes PASS
+database-shanghai-time-roundtrip PASS
+Traceback (most recent call last):
+  File "E:\jjq\作业·\_local_tools\member6-local-run-20261204\verify_bundle_live.py", line 49, in <module>
+    jar=http.cookiejar.CookieJar();checker=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
+        ^^^^^^^^^^^^^^
+AttributeError: 'function' object has no attribute 'cookiejar'

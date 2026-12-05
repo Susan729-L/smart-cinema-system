@@ -1,0 +1,17 @@
+
+> test
+> node --test tests/*.test.mjs
+
+✔ refunded order remains readable when public showtime is no longer available (315.2022ms)
+✔ mixed paid and refunded history does not reject the complete list (10.671ms)
+✔ unknown occupancy stays unavailable instead of becoming an available seat (10.0862ms)
+✔ time without offset is interpreted as Shanghai local time (12.1288ms)
+✔ live movie query failure never silently changes to offline movie data (7.9064ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 461.5977

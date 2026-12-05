@@ -42,18 +42,19 @@ public class ShowtimeActionService {
     private final OrderCancelService cancelService;
     private final AppProperties props;
     private final ObjectMapper mapper;
+    private final edu.cinema.order.repo.OutboxRepository outbox;
 
     public ShowtimeActionService(ShowtimeActionRepository actions, SeatRepository seats,
                                  OrderRepository orders, TicketRepository tickets,
                                  OrderCancelService cancelService, AppProperties props,
-                                 ObjectMapper mapper) {
+                                 ObjectMapper mapper, edu.cinema.order.repo.OutboxRepository outbox) {
         this.actions = actions;
         this.seats = seats;
         this.orders = orders;
         this.tickets = tickets;
         this.cancelService = cancelService;
         this.props = props;
-        this.mapper = mapper;
+        this.mapper = mapper; this.outbox = outbox;
     }
 
     private String mode() {
@@ -129,6 +130,16 @@ public class ShowtimeActionService {
                     throw new IllegalStateException("refund ticket/seat inconsistent; transaction rolled back");
                 }
                 tickets.insertRefundRecord(order.orderNo(), order.amount(), "showtime-cancel simulated refund");
+                try {
+                    var event = new java.util.LinkedHashMap<String,Object>();
+                    event.put("orderNo",order.orderNo());event.put("userId",order.userId());
+                    event.put("showtimeId",order.showtimeId());event.put("seatId",order.seatId());
+                    event.put("seatCode",order.seatCode());event.put("amount",order.amount());
+                    event.put("status","REFUNDED");event.put("stateVersion",3);event.put("ticketStatus","VOIDED");
+                    event.put("operationId",operationId);event.put("simulated",true);
+                    event.put("traceId",org.slf4j.MDC.get("traceId"));
+                    outbox.insert(OrderIds.eventId("OrderRefunded",order.orderNo()),order.orderNo(),"OrderRefunded",mapper.writeValueAsString(event));
+                } catch(com.fasterxml.jackson.core.JsonProcessingException e) { throw new IllegalStateException("refund event serialization failed",e); }
                 refunded++;
                 voided += voidedTickets;
                 refundedAmount = refundedAmount.add(order.amount());

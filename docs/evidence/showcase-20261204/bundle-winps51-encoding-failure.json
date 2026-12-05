@@ -1,0 +1,19 @@
+{
+  "finding": "PowerShell5.1 charset-less JSON title decoding produced duplicate movies on NewSession",
+  "duplicateMovieIdsArchivedThroughAPI": [
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+  ],
+  "physicalDeletes": false,
+  "fix": "explicit UTF-8 response decoding before ConvertFrom-Json"
+}

@@ -1,0 +1,124 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] member5-parent                                                     [pom]
+[INFO] checkin-service                                                    [jar]
+[INFO] 
+[INFO] ---------------------< edu.cinema:member5-parent >----------------------
+[INFO] Building member5-parent 1.0.0                                      [1/2]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ member5-parent ---
+[INFO] 
+[INFO] ---------------------< edu.cinema:checkin-service >---------------------
+[INFO] Building checkin-service 1.0.0                                     [2/2]
+[INFO]   from checkin-service\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ checkin-service ---
+[INFO] Deleting E:\jjq\��ҵ��\�����ܹ�\ӰԺ\smart-cinema-local-run\backend\member5\checkin-service\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ checkin-service ---
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] Copying 6 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ checkin-service ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 29 source files with javac [debug parameters release 17] to target\classes
+[INFO] /E:/jjq/��ҵ��/�����ܹ�/ӰԺ/smart-cinema-local-run/backend/member5/checkin-service/src/main/java/edu/cinema/checkin/service/SearchService.java: E:\jjq\��ҵ��\�����ܹ�\ӰԺ\smart-cinema-local-run\backend\member5\checkin-service\src\main\java\edu\cinema\checkin\service\SearchService.javaʹ����δ�����򲻰�ȫ�Ĳ�����
+[INFO] /E:/jjq/��ҵ��/�����ܹ�/ӰԺ/smart-cinema-local-run/backend/member5/checkin-service/src/main/java/edu/cinema/checkin/service/SearchService.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:unchecked ���±��롣
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ checkin-service ---
+[INFO] skip non existing resourceDirectory E:\jjq\��ҵ��\�����ܹ�\ӰԺ\smart-cinema-local-run\backend\member5\checkin-service\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ checkin-service ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 7 source files with javac [debug parameters release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ checkin-service ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running edu.cinema.checkin.service.CheckinAuthenticationTest
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+14:09:26.077 [main] INFO org.apache.shiro.session.mgt.AbstractValidatingSessionManager -- Enabling session validation scheduler...
+14:09:26.108 [main] INFO org.apache.shiro.session.mgt.AbstractValidatingSessionManager -- Disabled session validation scheduler.
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.482 s -- in edu.cinema.checkin.service.CheckinAuthenticationTest
+[INFO] Running edu.cinema.checkin.service.CheckinConcurrencyTest
+14:09:26.715 [pool-2-thread-15] INFO edu.cinema.checkin.service.CheckinService -- checkin.success ticketCode=TKT-CONCURRENT-0001 orderNo=ORD-CONCURRENT-0001 checkinNo=CK20261205140926690-C45A7965 operator=checker01 traceId=null
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.615 s -- in edu.cinema.checkin.service.CheckinConcurrencyTest
+[INFO] Running edu.cinema.checkin.service.CheckinEligibilityGuardTest
+14:09:26.864 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [edu.cinema.checkin.service.CheckinEligibilityGuardTest]: CheckinEligibilityGuardTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+14:09:27.033 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration edu.cinema.checkin.CheckinApplication for test class edu.cinema.checkin.service.CheckinEligibilityGuardTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-05T14:09:27.593+08:00 level=INFO service=cinema-checkin-service traceId=none orderId=none logger=o.h.validator.internal.util.Version HV000001: Hibernate Validator 8.0.1.Final
+2026-12-05T14:09:27.661+08:00 level=INFO service=cinema-checkin-service traceId=none orderId=none logger=e.c.c.s.CheckinEligibilityGuardTest Starting CheckinEligibilityGuardTest using Java 17.0.20.1 with PID 25656 (started by Administrator in <SOURCE_ROOT>\backend\member5\checkin-service)
+2026-12-05T14:09:27.663+08:00 level=INFO service=cinema-checkin-service traceId=none orderId=none logger=e.c.c.s.CheckinEligibilityGuardTest No active profile set, falling back to 1 default profile: "default"
+2026-12-05T14:09:28.178+08:00 level=INFO service=cinema-checkin-service traceId=none orderId=none logger=o.s.d.r.c.RepositoryConfigurationDelegate Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-05T14:09:28.259+08:00 level=INFO service=cinema-checkin-service traceId=none orderId=none logger=o.s.d.r.c.RepositoryConfigurationDelegate Finished Spring Data repository scanning in 68 ms. Found 3 JPA repository interfaces.
+2026-12-05T14:09:28.313+08:00 level=INFO service=cinema-checkin-service traceId=none orderId=none logger=o.s.b.t.a.j.TestDatabaseAutoConfiguration$EmbeddedDataSourceBeanFactoryPostProcessor Replacing 'dataSource' DataSource bean with embedded version
+2026-12-05T14:09:28.421+08:00 level=INFO service=cinema-checkin-service traceId=none orderId=none logger=o.s.j.d.e.EmbeddedDatabaseFactory Starting embedded database: url='jdbc:h2:mem:013a67b2-4230-472d-8731-5b9fcadae9b0;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=false', username='sa'
+2026-12-05T14:09:28.762+08:00 level=INFO service=cinema-checkin-service traceId=none orderId=none logger=o.h.jpa.internal.util.LogHelper HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-05T14:09:28.869+08:00 level=INFO service=cinema-checkin-service traceId=none orderId=none logger=org.hibernate.Version HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-12-05T14:09:28.911+08:00 level=INFO service=cinema-checkin-service traceId=none orderId=none logger=o.h.c.i.RegionFactoryInitiator HHH000026: Second-level cache disabled
+2026-12-05T14:09:29.202+08:00 level=INFO service=cinema-checkin-service traceId=none orderId=none logger=o.s.o.j.p.SpringPersistenceUnitInfo No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-05T14:09:30.173+08:00 level=INFO service=cinema-checkin-service traceId=none orderId=none logger=o.h.e.t.j.p.i.JtaPlatformInitiator HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+Hibernate: drop table if exists checkin_record cascade 
+Hibernate: drop table if exists outbox_event cascade 
+Hibernate: drop table if exists ticket cascade 
+Hibernate: create table checkin_record (checked_at timestamp(6) not null, id bigint generated by default as identity, operator_id bigint not null, showtime_id bigint not null, ticket_id bigint not null unique, checkin_no varchar(64) not null unique, operator_name varchar(64) not null, order_no varchar(64) not null, ticket_code varchar(64) not null, primary key (id))
+Hibernate: create table outbox_event (created_at timestamp(6) not null, sent_at timestamp(6), status varchar(16) not null, aggregate_id varchar(64) not null, event_id varchar(64) not null, event_type varchar(64) not null, payload json not null, primary key (event_id))
+Hibernate: create table ticket (checked_in integer not null, price numeric(10,2) not null, checked_at timestamp(6), id bigint generated by default as identity, operator_id bigint, order_id bigint not null, showtime_id bigint not null, showtime_seat_id bigint not null, status varchar(16) default 'VALID' not null, seat_label varchar(32), order_no varchar(64) not null, ticket_code varchar(64) not null unique, primary key (id))
+2026-12-05T14:09:30.242+08:00 level=INFO service=cinema-checkin-service traceId=none orderId=none logger=o.s.o.j.LocalContainerEntityManagerFactoryBean Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-05T14:09:30.710+08:00 level=INFO service=cinema-checkin-service traceId=none orderId=none logger=o.s.d.j.r.query.QueryEnhancerFactory Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-05T14:09:31.160+08:00 level=INFO service=cinema-checkin-service traceId=none orderId=none logger=e.c.c.s.CheckinEligibilityGuardTest Started CheckinEligibilityGuardTest in 4.056 seconds (process running for 7.205)
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.538 s -- in edu.cinema.checkin.service.CheckinEligibilityGuardTest
+[INFO] Running edu.cinema.checkin.service.CheckinServiceTest
+2026-12-05T14:09:31.320+08:00 level=INFO service=cinema-checkin-service traceId=none orderId=none logger=e.c.checkin.service.CheckinService checkin.success ticketCode=T1 orderNo=O1 checkinNo=CK20261205140931318-04B27325 operator=checker01 traceId=null
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.041 s -- in edu.cinema.checkin.service.CheckinServiceTest
+[INFO] Running edu.cinema.checkin.service.ExternalBusinessTest
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0 s -- in edu.cinema.checkin.service.ExternalBusinessTest
+[INFO] Running edu.cinema.checkin.service.OutboxRelayTest
+2026-12-05T14:09:31.570+08:00 level=INFO service=cinema-checkin-service traceId=none orderId=none logger=e.c.c.messaging.OutboxRelayPublisher outbox.published eventId=evt1 type=TICKET_CHECKED_IN
+2026-12-05T14:09:31.574+08:00 level=WARN service=cinema-checkin-service traceId=none orderId=none logger=e.c.c.messaging.OutboxRelayPublisher outbox.pending eventId=evt1 reason=IllegalStateException
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.244 s -- in edu.cinema.checkin.service.OutboxRelayTest
+[INFO] Running edu.cinema.checkin.service.SearchCompatibilityTest
+2026-12-05T14:09:31.702+08:00 level=WARN service=cinema-checkin-service traceId=none orderId=none logger=e.c.checkin.service.SearchService search.es_unavailable url=http://es/checkin,orders/_search reason=InternalServerError
+2026-12-05T14:09:31.807+08:00 level=WARN service=cinema-checkin-service traceId=none orderId=none logger=e.c.checkin.service.SearchService index.es_unavailable reason=InternalServerError
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.274 s -- in edu.cinema.checkin.service.SearchCompatibilityTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[WARNING] Tests run: 33, Failures: 0, Errors: 0, Skipped: 1
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ checkin-service ---
+[INFO] Building jar: E:\jjq\��ҵ��\�����ܹ�\ӰԺ\smart-cinema-local-run\backend\member5\checkin-service\target\checkin-service-1.0.0.jar
+[INFO] 
+[INFO] --- spring-boot:3.3.5:repackage (repackage) @ checkin-service ---
+[INFO] Replacing main artifact E:\jjq\��ҵ��\�����ܹ�\ӰԺ\smart-cinema-local-run\backend\member5\checkin-service\target\checkin-service-1.0.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to E:\jjq\��ҵ��\�����ܹ�\ӰԺ\smart-cinema-local-run\backend\member5\checkin-service\target\checkin-service-1.0.0.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for member5-parent 1.0.0:
+[INFO] 
+[INFO] member5-parent ..................................... SUCCESS [  0.102 s]
+[INFO] checkin-service .................................... SUCCESS [ 21.903 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  22.295 s
+[INFO] Finished at: 2026-12-05T14:09:33+08:00
+[INFO] ------------------------------------------------------------------------
