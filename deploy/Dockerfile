@@ -21,7 +21,7 @@ RUN mvn -B -ntp -f member5/pom.xml -pl checkin-service -am -DskipTests clean pac
 FROM eclipse-temurin:17-jre-jammy AS runtime
 RUN command -v curl >/dev/null \
     && groupadd --gid 10001 cinema \
-    && useradd --uid 10001 --gid cinema --no-create-home cinema
+    && useradd --uid 10001 --gid cinema --create-home cinema
 WORKDIR /app
 USER 10001:10001
 ENTRYPOINT ["java", "-jar", "/app/service.jar"]
@@ -40,6 +40,10 @@ COPY --from=build-member3 /src/member3/cinema-coordinator/target/cinema-coordina
 
 FROM runtime AS checkin-service
 COPY --from=build-member5 /src/member5/checkin-service/target/checkin-service-1.0.0.jar ./service.jar
+
+FROM runtime AS sentinel-dashboard
+ADD --chmod=0444 https://github.com/alibaba/Sentinel/releases/download/1.8.8/sentinel-dashboard-1.8.8.jar /app/service.jar
+ENTRYPOINT ["sh", "-c", "exec java -Xms64m -Xmx192m -Dserver.port=8858 -Dsentinel.dashboard.auth.username=$SENTINEL_USERNAME -Dsentinel.dashboard.auth.password=$SENTINEL_PASSWORD -jar /app/service.jar"]
 
 FROM node:22-bookworm-slim AS build-frontend
 WORKDIR /src/frontend

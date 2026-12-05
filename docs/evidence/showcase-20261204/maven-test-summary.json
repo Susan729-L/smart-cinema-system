@@ -1,0 +1,40 @@
+{
+  "member2": {
+    "tests": 46,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 3,
+    "passed": 43,
+    "skippedCases": [
+      "edu.cinema.auth.ExternalBusinessTest.actualConcurrentPaymentAndCancellationHaveOneWinner",
+      "edu.cinema.auth.ExternalBusinessTest.actualPaidOrderCannotBeCancelled",
+      "edu.cinema.auth.ExternalBusinessTest.actualOrderIsIdempotentAndProtectedFromOtherUsers"
+    ]
+  },
+  "member3": {
+    "tests": 76,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 76,
+    "skippedCases": []
+  },
+  "member4": {
+    "tests": 31,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 31,
+    "skippedCases": []
+  },
+  "member5": {
+    "tests": 33,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1,
+    "passed": 32,
+    "skippedCases": [
+      "edu.cinema.checkin.service.ExternalBusinessTest.realTicketCanBeCheckedInOnlyOnce"
+    ]
+  }
+}

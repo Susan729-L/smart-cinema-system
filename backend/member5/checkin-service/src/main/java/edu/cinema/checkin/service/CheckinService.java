@@ -40,17 +40,18 @@ public class CheckinService {
     private final OutboxEventRepository outboxEventRepository;
     private final ObjectMapper objectMapper;
     private final CheckinMetrics metrics;
+    private final CheckinEligibilityGuard eligibility;
 
     public CheckinService(TicketRepository ticketRepository,
                           CheckinRecordRepository checkinRecordRepository,
                           OutboxEventRepository outboxEventRepository,
                           ObjectMapper objectMapper,
-                          CheckinMetrics metrics) {
+                          CheckinMetrics metrics, CheckinEligibilityGuard eligibility) {
         this.ticketRepository = ticketRepository;
         this.checkinRecordRepository = checkinRecordRepository;
         this.outboxEventRepository = outboxEventRepository;
         this.objectMapper = objectMapper;
-        this.metrics = metrics;
+        this.metrics = metrics; this.eligibility = eligibility;
     }
 
     @Transactional
@@ -72,6 +73,9 @@ public class CheckinService {
         if (view == null) {
             return CheckinResult.of("INVALID_TICKET", "票券不存在或订单记录缺失", code);
         }
+        if ("REFUNDED".equalsIgnoreCase(String.valueOf(view.getOrderStatus()))) {
+            return CheckinResult.of("TICKET_VOIDED", "订单已退款，原票券已作废", code);
+        }
         if (!"PAID".equalsIgnoreCase(String.valueOf(view.getOrderStatus()))) {
             return CheckinResult.of("ORDER_NOT_PAID", "订单未支付，不能检票", code);
         }
@@ -79,7 +83,9 @@ public class CheckinService {
             return CheckinResult.of("WRONG_SHOWTIME", "票券与当前场次不一致", code);
         }
 
-        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime now = LocalDateTime.now(java.time.ZoneId.of("Asia/Shanghai"));
+        String rejection = eligibility.reject(view.getShowtimeId(),view.getOrderNo(),view.getId(),now);
+        if(rejection != null) return CheckinResult.of(rejection, "票券、场次或检票时间校验未通过", code);
         int updated = ticketRepository.checkIn(view.getId(), now, operatorId);
         if (updated == 0) {
             // 条件更新失败：只允许解释为"已被核销"（资格校验已在上面完成）

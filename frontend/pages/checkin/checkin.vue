@@ -17,6 +17,8 @@
         <form @submit="checkTicket">
           <text class="label">票券码</text>
           <input v-model="ticketCode" class="field" maxlength="200" placeholder="输入票券码" />
+          <text class="label">当前场次（可选）</text><input v-model="showtimeId" class="field" placeholder="输入场次编号以校验场次一致性" maxlength="18"/>
+          <text class="note">开场前30分钟至开场后15分钟可检票，均按北京时间。</text>
           <button class="action" form-type="submit" :loading="busy" :disabled="busy">核销票券</button>
         </form>
       </template>
@@ -34,7 +36,7 @@ import { request } from '../../api/request.js'
 
 export default {
   data() {
-    return { username: '', password: '', ticketCode: '', checker: null, busy: false, error: '', result: null }
+    return { username: '', password: '', ticketCode: '', showtimeId: '', checker: null, busy: false, error: '', result: null }
   },
   computed: {
     resultText() {
@@ -43,7 +45,8 @@ export default {
         ALREADY_CHECKED_IN: '这张票已核销',
         ORDER_NOT_PAID: '订单尚未支付',
         WRONG_SHOWTIME: '票券与场次不匹配',
-        INVALID_TICKET: '票券不存在'
+        INVALID_TICKET: '票券不存在',
+        CHECKIN_TOO_EARLY:'还未到检票时间，请在开场前30分钟内检票', CHECKIN_TOO_LATE:'已超过开场后15分钟的检票时限', TICKET_VOIDED:'票券已作废，请查询订单退款记录', SHOWTIME_NOT_CHECKINABLE:'场次正在取消、已取消或已结束，不能检票', SHOWTIME_NOT_FOUND:'场次不存在'
       }[this.result?.status] || this.result?.message || '检票结果异常，请联系成员5'
     }
   },
@@ -81,10 +84,11 @@ export default {
         this.error = '请输入票券码'
         return
       }
+      if(this.showtimeId.trim() && !/^[1-9][0-9]{0,17}$/.test(this.showtimeId.trim())) {this.error='请输入有效的场次编号';return}
       this.busy = true
       try {
         this.result = await request('/ticket-admin/api/checkin', {
-          method: 'POST', shiro: true, data: { ticketCode: this.ticketCode.trim() }
+          method: 'POST', shiro: true, data: { ticketCode: this.ticketCode.trim(), ...(this.showtimeId.trim() ? { showtimeId: this.showtimeId.trim() } : {}) }
         })
       } catch (error) {
         this.error = error.message

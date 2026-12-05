@@ -96,6 +96,14 @@ MySQL 版：`sql/schema-mysql.sql`（可重复执行）；H2 版：`src/main/res
 - `CANCELLED` 不能再支付或检票。
 - 所有状态迁移使用 `UPDATE ... WHERE status='旧状态'` 并检查受影响行数（P3-07）。
 
+## 并发核销配合（成员5 验收项：同一张票并发核销）
+
+核销由成员5 检票服务完成；订单侧已为其准备完整约束（成员5 schema.sql 同源）：
+- `ticket.ticket_code` 唯一、`(showtime_id, showtime_seat_id)` 唯一 —— 支付时订单侧已保证一单一券；
+- 成员5 核销事务：`UPDATE ticket SET checked_in=1 WHERE id=? AND checked_in=0`（条件更新+受影响行数）
+  + `checkin_record(ticket_id)` 唯一索引 —— 并发核销同一张票只会有一条成功流水；
+- 订单侧不维护 `checked_in`，也不在退款/作废时修改已核销票券（已核销走 MANUAL_REVIEW）。
+
 ## 强一致读主库清单（P3-03）
 
 | 读取 | 路由 | 理由 |

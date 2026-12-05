@@ -6,6 +6,21 @@ on:
 permissions:
   contents: read
 jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run build:h5
   verify:
     runs-on: ubuntu-latest
     steps:
@@ -19,6 +34,8 @@ jobs:
         run: mvn -B -f backend/member2/pom.xml clean install
       - name: Member 3 optional real security compatibility
         run: mvn -B -f backend/member3/pom.xml -Pmember2-compat clean verify
+      - name: Member 4 order and interface regression
+        run: mvn -B -f backend/member4/order-service/pom.xml clean verify
       - name: Member 5 independent Shiro service
         run: mvn -B -f backend/member5/pom.xml clean verify
       - uses: actions/upload-artifact@v4

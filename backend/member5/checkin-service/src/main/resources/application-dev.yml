@@ -26,6 +26,8 @@ management:
 spring.rabbitmq.listener.simple.auto-startup: false
 cinema:
   checkin:
+    # 仅独立H2演示无排期库；集成验收禁止关闭此闸门。
+    shared-schedule-enabled: false
     # 演示环境没有外部 RabbitMQ，关闭 outbox 转发避免无意义的重连日志
     outbox-relay:
       enabled: false

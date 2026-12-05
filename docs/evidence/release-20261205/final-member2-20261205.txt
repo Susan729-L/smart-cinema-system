@@ -1,0 +1,490 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] member2-parent                                                     [pom]
+[INFO] cinema-observability                                               [jar]
+[INFO] cinema-security                                                    [jar]
+[INFO] auth-service                                                       [jar]
+[INFO] 
+[INFO] ---------------------< edu.cinema:member2-parent >----------------------
+[INFO] Building member2-parent 1.2.0                                      [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ member2-parent ---
+[INFO] 
+[INFO] --- install:3.1.3:install (default-install) @ member2-parent ---
+[INFO] Installing E:\jjq\��ҵ��\�����ܹ�\ӰԺ\smart-cinema-local-run\backend\member2\pom.xml to E:\jjq\��ҵ��\_local_tools\m2\edu\cinema\member2-parent\1.2.0\member2-parent-1.2.0.pom
+[INFO] 
+[INFO] ------------------< edu.cinema:cinema-observability >-------------------
+[INFO] Building cinema-observability 1.2.0                                [2/4]
+[INFO]   from cinema-observability\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ cinema-observability ---
+[INFO] Deleting E:\jjq\��ҵ��\�����ܹ�\ӰԺ\smart-cinema-local-run\backend\member2\cinema-observability\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ cinema-observability ---
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ cinema-observability ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 2 source files with javac [debug parameters release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ cinema-observability ---
+[INFO] skip non existing resourceDirectory E:\jjq\��ҵ��\�����ܹ�\ӰԺ\smart-cinema-local-run\backend\member2\cinema-observability\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ cinema-observability ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ cinema-observability ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ cinema-observability ---
+[INFO] Building jar: E:\jjq\��ҵ��\�����ܹ�\ӰԺ\smart-cinema-local-run\backend\member2\cinema-observability\target\cinema-observability-1.2.0.jar
+[INFO] 
+[INFO] --- install:3.1.3:install (default-install) @ cinema-observability ---
+[INFO] Installing E:\jjq\��ҵ��\�����ܹ�\ӰԺ\smart-cinema-local-run\backend\member2\cinema-observability\pom.xml to E:\jjq\��ҵ��\_local_tools\m2\edu\cinema\cinema-observability\1.2.0\cinema-observability-1.2.0.pom
+[INFO] Installing E:\jjq\��ҵ��\�����ܹ�\ӰԺ\smart-cinema-local-run\backend\member2\cinema-observability\target\cinema-observability-1.2.0.jar to E:\jjq\��ҵ��\_local_tools\m2\edu\cinema\cinema-observability\1.2.0\cinema-observability-1.2.0.jar
+[INFO] 
+[INFO] ---------------------< edu.cinema:cinema-security >---------------------
+[INFO] Building cinema-security 1.2.0                                     [3/4]
+[INFO]   from cinema-security\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ cinema-security ---
+[INFO] Deleting E:\jjq\��ҵ��\�����ܹ�\ӰԺ\smart-cinema-local-run\backend\member2\cinema-security\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ cinema-security ---
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ cinema-security ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 5 source files with javac [debug parameters release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ cinema-security ---
+[INFO] skip non existing resourceDirectory E:\jjq\��ҵ��\�����ܹ�\ӰԺ\smart-cinema-local-run\backend\member2\cinema-security\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ cinema-security ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ cinema-security ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ cinema-security ---
+[INFO] Building jar: E:\jjq\��ҵ��\�����ܹ�\ӰԺ\smart-cinema-local-run\backend\member2\cinema-security\target\cinema-security-1.2.0.jar
+[INFO] 
+[INFO] --- install:3.1.3:install (default-install) @ cinema-security ---
+[INFO] Installing E:\jjq\��ҵ��\�����ܹ�\ӰԺ\smart-cinema-local-run\backend\member2\cinema-security\pom.xml to E:\jjq\��ҵ��\_local_tools\m2\edu\cinema\cinema-security\1.2.0\cinema-security-1.2.0.pom
+[INFO] Installing E:\jjq\��ҵ��\�����ܹ�\ӰԺ\smart-cinema-local-run\backend\member2\cinema-security\target\cinema-security-1.2.0.jar to E:\jjq\��ҵ��\_local_tools\m2\edu\cinema\cinema-security\1.2.0\cinema-security-1.2.0.jar
+[INFO] 
+[INFO] ----------------------< edu.cinema:auth-service >-----------------------
+[INFO] Building auth-service 1.2.0                                        [4/4]
+[INFO]   from auth-service\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ auth-service ---
+[INFO] Deleting E:\jjq\��ҵ��\�����ܹ�\ӰԺ\smart-cinema-local-run\backend\member2\auth-service\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ auth-service ---
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ auth-service ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 9 source files with javac [debug parameters release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ auth-service ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ auth-service ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 9 source files with javac [debug parameters release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ auth-service ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running edu.cinema.auth.ExternalBusinessTest
+[WARNING] Tests run: 3, Failures: 0, Errors: 0, Skipped: 3, Time elapsed: 0.017 s -- in edu.cinema.auth.ExternalBusinessTest
+[INFO] Running edu.cinema.auth.FrontendOriginCompatibilityTest
+14:07:54.280 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [edu.cinema.auth.FrontendOriginCompatibilityTest]: FrontendOriginCompatibilityTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+14:07:54.582 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration edu.cinema.auth.AuthApplication for test class edu.cinema.auth.FrontendOriginCompatibilityTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-05T14:07:55.441+08:00 level=INFO service=cinema-auth-service traceId=none orderId=none logger=o.h.validator.internal.util.Version HV000001: Hibernate Validator 8.0.1.Final
+2026-12-05T14:07:55.539+08:00 level=INFO service=cinema-auth-service traceId=none orderId=none logger=e.c.a.FrontendOriginCompatibilityTest Starting FrontendOriginCompatibilityTest using Java 17.0.20.1 with PID 9596 (started by Administrator in <SOURCE_ROOT>\backend\member2\auth-service)
+2026-12-05T14:07:55.539+08:00 level=INFO service=cinema-auth-service traceId=none orderId=none logger=e.c.a.FrontendOriginCompatibilityTest The following 1 profile is active: "test"
+2026-12-05T14:07:57.802+08:00 level=INFO service=cinema-auth-service traceId=none orderId=none logger=com.zaxxer.hikari.HikariDataSource HikariPool-1 - Starting...
+2026-12-05T14:07:58.083+08:00 level=INFO service=cinema-auth-service traceId=none orderId=none logger=com.zaxxer.hikari.pool.HikariPool HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:cinema_test user=SA
+2026-12-05T14:07:58.085+08:00 level=INFO service=cinema-auth-service traceId=none orderId=none logger=com.zaxxer.hikari.HikariDataSource HikariPool-1 - Start completed.
+2026-12-05T14:07:59.457+08:00 level=INFO service=cinema-auth-service traceId=none orderId=none logger=o.s.b.a.e.web.EndpointLinksResolver Exposing 1 endpoint beneath base path '/actuator'
+2026-12-05T14:07:59.920+08:00 level=INFO service=cinema-auth-service traceId=none orderId=none logger=o.s.b.t.m.w.SpringBootMockServletContext Initializing Spring TestDispatcherServlet ''
+2026-12-05T14:07:59.920+08:00 level=INFO service=cinema-auth-service traceId=none orderId=none logger=o.s.t.w.s.TestDispatcherServlet Initializing Servlet ''
+2026-12-05T14:07:59.921+08:00 level=INFO service=cinema-auth-service traceId=none orderId=none logger=o.s.t.w.s.TestDispatcherServlet Completed initialization in 1 ms
+2026-12-05T14:08:00.013+08:00 level=INFO service=cinema-auth-service traceId=none orderId=none logger=e.c.a.FrontendOriginCompatibilityTest Started FrontendOriginCompatibilityTest in 5.214 seconds (process running for 7.212)
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-05T14:08:01.491+08:00 level=INFO service=cinema-auth-service traceId=71dcedaa-9f74-4da2-88ad-f8f9da5967ae orderId=none logger=e.cinema.observability.TraceFilter http_request method=OPTIONS status=200 durationMs=58
+2026-12-05T14:08:01.607+08:00 level=INFO service=cinema-auth-service traceId=0bd1daa6-cae3-44e4-8445-e1ddfba71b3b orderId=none logger=e.cinema.observability.TraceFilter http_request method=OPTIONS status=200 durationMs=3
+2026-12-05T14:08:01.658+08:00 level=INFO service=cinema-auth-service traceId=1e2dda92-63ac-4eb2-a355-24b45c62d6cb orderId=none logger=e.cinema.observability.TraceFilter http_request method=GET status=401 durationMs=50
+2026-12-05T14:08:01.801+08:00 level=INFO service=cinema-auth-service traceId=b16fa38a-d6ba-4e0f-be04-52b115ef83d2 orderId=none logger=e.cinema.observability.TraceFilter http_request method=OPTIONS status=200 durationMs=1
+2026-12-05T14:08:01.804+08:00 level=INFO service=cinema-auth-service traceId=8e0b503b-5424-4737-9091-ca05da5bcb82 orderId=none logger=e.cinema.observability.TraceFilter http_request method=GET status=401 durationMs=2
+2026-12-05T14:08:01.810+08:00 level=INFO service=cinema-auth-service traceId=c525e2b5-19f0-4453-be5e-705ed860d0ab orderId=none logger=e.cinema.observability.TraceFilter http_request method=OPTIONS status=403 durationMs=1
+2026-12-05T14:08:01.818+08:00 level=INFO service=cinema-auth-service traceId=df887ad1-6d58-45ac-97cc-2a14685c65c4 orderId=none logger=e.cinema.observability.TraceFilter http_request method=OPTIONS status=403 durationMs=1
+2026-12-05T14:08:01.824+08:00 level=INFO service=cinema-auth-service traceId=36666368-9f74-492f-9560-1cac0b6027dd orderId=none logger=e.cinema.observability.TraceFilter http_request method=OPTIONS status=403 durationMs=1
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.932 s -- in edu.cinema.auth.FrontendOriginCompatibilityTest
+[INFO] Running edu.cinema.auth.LoggingTest
+2026-12-05T14:08:01.836+08:00 level=INFO service=cinema-auth-service traceId=test-trace_123 orderId=ORDER-123 logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=0
+2026-12-05T14:08:01.908+08:00 level=INFO service=cinema-auth-service traceId=first-trace orderId=old-order logger=e.cinema.observability.TraceFilter http_request method=GET status=200 durationMs=0
+2026-12-05T14:08:01.908+08:00 level=INFO service=cinema-auth-service traceId=a793828c-53c4-45de-932c-ac3670ba510e orderId=none logger=e.cinema.observability.TraceFilter http_request method=GET status=200 durationMs=0
+2026-12-05T14:08:01.909+08:00 level=ERROR service=cinema-auth-service traceId=7dc4bb15-2f13-4aac-a224-310af0688922 orderId=none logger=e.cinema.observability.TraceFilter request_failed method=GET exceptionType=java.lang.IllegalStateException
+2026-12-05T14:08:01.909+08:00 level=INFO service=cinema-auth-service traceId=7dc4bb15-2f13-4aac-a224-310af0688922 orderId=none logger=e.cinema.observability.TraceFilter http_request method=GET status=200 durationMs=0
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.086 s -- in edu.cinema.auth.LoggingTest
+[INFO] Running edu.cinema.auth.Member5AccountCompatibilityTest
+2026-12-05T14:08:01.949+08:00 level=INFO service=cinema-auth-service traceId=none orderId=none logger=o.s.t.c.s.AnnotationConfigContextLoaderUtils Could not detect default configuration classes for test class [edu.cinema.auth.Member5AccountCompatibilityTest]: Member5AccountCompatibilityTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-05T14:08:01.951+08:00 level=INFO service=cinema-auth-service traceId=none orderId=none logger=o.s.b.t.c.SpringBootTestContextBootstrapper Found @SpringBootConfiguration edu.cinema.auth.AuthApplication for test class edu.cinema.auth.Member5AccountCompatibilityTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-05T14:08:01.972+08:00 level=INFO service=cinema-auth-service traceId=none orderId=none logger=e.c.a.Member5AccountCompatibilityTest Starting Member5AccountCompatibilityTest using Java 17.0.20.1 with PID 9596 (started by Administrator in <SOURCE_ROOT>\backend\member2\auth-service)
+2026-12-05T14:08:01.972+08:00 level=INFO service=cinema-auth-service traceId=none orderId=none logger=e.c.a.Member5AccountCompatibilityTest The following 1 profile is active: "test"
+2026-12-05T14:08:02.267+08:00 level=INFO service=cinema-auth-service traceId=none orderId=none logger=com.zaxxer.hikari.HikariDataSource HikariPool-2 - Starting...
+2026-12-05T14:08:02.268+08:00 level=INFO service=cinema-auth-service traceId=none orderId=none logger=com.zaxxer.hikari.pool.HikariPool HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:cinema_test user=SA
+2026-12-05T14:08:02.268+08:00 level=INFO service=cinema-auth-service traceId=none orderId=none logger=com.zaxxer.hikari.HikariDataSource HikariPool-2 - Start completed.
+2026-12-05T14:08:02.479+08:00 level=INFO service=cinema-auth-service traceId=none orderId=none logger=o.s.b.a.e.web.EndpointLinksResolver Exposing 1 endpoint beneath base path '/actuator'
+2026-12-05T14:08:02.556+08:00 level=INFO service=cinema-auth-service traceId=none orderId=none logger=e.c.a.Member5AccountCompatibilityTest Started Member5AccountCompatibilityTest in 0.604 seconds (process running for 9.755)
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.537 s -- in edu.cinema.auth.Member5AccountCompatibilityTest
+[INFO] Running edu.cinema.auth.NonWebSecurityAutoConfigurationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.020 s -- in edu.cinema.auth.NonWebSecurityAutoConfigurationTest
+[INFO] Running edu.cinema.auth.SecurityIntegrationTest
+2026-12-05T14:08:05.508+08:00 level=INFO service=cinema-auth-service traceId=none orderId=none logger=o.s.t.c.s.AnnotationConfigContextLoaderUtils Could not detect default configuration classes for test class [edu.cinema.auth.SecurityIntegrationTest]: SecurityIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-05T14:08:05.511+08:00 level=INFO service=cinema-auth-service traceId=none orderId=none logger=o.s.b.t.c.SpringBootTestContextBootstrapper Found @SpringBootConfiguration edu.cinema.auth.AuthApplication for test class edu.cinema.auth.SecurityIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-05T14:08:05.533+08:00 level=INFO service=cinema-auth-service traceId=none orderId=none logger=e.c.auth.SecurityIntegrationTest Starting SecurityIntegrationTest using Java 17.0.20.1 with PID 9596 (started by Administrator in <SOURCE_ROOT>\backend\member2\auth-service)
+2026-12-05T14:08:05.533+08:00 level=INFO service=cinema-auth-service traceId=none orderId=none logger=e.c.auth.SecurityIntegrationTest The following 1 profile is active: "test"
+2026-12-05T14:08:05.785+08:00 level=INFO service=cinema-auth-service traceId=none orderId=none logger=com.zaxxer.hikari.HikariDataSource HikariPool-3 - Starting...
+2026-12-05T14:08:05.786+08:00 level=INFO service=cinema-auth-service traceId=none orderId=none logger=com.zaxxer.hikari.pool.HikariPool HikariPool-3 - Added connection conn20: url=jdbc:h2:mem:cinema_test user=SA
+2026-12-05T14:08:05.786+08:00 level=INFO service=cinema-auth-service traceId=none orderId=none logger=com.zaxxer.hikari.HikariDataSource HikariPool-3 - Start completed.
+2026-12-05T14:08:05.987+08:00 level=INFO service=cinema-auth-service traceId=none orderId=none logger=o.s.b.a.e.web.EndpointLinksResolver Exposing 1 endpoint beneath base path '/actuator'
+2026-12-05T14:08:06.054+08:00 level=INFO service=cinema-auth-service traceId=none orderId=none logger=o.s.b.t.m.w.SpringBootMockServletContext Initializing Spring TestDispatcherServlet ''
+2026-12-05T14:08:06.054+08:00 level=INFO service=cinema-auth-service traceId=none orderId=none logger=o.s.t.w.s.TestDispatcherServlet Initializing Servlet ''
+2026-12-05T14:08:06.054+08:00 level=INFO service=cinema-auth-service traceId=none orderId=none logger=o.s.t.w.s.TestDispatcherServlet Completed initialization in 0 ms
+2026-12-05T14:08:06.067+08:00 level=INFO service=cinema-auth-service traceId=none orderId=none logger=e.c.auth.SecurityIntegrationTest Started SecurityIntegrationTest in 0.552 seconds (process running for 13.267)
+2026-12-05T14:08:06.978+08:00 level=INFO service=cinema-auth-service traceId=ad191777-d314-4356-90d6-2af72eef922f orderId=none logger=edu.cinema.auth.AuthController login_success userId=6 role=USER
+2026-12-05T14:08:07.004+08:00 level=INFO service=cinema-auth-service traceId=ad191777-d314-4356-90d6-2af72eef922f orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=664
+2026-12-05T14:08:07.299+08:00 level=INFO service=cinema-auth-service traceId=9e53fbee-56ac-4055-8d86-96e69da0b204 orderId=none logger=edu.cinema.auth.AuthController login_success userId=7 role=USER
+2026-12-05T14:08:07.299+08:00 level=INFO service=cinema-auth-service traceId=9e53fbee-56ac-4055-8d86-96e69da0b204 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=289
+2026-12-05T14:08:07.615+08:00 level=INFO service=cinema-auth-service traceId=0cc07c67-5223-4fe5-a34c-bd3b92f9cba2 orderId=none logger=edu.cinema.auth.AuthController login_success userId=8 role=ADMIN
+2026-12-05T14:08:07.617+08:00 level=INFO service=cinema-auth-service traceId=0cc07c67-5223-4fe5-a34c-bd3b92f9cba2 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=316
+2026-12-05T14:08:07.888+08:00 level=INFO service=cinema-auth-service traceId=7e1cbd7c-e160-4557-895d-511d69d56e59 orderId=none logger=edu.cinema.auth.AuthController login_success userId=9 role=CHECKER
+2026-12-05T14:08:07.889+08:00 level=INFO service=cinema-auth-service traceId=7e1cbd7c-e160-4557-895d-511d69d56e59 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=271
+2026-12-05T14:08:07.903+08:00 level=INFO service=cinema-auth-service traceId=cf4bd207-88a8-4c7c-a9fa-f505946d8491 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=400 durationMs=12
+2026-12-05T14:08:07.907+08:00 level=INFO service=cinema-auth-service traceId=cd820226-3324-44b5-af62-c90480bd07ed orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=3
+2026-12-05T14:08:08.457+08:00 level=INFO service=cinema-auth-service traceId=86663319-2668-4038-b5a4-2c27584a3f5a orderId=none logger=edu.cinema.auth.AuthController login_success userId=10 role=USER
+2026-12-05T14:08:08.458+08:00 level=INFO service=cinema-auth-service traceId=86663319-2668-4038-b5a4-2c27584a3f5a orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=289
+2026-12-05T14:08:08.757+08:00 level=INFO service=cinema-auth-service traceId=6f2a3c7e-a128-43a0-b1cf-ab75882f5486 orderId=none logger=edu.cinema.auth.AuthController login_success userId=11 role=USER
+2026-12-05T14:08:08.759+08:00 level=INFO service=cinema-auth-service traceId=6f2a3c7e-a128-43a0-b1cf-ab75882f5486 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=299
+2026-12-05T14:08:09.032+08:00 level=INFO service=cinema-auth-service traceId=e4652ed6-275d-493e-8362-9bff90f80c8c orderId=none logger=edu.cinema.auth.AuthController login_success userId=12 role=ADMIN
+2026-12-05T14:08:09.034+08:00 level=INFO service=cinema-auth-service traceId=e4652ed6-275d-493e-8362-9bff90f80c8c orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=275
+2026-12-05T14:08:09.313+08:00 level=INFO service=cinema-auth-service traceId=0e5c226a-9794-49b0-9fff-e07795ee088d orderId=none logger=edu.cinema.auth.AuthController login_success userId=13 role=CHECKER
+2026-12-05T14:08:09.315+08:00 level=INFO service=cinema-auth-service traceId=0e5c226a-9794-49b0-9fff-e07795ee088d orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=279
+2026-12-05T14:08:09.316+08:00 level=INFO service=cinema-auth-service traceId=f20c11cb-04d4-4363-9d30-f87f3151070a orderId=none logger=e.cinema.observability.TraceFilter http_request method=OPTIONS status=200 durationMs=1
+2026-12-05T14:08:09.909+08:00 level=INFO service=cinema-auth-service traceId=8d152ce3-64f3-4101-a7d9-d685ad7bfac9 orderId=none logger=edu.cinema.auth.AuthController login_success userId=14 role=USER
+2026-12-05T14:08:09.910+08:00 level=INFO service=cinema-auth-service traceId=8d152ce3-64f3-4101-a7d9-d685ad7bfac9 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=288
+2026-12-05T14:08:10.197+08:00 level=INFO service=cinema-auth-service traceId=1d04528f-02b3-4af4-92ef-e4b243c7f876 orderId=none logger=edu.cinema.auth.AuthController login_success userId=15 role=USER
+2026-12-05T14:08:10.198+08:00 level=INFO service=cinema-auth-service traceId=1d04528f-02b3-4af4-92ef-e4b243c7f876 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=287
+2026-12-05T14:08:10.480+08:00 level=INFO service=cinema-auth-service traceId=d53436a8-2831-498b-aa54-53a7668bf5c0 orderId=none logger=edu.cinema.auth.AuthController login_success userId=16 role=ADMIN
+2026-12-05T14:08:10.482+08:00 level=INFO service=cinema-auth-service traceId=d53436a8-2831-498b-aa54-53a7668bf5c0 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=283
+2026-12-05T14:08:10.776+08:00 level=INFO service=cinema-auth-service traceId=4286862b-b081-4a4e-87f6-b70dd75b0dd1 orderId=none logger=edu.cinema.auth.AuthController login_success userId=17 role=CHECKER
+2026-12-05T14:08:10.776+08:00 level=INFO service=cinema-auth-service traceId=4286862b-b081-4a4e-87f6-b70dd75b0dd1 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=294
+2026-12-05T14:08:10.781+08:00 level=INFO service=cinema-auth-service traceId=198bd0d1-6899-4222-9f98-1b4a973e7719 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=401 durationMs=3
+2026-12-05T14:08:11.358+08:00 level=INFO service=cinema-auth-service traceId=59f93100-ee01-4ce1-a651-182191c092c4 orderId=none logger=edu.cinema.auth.AuthController login_success userId=18 role=USER
+2026-12-05T14:08:11.359+08:00 level=INFO service=cinema-auth-service traceId=59f93100-ee01-4ce1-a651-182191c092c4 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=291
+2026-12-05T14:08:11.653+08:00 level=INFO service=cinema-auth-service traceId=f9d57885-8c42-4886-8f1f-8fda1ead56d2 orderId=none logger=edu.cinema.auth.AuthController login_success userId=19 role=USER
+2026-12-05T14:08:11.654+08:00 level=INFO service=cinema-auth-service traceId=f9d57885-8c42-4886-8f1f-8fda1ead56d2 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=294
+2026-12-05T14:08:11.992+08:00 level=INFO service=cinema-auth-service traceId=2e3b867d-9741-45f6-90fe-725c0bb5ff67 orderId=none logger=edu.cinema.auth.AuthController login_success userId=20 role=ADMIN
+2026-12-05T14:08:11.992+08:00 level=INFO service=cinema-auth-service traceId=2e3b867d-9741-45f6-90fe-725c0bb5ff67 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=338
+2026-12-05T14:08:12.300+08:00 level=INFO service=cinema-auth-service traceId=2ae4e7d3-4607-4c91-8d5d-f5b233cc2064 orderId=none logger=edu.cinema.auth.AuthController login_success userId=21 role=CHECKER
+2026-12-05T14:08:12.301+08:00 level=INFO service=cinema-auth-service traceId=2ae4e7d3-4607-4c91-8d5d-f5b233cc2064 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=308
+2026-12-05T14:08:12.306+08:00 level=INFO service=cinema-auth-service traceId=9d7d4e9f-55c3-4468-bb7f-ec38b41a0423 orderId=none logger=e.cinema.observability.TraceFilter http_request method=GET status=200 durationMs=3
+2026-12-05T14:08:12.309+08:00 level=INFO service=cinema-auth-service traceId=6799147f-98ae-45a8-99c9-5c402523f0d2 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=403 durationMs=2
+2026-12-05T14:08:12.311+08:00 level=INFO service=cinema-auth-service traceId=02c5714b-0a68-4c82-bf25-96a3df8ece66 orderId=none logger=e.cinema.observability.TraceFilter http_request method=GET status=200 durationMs=1
+2026-12-05T14:08:12.313+08:00 level=INFO service=cinema-auth-service traceId=ec35da92-3e40-4748-9bc1-627a3f887579 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=403 durationMs=2
+2026-12-05T14:08:12.316+08:00 level=INFO service=cinema-auth-service traceId=cd0d7bc5-8441-438e-a96c-4b81af17550b orderId=none logger=e.cinema.observability.TraceFilter http_request method=GET status=200 durationMs=1
+2026-12-05T14:08:12.318+08:00 level=INFO service=cinema-auth-service traceId=d0c11c32-2552-4998-8169-4f2ceb61451c orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=403 durationMs=1
+2026-12-05T14:08:12.321+08:00 level=INFO service=cinema-auth-service traceId=99f93056-4e3b-40c7-81ab-4629b7522c9d orderId=none logger=e.cinema.observability.TraceFilter http_request method=GET status=200 durationMs=1
+2026-12-05T14:08:12.322+08:00 level=INFO service=cinema-auth-service traceId=92cacd81-5548-4413-bd06-e0e46ec7aaaa orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=403 durationMs=1
+2026-12-05T14:08:12.915+08:00 level=INFO service=cinema-auth-service traceId=00bb97c5-3d39-4219-8717-8b6745f03f60 orderId=none logger=edu.cinema.auth.AuthController login_success userId=22 role=USER
+2026-12-05T14:08:12.917+08:00 level=INFO service=cinema-auth-service traceId=00bb97c5-3d39-4219-8717-8b6745f03f60 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=319
+2026-12-05T14:08:13.207+08:00 level=INFO service=cinema-auth-service traceId=207fbbc7-9d4d-4427-a77e-1891dc688050 orderId=none logger=edu.cinema.auth.AuthController login_success userId=23 role=USER
+2026-12-05T14:08:13.209+08:00 level=INFO service=cinema-auth-service traceId=207fbbc7-9d4d-4427-a77e-1891dc688050 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=291
+2026-12-05T14:08:13.526+08:00 level=INFO service=cinema-auth-service traceId=4696f037-5ca6-4945-ac39-805bb83b1c6f orderId=none logger=edu.cinema.auth.AuthController login_success userId=24 role=ADMIN
+2026-12-05T14:08:13.526+08:00 level=INFO service=cinema-auth-service traceId=4696f037-5ca6-4945-ac39-805bb83b1c6f orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=315
+2026-12-05T14:08:13.818+08:00 level=INFO service=cinema-auth-service traceId=c9d0f36c-d221-4cf1-a396-d52121fbecf7 orderId=none logger=edu.cinema.auth.AuthController login_success userId=25 role=CHECKER
+2026-12-05T14:08:13.819+08:00 level=INFO service=cinema-auth-service traceId=c9d0f36c-d221-4cf1-a396-d52121fbecf7 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=291
+2026-12-05T14:08:13.824+08:00 level=INFO service=cinema-auth-service traceId=0e2bb7ec-cb8c-454a-a47b-95470bc02817 orderId=none logger=e.cinema.observability.TraceFilter http_request method=GET status=200 durationMs=3
+2026-12-05T14:08:13.827+08:00 level=INFO service=cinema-auth-service traceId=f117d103-a30c-460f-a478-f12321ea6b68 orderId=none logger=e.cinema.observability.TraceFilter http_request method=GET status=200 durationMs=2
+2026-12-05T14:08:13.832+08:00 level=INFO service=cinema-auth-service traceId=88858a1e-08f3-41e3-9313-a354e983e714 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=403 durationMs=3
+2026-12-05T14:08:14.395+08:00 level=INFO service=cinema-auth-service traceId=2347e89a-c9a0-4ae5-9458-48f41601021e orderId=none logger=edu.cinema.auth.AuthController login_success userId=26 role=USER
+2026-12-05T14:08:14.396+08:00 level=INFO service=cinema-auth-service traceId=2347e89a-c9a0-4ae5-9458-48f41601021e orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=269
+2026-12-05T14:08:14.668+08:00 level=INFO service=cinema-auth-service traceId=51482cfe-632b-481f-8bad-317d8eac5eb3 orderId=none logger=edu.cinema.auth.AuthController login_success userId=27 role=USER
+2026-12-05T14:08:14.668+08:00 level=INFO service=cinema-auth-service traceId=51482cfe-632b-481f-8bad-317d8eac5eb3 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=271
+2026-12-05T14:08:14.939+08:00 level=INFO service=cinema-auth-service traceId=34af5593-7cb5-4c91-bdc7-df910289819a orderId=none logger=edu.cinema.auth.AuthController login_success userId=28 role=ADMIN
+2026-12-05T14:08:14.941+08:00 level=INFO service=cinema-auth-service traceId=34af5593-7cb5-4c91-bdc7-df910289819a orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=271
+2026-12-05T14:08:15.240+08:00 level=INFO service=cinema-auth-service traceId=084da176-13d8-422d-af50-2da5694383f8 orderId=none logger=edu.cinema.auth.AuthController login_success userId=29 role=CHECKER
+2026-12-05T14:08:15.240+08:00 level=INFO service=cinema-auth-service traceId=084da176-13d8-422d-af50-2da5694383f8 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=299
+2026-12-05T14:08:15.285+08:00 level=INFO service=cinema-auth-service traceId=ea0f1815-5d98-4686-8827-3b94be1edde9 orderId=none logger=e.cinema.observability.TraceFilter http_request method=GET status=200 durationMs=42
+2026-12-05T14:08:15.288+08:00 level=INFO service=cinema-auth-service traceId=bdbf170e-6ab1-4dd7-aa00-e26ea6187d18 orderId=none logger=e.cinema.observability.TraceFilter http_request method=GET status=403 durationMs=1
+2026-12-05T14:08:15.289+08:00 level=INFO service=cinema-auth-service traceId=5b767112-f557-4e42-984b-14ccb6423659 orderId=none logger=e.cinema.observability.TraceFilter http_request method=GET status=403 durationMs=1
+2026-12-05T14:08:15.952+08:00 level=INFO service=cinema-auth-service traceId=0fc42544-5e94-4e90-9c44-71b92ed6b6e0 orderId=none logger=edu.cinema.auth.AuthController login_success userId=30 role=USER
+2026-12-05T14:08:15.954+08:00 level=INFO service=cinema-auth-service traceId=0fc42544-5e94-4e90-9c44-71b92ed6b6e0 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=344
+2026-12-05T14:08:16.251+08:00 level=INFO service=cinema-auth-service traceId=954e3f9e-87c6-4f2d-9669-cbeb27b85dba orderId=none logger=edu.cinema.auth.AuthController login_success userId=31 role=USER
+2026-12-05T14:08:16.253+08:00 level=INFO service=cinema-auth-service traceId=954e3f9e-87c6-4f2d-9669-cbeb27b85dba orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=298
+2026-12-05T14:08:16.541+08:00 level=INFO service=cinema-auth-service traceId=b149d3e9-ad6f-4bb7-abf3-669a851755b3 orderId=none logger=edu.cinema.auth.AuthController login_success userId=32 role=ADMIN
+2026-12-05T14:08:16.542+08:00 level=INFO service=cinema-auth-service traceId=b149d3e9-ad6f-4bb7-abf3-669a851755b3 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=289
+2026-12-05T14:08:16.863+08:00 level=INFO service=cinema-auth-service traceId=19227d0e-ea30-468d-bf2f-da5bdbc2bd3f orderId=none logger=edu.cinema.auth.AuthController login_success userId=33 role=CHECKER
+2026-12-05T14:08:16.865+08:00 level=INFO service=cinema-auth-service traceId=19227d0e-ea30-468d-bf2f-da5bdbc2bd3f orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=321
+2026-12-05T14:08:16.868+08:00 level=INFO service=cinema-auth-service traceId=89acff9d-11ee-49d1-b73f-aed739cc5d40 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=2
+2026-12-05T14:08:16.870+08:00 level=INFO service=cinema-auth-service traceId=6000a897-a765-4227-b5db-847ee3cd59c2 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=409 durationMs=1
+2026-12-05T14:08:16.873+08:00 level=INFO service=cinema-auth-service traceId=44b7bb84-4d83-4c13-8e0e-6ea2574b9752 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=409 durationMs=1
+2026-12-05T14:08:16.874+08:00 level=INFO service=cinema-auth-service traceId=00831408-5a45-4d6c-bb3a-692bde96b7f5 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=1
+2026-12-05T14:08:16.876+08:00 level=INFO service=cinema-auth-service traceId=2e01a262-6f1b-4383-a943-495d5a7b1116 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=409 durationMs=1
+2026-12-05T14:08:17.510+08:00 level=INFO service=cinema-auth-service traceId=7fe33677-3fa1-4a98-a656-82e5dc62e412 orderId=none logger=edu.cinema.auth.AuthController login_success userId=34 role=USER
+2026-12-05T14:08:17.510+08:00 level=INFO service=cinema-auth-service traceId=7fe33677-3fa1-4a98-a656-82e5dc62e412 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=340
+2026-12-05T14:08:17.783+08:00 level=INFO service=cinema-auth-service traceId=24ea0439-cffc-4b76-aabb-eea071e52d48 orderId=none logger=edu.cinema.auth.AuthController login_success userId=35 role=USER
+2026-12-05T14:08:17.785+08:00 level=INFO service=cinema-auth-service traceId=24ea0439-cffc-4b76-aabb-eea071e52d48 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=273
+2026-12-05T14:08:18.050+08:00 level=INFO service=cinema-auth-service traceId=ffed1f9f-1f11-452f-ab5a-1b70ef589f81 orderId=none logger=edu.cinema.auth.AuthController login_success userId=36 role=ADMIN
+2026-12-05T14:08:18.052+08:00 level=INFO service=cinema-auth-service traceId=ffed1f9f-1f11-452f-ab5a-1b70ef589f81 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=265
+2026-12-05T14:08:18.321+08:00 level=INFO service=cinema-auth-service traceId=d895d13e-327b-405c-ae82-7b027ca78e0f orderId=none logger=edu.cinema.auth.AuthController login_success userId=37 role=CHECKER
+2026-12-05T14:08:18.321+08:00 level=INFO service=cinema-auth-service traceId=d895d13e-327b-405c-ae82-7b027ca78e0f orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=269
+2026-12-05T14:08:18.327+08:00 level=INFO service=cinema-auth-service traceId=0f5448ca-48e5-4f2c-965a-378485cde9d3 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=2
+2026-12-05T14:08:18.327+08:00 level=INFO service=cinema-auth-service traceId=16514a9d-7bf0-430d-a334-673f75021d28 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=409 durationMs=2
+2026-12-05T14:08:18.917+08:00 level=INFO service=cinema-auth-service traceId=f502395e-2b28-4a49-932f-c4d44c5115ab orderId=none logger=edu.cinema.auth.AuthController login_success userId=38 role=USER
+2026-12-05T14:08:18.918+08:00 level=INFO service=cinema-auth-service traceId=f502395e-2b28-4a49-932f-c4d44c5115ab orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=301
+2026-12-05T14:08:19.218+08:00 level=INFO service=cinema-auth-service traceId=4d1a2e0a-8fce-452d-8aa3-350f738edf02 orderId=none logger=edu.cinema.auth.AuthController login_success userId=39 role=USER
+2026-12-05T14:08:19.221+08:00 level=INFO service=cinema-auth-service traceId=4d1a2e0a-8fce-452d-8aa3-350f738edf02 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=301
+2026-12-05T14:08:19.526+08:00 level=INFO service=cinema-auth-service traceId=c88213cc-e647-43b5-824c-987c2f9b1fe5 orderId=none logger=edu.cinema.auth.AuthController login_success userId=40 role=ADMIN
+2026-12-05T14:08:19.528+08:00 level=INFO service=cinema-auth-service traceId=c88213cc-e647-43b5-824c-987c2f9b1fe5 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=307
+2026-12-05T14:08:19.850+08:00 level=INFO service=cinema-auth-service traceId=e8d16449-e49f-44a7-bc82-0c55cdc97dfb orderId=none logger=edu.cinema.auth.AuthController login_success userId=41 role=CHECKER
+2026-12-05T14:08:19.851+08:00 level=INFO service=cinema-auth-service traceId=e8d16449-e49f-44a7-bc82-0c55cdc97dfb orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=321
+2026-12-05T14:08:19.869+08:00 level=INFO service=cinema-auth-service traceId=ceac89ef-dda6-4252-8ac2-5fe942a9d57a orderId=none logger=e.cinema.observability.TraceFilter http_request method=GET status=200 durationMs=17
+2026-12-05T14:08:20.434+08:00 level=INFO service=cinema-auth-service traceId=e802a923-d74b-4b8b-8ada-549e6f87a818 orderId=none logger=edu.cinema.auth.AuthController login_success userId=42 role=USER
+2026-12-05T14:08:20.436+08:00 level=INFO service=cinema-auth-service traceId=e802a923-d74b-4b8b-8ada-549e6f87a818 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=294
+2026-12-05T14:08:20.744+08:00 level=INFO service=cinema-auth-service traceId=f7f30c78-b876-4b53-bc2b-5eb637e1485c orderId=none logger=edu.cinema.auth.AuthController login_success userId=43 role=USER
+2026-12-05T14:08:20.745+08:00 level=INFO service=cinema-auth-service traceId=f7f30c78-b876-4b53-bc2b-5eb637e1485c orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=308
+2026-12-05T14:08:21.015+08:00 level=INFO service=cinema-auth-service traceId=4113173f-4669-4878-bf79-464552c6bea3 orderId=none logger=edu.cinema.auth.AuthController login_success userId=44 role=ADMIN
+2026-12-05T14:08:21.015+08:00 level=INFO service=cinema-auth-service traceId=4113173f-4669-4878-bf79-464552c6bea3 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=270
+2026-12-05T14:08:21.342+08:00 level=INFO service=cinema-auth-service traceId=fbf414c0-19e1-4795-be1c-32849b3c77b3 orderId=none logger=edu.cinema.auth.AuthController login_success userId=45 role=CHECKER
+2026-12-05T14:08:21.344+08:00 level=INFO service=cinema-auth-service traceId=fbf414c0-19e1-4795-be1c-32849b3c77b3 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=327
+2026-12-05T14:08:21.350+08:00 level=INFO service=cinema-auth-service traceId=7bb4c008-6fcb-4deb-9996-3202b3625fbf orderId=none logger=e.cinema.observability.TraceFilter http_request method=GET status=401 durationMs=4
+2026-12-05T14:08:21.954+08:00 level=INFO service=cinema-auth-service traceId=e235b78e-b9a3-47f9-9236-c008253649c3 orderId=none logger=edu.cinema.auth.AuthController login_success userId=46 role=USER
+2026-12-05T14:08:21.956+08:00 level=INFO service=cinema-auth-service traceId=e235b78e-b9a3-47f9-9236-c008253649c3 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=314
+2026-12-05T14:08:22.275+08:00 level=INFO service=cinema-auth-service traceId=79a7c30d-dd7e-4b7b-ae79-9c2618c5490f orderId=none logger=edu.cinema.auth.AuthController login_success userId=47 role=USER
+2026-12-05T14:08:22.277+08:00 level=INFO service=cinema-auth-service traceId=79a7c30d-dd7e-4b7b-ae79-9c2618c5490f orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=320
+2026-12-05T14:08:22.547+08:00 level=INFO service=cinema-auth-service traceId=b1ebc861-6b82-4d25-a9ea-1ba3f0f6da84 orderId=none logger=edu.cinema.auth.AuthController login_success userId=48 role=ADMIN
+2026-12-05T14:08:22.548+08:00 level=INFO service=cinema-auth-service traceId=b1ebc861-6b82-4d25-a9ea-1ba3f0f6da84 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=269
+2026-12-05T14:08:22.832+08:00 level=INFO service=cinema-auth-service traceId=5ea839c4-c0ab-4bb1-9ba4-44c6f9d35e9d orderId=none logger=edu.cinema.auth.AuthController login_success userId=49 role=CHECKER
+2026-12-05T14:08:22.834+08:00 level=INFO service=cinema-auth-service traceId=5ea839c4-c0ab-4bb1-9ba4-44c6f9d35e9d orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=284
+2026-12-05T14:08:22.835+08:00 level=INFO service=cinema-auth-service traceId=3838887f-0d3e-41b3-85da-4c2f0b5a42d9 orderId=none logger=e.cinema.observability.TraceFilter http_request method=GET status=401 durationMs=1
+2026-12-05T14:08:23.393+08:00 level=INFO service=cinema-auth-service traceId=12207049-a936-4e5d-a509-12f983b15c39 orderId=none logger=edu.cinema.auth.AuthController login_success userId=50 role=USER
+2026-12-05T14:08:23.394+08:00 level=INFO service=cinema-auth-service traceId=12207049-a936-4e5d-a509-12f983b15c39 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=274
+2026-12-05T14:08:23.718+08:00 level=INFO service=cinema-auth-service traceId=af7fb3e3-e2ba-4109-885f-36cf55d57ea9 orderId=none logger=edu.cinema.auth.AuthController login_success userId=51 role=USER
+2026-12-05T14:08:23.718+08:00 level=INFO service=cinema-auth-service traceId=af7fb3e3-e2ba-4109-885f-36cf55d57ea9 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=324
+2026-12-05T14:08:23.983+08:00 level=INFO service=cinema-auth-service traceId=a6f2f47f-f28f-44e6-b883-01680e75d7ef orderId=none logger=edu.cinema.auth.AuthController login_success userId=52 role=ADMIN
+2026-12-05T14:08:23.984+08:00 level=INFO service=cinema-auth-service traceId=a6f2f47f-f28f-44e6-b883-01680e75d7ef orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=265
+2026-12-05T14:08:24.291+08:00 level=INFO service=cinema-auth-service traceId=3ece02b3-6a58-4795-98e9-ef34ec7009fb orderId=none logger=edu.cinema.auth.AuthController login_success userId=53 role=CHECKER
+2026-12-05T14:08:24.291+08:00 level=INFO service=cinema-auth-service traceId=3ece02b3-6a58-4795-98e9-ef34ec7009fb orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=305
+2026-12-05T14:08:24.293+08:00 level=INFO service=cinema-auth-service traceId=3054bb09-3652-45f6-acfa-2784f8927553 orderId=none logger=e.cinema.observability.TraceFilter http_request method=GET status=401 durationMs=1
+2026-12-05T14:08:24.828+08:00 level=INFO service=cinema-auth-service traceId=7cb90491-a0ae-424f-acfb-67a11811d762 orderId=none logger=edu.cinema.auth.AuthController login_success userId=54 role=USER
+2026-12-05T14:08:24.830+08:00 level=INFO service=cinema-auth-service traceId=7cb90491-a0ae-424f-acfb-67a11811d762 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=267
+2026-12-05T14:08:25.130+08:00 level=INFO service=cinema-auth-service traceId=9e3dfb29-249a-48a1-a32e-3607aec39d37 orderId=none logger=edu.cinema.auth.AuthController login_success userId=55 role=USER
+2026-12-05T14:08:25.132+08:00 level=INFO service=cinema-auth-service traceId=9e3dfb29-249a-48a1-a32e-3607aec39d37 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=299
+2026-12-05T14:08:25.449+08:00 level=INFO service=cinema-auth-service traceId=84a76bd6-ef1c-4c7b-a449-ccc639797462 orderId=none logger=edu.cinema.auth.AuthController login_success userId=56 role=ADMIN
+2026-12-05T14:08:25.449+08:00 level=INFO service=cinema-auth-service traceId=84a76bd6-ef1c-4c7b-a449-ccc639797462 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=317
+2026-12-05T14:08:25.752+08:00 level=INFO service=cinema-auth-service traceId=c849dc9d-0595-46db-8e2b-b28add5465ee orderId=none logger=edu.cinema.auth.AuthController login_success userId=57 role=CHECKER
+2026-12-05T14:08:25.753+08:00 level=INFO service=cinema-auth-service traceId=c849dc9d-0595-46db-8e2b-b28add5465ee orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=301
+2026-12-05T14:08:25.755+08:00 level=INFO service=cinema-auth-service traceId=0d56f270-09d0-40b2-aa78-926eeea7e05a orderId=none logger=e.cinema.observability.TraceFilter http_request method=GET status=401 durationMs=1
+2026-12-05T14:08:26.377+08:00 level=INFO service=cinema-auth-service traceId=5fdd7b1c-551a-4c75-9158-43dc1ea6ca2f orderId=none logger=edu.cinema.auth.AuthController login_success userId=58 role=USER
+2026-12-05T14:08:26.377+08:00 level=INFO service=cinema-auth-service traceId=5fdd7b1c-551a-4c75-9158-43dc1ea6ca2f orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=304
+2026-12-05T14:08:26.688+08:00 level=INFO service=cinema-auth-service traceId=704340bc-cb78-4c44-a633-00f25f64cd8a orderId=none logger=edu.cinema.auth.AuthController login_success userId=59 role=USER
+2026-12-05T14:08:26.689+08:00 level=INFO service=cinema-auth-service traceId=704340bc-cb78-4c44-a633-00f25f64cd8a orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=310
+2026-12-05T14:08:26.965+08:00 level=INFO service=cinema-auth-service traceId=bffa5896-86b5-4816-a173-f862317ad28e orderId=none logger=edu.cinema.auth.AuthController login_success userId=60 role=ADMIN
+2026-12-05T14:08:26.965+08:00 level=INFO service=cinema-auth-service traceId=bffa5896-86b5-4816-a173-f862317ad28e orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=276
+2026-12-05T14:08:27.222+08:00 level=INFO service=cinema-auth-service traceId=59109f83-d305-4de8-a80d-f290e523fe55 orderId=none logger=edu.cinema.auth.AuthController login_success userId=61 role=CHECKER
+2026-12-05T14:08:27.224+08:00 level=INFO service=cinema-auth-service traceId=59109f83-d305-4de8-a80d-f290e523fe55 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=257
+2026-12-05T14:08:27.225+08:00 level=INFO service=cinema-auth-service traceId=ff2e3c76-cd31-41cb-a526-0bf3c44a2422 orderId=none logger=e.cinema.observability.TraceFilter http_request method=GET status=401 durationMs=1
+2026-12-05T14:08:27.819+08:00 level=INFO service=cinema-auth-service traceId=173c41bd-42fe-4b78-8d1f-a955cba22e85 orderId=none logger=edu.cinema.auth.AuthController login_success userId=62 role=USER
+2026-12-05T14:08:27.820+08:00 level=INFO service=cinema-auth-service traceId=173c41bd-42fe-4b78-8d1f-a955cba22e85 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=308
+2026-12-05T14:08:28.086+08:00 level=INFO service=cinema-auth-service traceId=f625251c-b3aa-4e2c-9d82-5472f4cb06c5 orderId=none logger=edu.cinema.auth.AuthController login_success userId=63 role=USER
+2026-12-05T14:08:28.088+08:00 level=INFO service=cinema-auth-service traceId=f625251c-b3aa-4e2c-9d82-5472f4cb06c5 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=267
+2026-12-05T14:08:28.387+08:00 level=INFO service=cinema-auth-service traceId=b4f3f8ca-3544-4115-9bf1-e98838f61b3f orderId=none logger=edu.cinema.auth.AuthController login_success userId=64 role=ADMIN
+2026-12-05T14:08:28.389+08:00 level=INFO service=cinema-auth-service traceId=b4f3f8ca-3544-4115-9bf1-e98838f61b3f orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=300
+2026-12-05T14:08:28.697+08:00 level=INFO service=cinema-auth-service traceId=cbb4d8ce-9ad2-45ed-93c5-ade797a93971 orderId=none logger=edu.cinema.auth.AuthController login_success userId=65 role=CHECKER
+2026-12-05T14:08:28.697+08:00 level=INFO service=cinema-auth-service traceId=cbb4d8ce-9ad2-45ed-93c5-ade797a93971 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=308
+2026-12-05T14:08:28.700+08:00 level=WARN service=cinema-auth-service traceId=f9f6c2c5-02a9-4e1c-a5d9-af191e9360ef orderId=none logger=edu.cinema.auth.AuthController login_failed reason=bad_credentials
+2026-12-05T14:08:28.703+08:00 level=INFO service=cinema-auth-service traceId=f9f6c2c5-02a9-4e1c-a5d9-af191e9360ef orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=401 durationMs=3
+2026-12-05T14:08:29.270+08:00 level=INFO service=cinema-auth-service traceId=fedc5038-8f00-4752-9e1f-2432e613d2b5 orderId=none logger=edu.cinema.auth.AuthController login_success userId=66 role=USER
+2026-12-05T14:08:29.270+08:00 level=INFO service=cinema-auth-service traceId=fedc5038-8f00-4752-9e1f-2432e613d2b5 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=263
+2026-12-05T14:08:29.549+08:00 level=INFO service=cinema-auth-service traceId=34ed910f-025f-421b-b820-ddb235f5b268 orderId=none logger=edu.cinema.auth.AuthController login_success userId=67 role=USER
+2026-12-05T14:08:29.550+08:00 level=INFO service=cinema-auth-service traceId=34ed910f-025f-421b-b820-ddb235f5b268 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=278
+2026-12-05T14:08:29.842+08:00 level=INFO service=cinema-auth-service traceId=cfc940a5-75d7-4bd2-a80c-b8be62d083ef orderId=none logger=edu.cinema.auth.AuthController login_success userId=68 role=ADMIN
+2026-12-05T14:08:29.844+08:00 level=INFO service=cinema-auth-service traceId=cfc940a5-75d7-4bd2-a80c-b8be62d083ef orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=293
+2026-12-05T14:08:30.123+08:00 level=INFO service=cinema-auth-service traceId=2f51df42-b05c-4bd4-a20f-d929e4e141e8 orderId=none logger=edu.cinema.auth.AuthController login_success userId=69 role=CHECKER
+2026-12-05T14:08:30.124+08:00 level=INFO service=cinema-auth-service traceId=2f51df42-b05c-4bd4-a20f-d929e4e141e8 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=279
+2026-12-05T14:08:30.129+08:00 level=INFO service=cinema-auth-service traceId=d1191153-983c-40ff-a627-b9f371726b0b orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=400 durationMs=4
+2026-12-05T14:08:30.148+08:00 level=INFO service=cinema-auth-service traceId=e7506e8d-9788-49ed-9585-e7f7be4e4ffc orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=400 durationMs=16
+2026-12-05T14:08:30.149+08:00 level=INFO service=cinema-auth-service traceId=454872c2-628a-4884-9361-f098d4d26de5 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=400 durationMs=1
+2026-12-05T14:08:30.748+08:00 level=INFO service=cinema-auth-service traceId=00eca3ed-145b-4231-a5c3-3fb6b1645aaf orderId=none logger=edu.cinema.auth.AuthController login_success userId=70 role=USER
+2026-12-05T14:08:30.749+08:00 level=INFO service=cinema-auth-service traceId=00eca3ed-145b-4231-a5c3-3fb6b1645aaf orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=298
+2026-12-05T14:08:31.047+08:00 level=INFO service=cinema-auth-service traceId=d6a577df-5222-423d-98a3-f29eedc2857e orderId=none logger=edu.cinema.auth.AuthController login_success userId=71 role=USER
+2026-12-05T14:08:31.048+08:00 level=INFO service=cinema-auth-service traceId=d6a577df-5222-423d-98a3-f29eedc2857e orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=297
+2026-12-05T14:08:31.327+08:00 level=INFO service=cinema-auth-service traceId=89af04f4-162b-4d3d-822e-ecb21c8b27a9 orderId=none logger=edu.cinema.auth.AuthController login_success userId=72 role=ADMIN
+2026-12-05T14:08:31.329+08:00 level=INFO service=cinema-auth-service traceId=89af04f4-162b-4d3d-822e-ecb21c8b27a9 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=280
+2026-12-05T14:08:31.601+08:00 level=INFO service=cinema-auth-service traceId=98dd72d1-fa01-473d-aca6-9c2db1083c23 orderId=none logger=edu.cinema.auth.AuthController login_success userId=73 role=CHECKER
+2026-12-05T14:08:31.602+08:00 level=INFO service=cinema-auth-service traceId=98dd72d1-fa01-473d-aca6-9c2db1083c23 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=273
+2026-12-05T14:08:31.604+08:00 level=INFO service=cinema-auth-service traceId=1983f36e-17ac-4e14-8bbf-a810671c25f6 orderId=none logger=e.cinema.observability.TraceFilter http_request method=GET status=401 durationMs=1
+2026-12-05T14:08:31.608+08:00 level=INFO service=cinema-auth-service traceId=3aadaaa4-610b-46d1-906f-9b3ad9d40024 orderId=none logger=e.cinema.observability.TraceFilter http_request method=GET status=200 durationMs=4
+2026-12-05T14:08:31.611+08:00 level=INFO service=cinema-auth-service traceId=7102e696-2aff-4ffd-9cef-0b3d7d1b3f39 orderId=none logger=e.cinema.observability.TraceFilter http_request method=GET status=200 durationMs=2
+2026-12-05T14:08:31.616+08:00 level=INFO service=cinema-auth-service traceId=3e80c91d-2188-4810-a70c-0a14e12136d3 orderId=none logger=e.cinema.observability.TraceFilter http_request method=GET status=403 durationMs=2
+2026-12-05T14:08:31.617+08:00 level=INFO service=cinema-auth-service traceId=3b92e4c9-7b65-420c-8dd6-36e8c7cc1689 orderId=none logger=e.cinema.observability.TraceFilter http_request method=PUT status=403 durationMs=1
+2026-12-05T14:08:32.264+08:00 level=INFO service=cinema-auth-service traceId=60e59e13-5217-4e8b-9a23-1a6bfed1894c orderId=none logger=edu.cinema.auth.AuthController login_success userId=74 role=USER
+2026-12-05T14:08:32.265+08:00 level=INFO service=cinema-auth-service traceId=60e59e13-5217-4e8b-9a23-1a6bfed1894c orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=294
+2026-12-05T14:08:32.536+08:00 level=INFO service=cinema-auth-service traceId=e398cc10-6d0a-4edd-aa20-106aff14c1c9 orderId=none logger=edu.cinema.auth.AuthController login_success userId=75 role=USER
+2026-12-05T14:08:32.537+08:00 level=INFO service=cinema-auth-service traceId=e398cc10-6d0a-4edd-aa20-106aff14c1c9 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=271
+2026-12-05T14:08:32.819+08:00 level=INFO service=cinema-auth-service traceId=5706834a-003b-4311-85d4-92089772b8ac orderId=none logger=edu.cinema.auth.AuthController login_success userId=76 role=ADMIN
+2026-12-05T14:08:32.820+08:00 level=INFO service=cinema-auth-service traceId=5706834a-003b-4311-85d4-92089772b8ac orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=282
+2026-12-05T14:08:33.102+08:00 level=INFO service=cinema-auth-service traceId=4a407582-8b90-466c-9ac8-a313db84900d orderId=none logger=edu.cinema.auth.AuthController login_success userId=77 role=CHECKER
+2026-12-05T14:08:33.102+08:00 level=INFO service=cinema-auth-service traceId=4a407582-8b90-466c-9ac8-a313db84900d orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=281
+2026-12-05T14:08:33.104+08:00 level=INFO service=cinema-auth-service traceId=5d74d8fd-d018-4741-9492-0b036d5a01ce orderId=none logger=e.cinema.observability.TraceFilter http_request method=GET status=403 durationMs=1
+2026-12-05T14:08:33.105+08:00 level=INFO service=cinema-auth-service traceId=59fc5df8-d0b7-4446-bbe7-e0e38a24b579 orderId=none logger=e.cinema.observability.TraceFilter http_request method=GET status=200 durationMs=1
+2026-12-05T14:08:33.107+08:00 level=INFO service=cinema-auth-service traceId=ece5f4e2-a020-486f-a8e6-56adf914eaa3 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=403 durationMs=0
+2026-12-05T14:08:33.109+08:00 level=INFO service=cinema-auth-service traceId=f6496b4a-1f29-4051-abc0-b33e03e22acf orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=403 durationMs=0
+2026-12-05T14:08:33.110+08:00 level=INFO service=cinema-auth-service traceId=5ecee1d1-4c1d-4967-b425-0d6b1525891e orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=403 durationMs=0
+2026-12-05T14:08:33.112+08:00 level=INFO service=cinema-auth-service traceId=70413747-e0f8-4da3-8772-59b87540c311 orderId=none logger=e.cinema.observability.TraceFilter http_request method=GET status=403 durationMs=1
+2026-12-05T14:08:33.637+08:00 level=INFO service=cinema-auth-service traceId=617a4685-f9dd-4b4b-aee0-4805bc1a2080 orderId=none logger=edu.cinema.auth.AuthController login_success userId=78 role=USER
+2026-12-05T14:08:33.638+08:00 level=INFO service=cinema-auth-service traceId=617a4685-f9dd-4b4b-aee0-4805bc1a2080 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=265
+2026-12-05T14:08:33.924+08:00 level=INFO service=cinema-auth-service traceId=d369a671-3c0a-450f-a732-2e1783334a93 orderId=none logger=edu.cinema.auth.AuthController login_success userId=79 role=USER
+2026-12-05T14:08:33.924+08:00 level=INFO service=cinema-auth-service traceId=d369a671-3c0a-450f-a732-2e1783334a93 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=285
+2026-12-05T14:08:34.190+08:00 level=INFO service=cinema-auth-service traceId=b677c8ca-9065-4dd3-917d-4216bb657660 orderId=none logger=edu.cinema.auth.AuthController login_success userId=80 role=ADMIN
+2026-12-05T14:08:34.190+08:00 level=INFO service=cinema-auth-service traceId=b677c8ca-9065-4dd3-917d-4216bb657660 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=264
+2026-12-05T14:08:34.474+08:00 level=INFO service=cinema-auth-service traceId=95099fc8-4b73-488c-9153-079ba00482b5 orderId=none logger=edu.cinema.auth.AuthController login_success userId=81 role=CHECKER
+2026-12-05T14:08:34.475+08:00 level=INFO service=cinema-auth-service traceId=95099fc8-4b73-488c-9153-079ba00482b5 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=284
+2026-12-05T14:08:34.791+08:00 level=WARN service=cinema-auth-service traceId=2c5966a0-3b0f-486f-a2c4-2f14c2aec0dd orderId=none logger=edu.cinema.auth.AuthController login_failed reason=bad_credentials
+2026-12-05T14:08:34.792+08:00 level=INFO service=cinema-auth-service traceId=2c5966a0-3b0f-486f-a2c4-2f14c2aec0dd orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=401 durationMs=315
+2026-12-05T14:08:35.060+08:00 level=WARN service=cinema-auth-service traceId=858ab580-b179-405f-8874-d4e9584e6fca orderId=none logger=edu.cinema.auth.AuthController login_failed reason=bad_credentials
+2026-12-05T14:08:35.061+08:00 level=INFO service=cinema-auth-service traceId=858ab580-b179-405f-8874-d4e9584e6fca orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=401 durationMs=268
+2026-12-05T14:08:35.606+08:00 level=INFO service=cinema-auth-service traceId=a5c20813-7765-4f51-9815-f311290a6e72 orderId=none logger=edu.cinema.auth.AuthController login_success userId=82 role=USER
+2026-12-05T14:08:35.607+08:00 level=INFO service=cinema-auth-service traceId=a5c20813-7765-4f51-9815-f311290a6e72 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=287
+2026-12-05T14:08:35.894+08:00 level=INFO service=cinema-auth-service traceId=3a670dcb-59fa-4131-8216-cbc876ef3659 orderId=none logger=edu.cinema.auth.AuthController login_success userId=83 role=USER
+2026-12-05T14:08:35.894+08:00 level=INFO service=cinema-auth-service traceId=3a670dcb-59fa-4131-8216-cbc876ef3659 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=285
+2026-12-05T14:08:36.227+08:00 level=INFO service=cinema-auth-service traceId=5d4629bb-c89e-418d-b5ee-3bd60d1a9129 orderId=none logger=edu.cinema.auth.AuthController login_success userId=84 role=ADMIN
+2026-12-05T14:08:36.227+08:00 level=INFO service=cinema-auth-service traceId=5d4629bb-c89e-418d-b5ee-3bd60d1a9129 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=331
+2026-12-05T14:08:36.549+08:00 level=INFO service=cinema-auth-service traceId=430eff1c-a1ac-4ef5-af3b-449b61fcf2d5 orderId=none logger=edu.cinema.auth.AuthController login_success userId=85 role=CHECKER
+2026-12-05T14:08:36.549+08:00 level=INFO service=cinema-auth-service traceId=430eff1c-a1ac-4ef5-af3b-449b61fcf2d5 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=320
+2026-12-05T14:08:36.550+08:00 level=INFO service=cinema-auth-service traceId=48560c0f-2a02-4775-bb93-db622184781b orderId=none logger=e.cinema.observability.TraceFilter http_request method=OPTIONS status=200 durationMs=0
+2026-12-05T14:08:36.552+08:00 level=INFO service=cinema-auth-service traceId=ae61c951-42e1-434d-894a-b6ee4baee434 orderId=none logger=e.cinema.observability.TraceFilter http_request method=OPTIONS status=403 durationMs=0
+2026-12-05T14:08:37.119+08:00 level=INFO service=cinema-auth-service traceId=e4522883-4e4b-4e64-8e4f-fea82231ea0e orderId=none logger=edu.cinema.auth.AuthController login_success userId=86 role=USER
+2026-12-05T14:08:37.121+08:00 level=INFO service=cinema-auth-service traceId=e4522883-4e4b-4e64-8e4f-fea82231ea0e orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=283
+2026-12-05T14:08:37.385+08:00 level=INFO service=cinema-auth-service traceId=75480d65-fa08-473e-9ef7-34df40724f79 orderId=none logger=edu.cinema.auth.AuthController login_success userId=87 role=USER
+2026-12-05T14:08:37.386+08:00 level=INFO service=cinema-auth-service traceId=75480d65-fa08-473e-9ef7-34df40724f79 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=265
+2026-12-05T14:08:37.642+08:00 level=INFO service=cinema-auth-service traceId=80a95f3a-b17e-4f0f-8eac-917eec91deba orderId=none logger=edu.cinema.auth.AuthController login_success userId=88 role=ADMIN
+2026-12-05T14:08:37.642+08:00 level=INFO service=cinema-auth-service traceId=80a95f3a-b17e-4f0f-8eac-917eec91deba orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=255
+2026-12-05T14:08:37.936+08:00 level=INFO service=cinema-auth-service traceId=af962bab-4b1d-4dea-a23c-ece10fe42419 orderId=none logger=edu.cinema.auth.AuthController login_success userId=89 role=CHECKER
+2026-12-05T14:08:37.938+08:00 level=INFO service=cinema-auth-service traceId=af962bab-4b1d-4dea-a23c-ece10fe42419 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=294
+2026-12-05T14:08:38.222+08:00 level=INFO service=cinema-auth-service traceId=9c2fc9e5-b82e-4e4b-8f50-b97d23f2cd35 orderId=none logger=edu.cinema.auth.AuthController registration_success userId=90 role=USER
+2026-12-05T14:08:38.223+08:00 level=INFO service=cinema-auth-service traceId=9c2fc9e5-b82e-4e4b-8f50-b97d23f2cd35 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=201 durationMs=285
+2026-12-05T14:08:38.512+08:00 level=INFO service=cinema-auth-service traceId=5a766bc8-c40a-4d7e-876f-3310a24c98bd orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=400 durationMs=3
+2026-12-05T14:08:38.819+08:00 level=INFO service=cinema-auth-service traceId=9573725e-19a9-4515-ad57-56a42eefed68 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=409 durationMs=305
+2026-12-05T14:08:39.389+08:00 level=INFO service=cinema-auth-service traceId=265a3343-3a16-44a1-8c7c-25b4e83ef891 orderId=none logger=edu.cinema.auth.AuthController login_success userId=92 role=USER
+2026-12-05T14:08:39.389+08:00 level=INFO service=cinema-auth-service traceId=265a3343-3a16-44a1-8c7c-25b4e83ef891 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=269
+2026-12-05T14:08:39.686+08:00 level=INFO service=cinema-auth-service traceId=78b1d741-7036-4202-af20-2a4a400bf0f6 orderId=none logger=edu.cinema.auth.AuthController login_success userId=93 role=USER
+2026-12-05T14:08:39.686+08:00 level=INFO service=cinema-auth-service traceId=78b1d741-7036-4202-af20-2a4a400bf0f6 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=296
+2026-12-05T14:08:39.984+08:00 level=INFO service=cinema-auth-service traceId=2d914578-40fa-4535-810e-f8a5d371e05a orderId=none logger=edu.cinema.auth.AuthController login_success userId=94 role=ADMIN
+2026-12-05T14:08:39.984+08:00 level=INFO service=cinema-auth-service traceId=2d914578-40fa-4535-810e-f8a5d371e05a orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=297
+2026-12-05T14:08:40.274+08:00 level=INFO service=cinema-auth-service traceId=b925253e-51c7-46c7-8d47-247e21743598 orderId=none logger=edu.cinema.auth.AuthController login_success userId=95 role=CHECKER
+2026-12-05T14:08:40.276+08:00 level=INFO service=cinema-auth-service traceId=b925253e-51c7-46c7-8d47-247e21743598 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=290
+2026-12-05T14:08:40.277+08:00 level=INFO service=cinema-auth-service traceId=f9fe8c50-0889-4de4-bf48-081d699e3596 orderId=none logger=e.cinema.observability.TraceFilter http_request method=GET status=401 durationMs=0
+2026-12-05T14:08:40.279+08:00 level=INFO service=cinema-auth-service traceId=da6213d0-895e-46a5-b6dc-9c27ed4823f0 orderId=none logger=e.cinema.observability.TraceFilter http_request method=GET status=401 durationMs=1
+2026-12-05T14:08:40.896+08:00 level=INFO service=cinema-auth-service traceId=804ffa57-66cd-40a6-bc7f-7016435ca450 orderId=none logger=edu.cinema.auth.AuthController login_success userId=96 role=USER
+2026-12-05T14:08:40.897+08:00 level=INFO service=cinema-auth-service traceId=804ffa57-66cd-40a6-bc7f-7016435ca450 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=287
+2026-12-05T14:08:41.194+08:00 level=INFO service=cinema-auth-service traceId=1198625b-8348-4a2f-881f-65a8cdde58c6 orderId=none logger=edu.cinema.auth.AuthController login_success userId=97 role=USER
+2026-12-05T14:08:41.196+08:00 level=INFO service=cinema-auth-service traceId=1198625b-8348-4a2f-881f-65a8cdde58c6 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=297
+2026-12-05T14:08:41.478+08:00 level=INFO service=cinema-auth-service traceId=0cda9fc5-ae53-480e-9dbf-5600cc19743e orderId=none logger=edu.cinema.auth.AuthController login_success userId=98 role=ADMIN
+2026-12-05T14:08:41.478+08:00 level=INFO service=cinema-auth-service traceId=0cda9fc5-ae53-480e-9dbf-5600cc19743e orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=281
+2026-12-05T14:08:41.761+08:00 level=INFO service=cinema-auth-service traceId=994a3178-0593-4798-ac30-baa333703912 orderId=none logger=edu.cinema.auth.AuthController login_success userId=99 role=CHECKER
+2026-12-05T14:08:41.763+08:00 level=INFO service=cinema-auth-service traceId=994a3178-0593-4798-ac30-baa333703912 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=283
+2026-12-05T14:08:41.764+08:00 level=INFO service=cinema-auth-service traceId=b7a3b820-1935-489c-aa26-32af443c2d2b orderId=none logger=e.cinema.observability.TraceFilter http_request method=GET status=401 durationMs=1
+2026-12-05T14:08:41.766+08:00 level=INFO service=cinema-auth-service traceId=4a351854-da43-48d8-b87c-35fe52fc837d orderId=none logger=e.cinema.observability.TraceFilter http_request method=GET status=401 durationMs=0
+2026-12-05T14:08:41.766+08:00 level=INFO service=cinema-auth-service traceId=f433cdfc-b65c-47d7-b1ce-72d50eea95f5 orderId=none logger=e.cinema.observability.TraceFilter http_request method=GET status=401 durationMs=0
+2026-12-05T14:08:42.334+08:00 level=INFO service=cinema-auth-service traceId=5a8c202f-f8eb-4bab-b8a7-9305bfc51c42 orderId=none logger=edu.cinema.auth.AuthController login_success userId=100 role=USER
+2026-12-05T14:08:42.335+08:00 level=INFO service=cinema-auth-service traceId=5a8c202f-f8eb-4bab-b8a7-9305bfc51c42 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=266
+2026-12-05T14:08:42.614+08:00 level=INFO service=cinema-auth-service traceId=37f8659e-7e80-41d2-9101-d79807d1d818 orderId=none logger=edu.cinema.auth.AuthController login_success userId=101 role=USER
+2026-12-05T14:08:42.616+08:00 level=INFO service=cinema-auth-service traceId=37f8659e-7e80-41d2-9101-d79807d1d818 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=280
+2026-12-05T14:08:42.885+08:00 level=INFO service=cinema-auth-service traceId=4137a5c1-514d-4e69-8e30-44c06c1bf9fa orderId=none logger=edu.cinema.auth.AuthController login_success userId=102 role=ADMIN
+2026-12-05T14:08:42.887+08:00 level=INFO service=cinema-auth-service traceId=4137a5c1-514d-4e69-8e30-44c06c1bf9fa orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=270
+2026-12-05T14:08:43.226+08:00 level=INFO service=cinema-auth-service traceId=624b7bf0-3306-4b93-b69b-75ae7ec9d2e0 orderId=none logger=edu.cinema.auth.AuthController login_success userId=103 role=CHECKER
+2026-12-05T14:08:43.226+08:00 level=INFO service=cinema-auth-service traceId=624b7bf0-3306-4b93-b69b-75ae7ec9d2e0 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=200 durationMs=338
+2026-12-05T14:08:43.230+08:00 level=INFO service=cinema-auth-service traceId=d778b13c-0fd2-4b33-bb03-fa82b40e62a4 orderId=none logger=e.cinema.observability.TraceFilter http_request method=GET status=200 durationMs=2
+2026-12-05T14:08:43.233+08:00 level=INFO service=cinema-auth-service traceId=5e08ca7e-3548-49f5-a40a-f6799520e747 orderId=none logger=e.cinema.observability.TraceFilter http_request method=GET status=403 durationMs=2
+2026-12-05T14:08:43.237+08:00 level=INFO service=cinema-auth-service traceId=27606a7b-4b5f-4cf9-bad1-d12457180bb2 orderId=none logger=e.cinema.observability.TraceFilter http_request method=GET status=200 durationMs=2
+2026-12-05T14:08:43.239+08:00 level=INFO service=cinema-auth-service traceId=4f8e371b-ced4-4fdb-9a9a-dfa9142adac5 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=403 durationMs=1
+2026-12-05T14:08:43.242+08:00 level=INFO service=cinema-auth-service traceId=f5dc3d00-1a98-4135-b57c-22dd6f1300d3 orderId=none logger=e.cinema.observability.TraceFilter http_request method=POST status=403 durationMs=1
+[INFO] Tests run: 24, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 37.74 s -- in edu.cinema.auth.SecurityIntegrationTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[WARNING] Tests run: 46, Failures: 0, Errors: 0, Skipped: 3
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ auth-service ---
+[INFO] Building jar: E:\jjq\��ҵ��\�����ܹ�\ӰԺ\smart-cinema-local-run\backend\member2\auth-service\target\auth-service-1.2.0.jar
+[INFO] 
+[INFO] --- spring-boot:3.3.5:repackage (repackage) @ auth-service ---
+[INFO] Replacing main artifact E:\jjq\��ҵ��\�����ܹ�\ӰԺ\smart-cinema-local-run\backend\member2\auth-service\target\auth-service-1.2.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to E:\jjq\��ҵ��\�����ܹ�\ӰԺ\smart-cinema-local-run\backend\member2\auth-service\target\auth-service-1.2.0.jar.original
+[INFO] 
+[INFO] --- install:3.1.3:install (default-install) @ auth-service ---
+[INFO] Installing E:\jjq\��ҵ��\�����ܹ�\ӰԺ\smart-cinema-local-run\backend\member2\auth-service\pom.xml to E:\jjq\��ҵ��\_local_tools\m2\edu\cinema\auth-service\1.2.0\auth-service-1.2.0.pom
+[INFO] Installing E:\jjq\��ҵ��\�����ܹ�\ӰԺ\smart-cinema-local-run\backend\member2\auth-service\target\auth-service-1.2.0.jar to E:\jjq\��ҵ��\_local_tools\m2\edu\cinema\auth-service\1.2.0\auth-service-1.2.0.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for member2-parent 1.2.0:
+[INFO] 
+[INFO] member2-parent ..................................... SUCCESS [  1.080 s]
+[INFO] cinema-observability ............................... SUCCESS [  9.072 s]
+[INFO] cinema-security .................................... SUCCESS [  1.941 s]
+[INFO] auth-service ....................................... SUCCESS [ 59.348 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:13 min
+[INFO] Finished at: 2026-12-05T14:08:46+08:00
+[INFO] ------------------------------------------------------------------------

@@ -111,7 +111,19 @@ public class SearchService {
     }
 
     public void indexOrder(String id, String sourceJson) {
-        index(orderIndex, id, sourceJson);
+        try {
+            JsonNode doc=mapper.readTree(sourceJson);int rank=doc.path("stateVersion").asInt();
+            if(rank<1 || rank>3) { index(orderIndex,id,sourceJson);return; }
+            // Compare the business state inside one atomic update. Engine _version is not a business version:
+            // old v1 documents may already have a large engine version after repeated deliveries.
+            String script="def current = ctx._source.stateVersion; "
+                +"if (current == null) { def s = ctx._source.status; current = s == 'REFUNDED' ? 3 : "
+                +"(s == 'PAID' || s == 'CANCELLED' || ctx._source.containsKey('ticketCode') || ctx._source.containsKey('reason') ? 2 : 1); } "
+                +"if (params.doc.stateVersion >= current) { ctx._source = params.doc; } else { ctx.op = 'none'; }";
+            var body=Map.of("scripted_upsert",true,"script",Map.of("lang","painless","source",script,"params",Map.of("doc",doc)),"upsert",Map.of());
+            rest.exchange(baseUrl+"/"+orderIndex+"/_update/"+id+"?retry_on_conflict=3",HttpMethod.POST,jsonEntity(write(body)),String.class);
+        } catch(com.fasterxml.jackson.core.JsonProcessingException e) { throw new IllegalArgumentException("Invalid order index payload",e); }
+        catch(RestClientException e) { throw new IllegalStateException("Order search update failed",e); }
     }
 
     private void index(String index, String id, String sourceJson) {
@@ -119,7 +131,6 @@ public class SearchService {
         try {
             rest.exchange(url, HttpMethod.PUT, jsonEntity(sourceJson), String.class);
         } catch (RestClientException e) {
-            // Asynchronous writes must fail the consumer instead of acknowledging a lost index update.
             log.warn("index.es_unavailable reason={}", e.getClass().getSimpleName());
             throw new IllegalStateException("Search index write failed", e);
         }

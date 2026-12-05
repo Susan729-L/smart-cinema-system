@@ -1,0 +1,214 @@
+{
+  "at": "2026-12-04T17:55:59.663407",
+  "environment": "clean extracted runtime; new cinema-showcase volumes, real MySQL/Redis/RabbitMQ/Nacos/Sentinel/ZooKeeper/ES/Prometheus",
+  "checks": [
+    {
+      "case": "fresh-generated-accounts-login",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "twelve-real-movie-catalog",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "all-twelve-posters-served-locally",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "anonymous-order-rejected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "buyer-admin-stats-rejected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "invalid-stat-range-rejected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "fresh-boot-initialized-36-showtimes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "database-shanghai-time-roundtrip",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "shiro-checker-session-login",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "seat-stable-and-occupancy-ids",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "order-idempotency-no-double-booking",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "simulated-payment-issues-ticket",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "valid-ticket-checkin-success",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "repeat-checkin-rejected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "checkin-one-record",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "pending-cancellation-retains-order",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "uninitialized-showtime-is-not-public",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "opening-before-initialization-rejected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "showtime-cancellation-finishes-after-refund",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "pending-orders-cancelled-by-showtime",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "paid-order-refunded",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "original-ticket-retained-and-voided",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "refunded-ticket-cannot-checkin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "operation-progress-through-gateway",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "repeated-cancellation-no-extra-refund",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "refunded-seat-released",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "refunded-history-does-not-break-list",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "audience-catalog-remains-twelve",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "checked-in-cancellation-is-manual-review",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "checked-in-order-has-no-refund",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "early-checkin-window-enforced",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "seven-day-statistics-are-real",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "statistics-refund-net-consistent",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "statistics-checked-in-count",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "refund-event-indexed-through-real-mq",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "delayed-paid-event-cannot-reverse-refund-index",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "schedule-registered-healthy-in-nacos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "prometheus-scrapes-checkin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "sentinel-dashboard-authenticated",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "sentinel-5qps-produces-real-429",
+      "passed": true,
+      "detail": {
+        "200": 5,
+        "429": 25
+      }
+    },
+    {
+      "case": "all-fourteen-services-healthy",
+      "passed": true,
+      "detail": null
+    }
+  ]
+}

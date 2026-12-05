@@ -6,7 +6,7 @@ export async function login(username, password) {
     method: 'POST', data: { username, password }
   })
   if (!session.accessToken || !Array.isArray(session.user?.roles)) {
-    throw new Error('登录响应缺少 accessToken 或 user.roles，请联系成员2')
+    throw new Error('登录响应缺少 accessToken 或 user.roles，请稍后重试或联系管理员')
   }
   saveSession(session)
   return session.user

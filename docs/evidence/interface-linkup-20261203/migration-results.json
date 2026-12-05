@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-12-03T17:46:56.028366",
+  "database": "new isolated cinema-interface-20261203; existing user volumes untouched",
+  "backup": "private local SQL; excluded from Git because includes credentials/account data",
+  "backupBytes": 42900,
+  "backupSHA256": "dcd6f27f3393093a6a87c61633bb4b7c941e5c60bcec366ab862cc130bf60c49",
+  "repeatedMigrationRuns": 2,
+  "historyCountsUnchanged": true,
+  "before": "orders\t3\t6\nticket\t2\t3\nrefund_record\t1\t1\n",
+  "after": "orders\t3\t6\nticket\t2\t3\nrefund_record\t1\t1\n"
+}

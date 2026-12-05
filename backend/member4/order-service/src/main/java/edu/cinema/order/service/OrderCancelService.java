@@ -96,6 +96,7 @@ public class OrderCancelService {
 
         Map<String, Object> payload = new LinkedHashMap<>();
         payload.put("orderNo", order.orderNo());
+        payload.put("status","CANCELLED");payload.put("stateVersion",2);
         payload.put("userId", order.userId());
         payload.put("showtimeId", order.showtimeId());
         payload.put("seatId", order.seatId());

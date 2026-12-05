@@ -1,0 +1,17 @@
+# 订单服务只读副本实例配置（供成员6统一部署参考）
+# 本机验证记录见 docs/MASTER_SLAVE.md 与 evidence/replica-status.txt
+[mysqld]
+port=3307
+# basedir/datadir 按统一部署环境调整（Docker 内无需这两行，用官方 mysql:8.4 镜像 + 挂载卷）
+basedir=/path/to/mysql-8.4
+datadir=/path/to/mysql-replica-data
+server-id=2
+read-only=ON
+log-bin=mysql-bin
+binlog_format=ROW
+# 只接受内网访问；统一部署按实际网段调整
+bind-address=0.0.0.0
+mysqlx=OFF
+max_connections=60
+character-set-server=utf8mb4
+default-storage-engine=INNODB

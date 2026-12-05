@@ -1,0 +1,76 @@
+{
+  "at": "2026-12-05T13:44:06.527585+08:00",
+  "environment": "Windows/Docker Desktop Linux, existing cinema-showcase MySQL volumes after PC restart; actual API checks, no new payment/refund operations",
+  "checks": [
+    {
+      "case": "only-current-compose-project-remains",
+      "passed": true
+    },
+    {
+      "case": "fourteen-services-healthy",
+      "passed": true
+    },
+    {
+      "case": "seventy-seven-obsolete-containers-removed",
+      "passed": true
+    },
+    {
+      "case": "all-fifty-original-volumes-preserved",
+      "passed": true
+    },
+    {
+      "case": "existing-admin-login",
+      "passed": true
+    },
+    {
+      "case": "existing-buyer-login",
+      "passed": true
+    },
+    {
+      "case": "twelve-real-movies",
+      "passed": true
+    },
+    {
+      "case": "all-posters-local-and-readable",
+      "passed": true
+    },
+    {
+      "case": "three-current-demonstration-showtimes",
+      "passed": true
+    },
+    {
+      "case": "forty-physical-seats-with-stable-ids",
+      "passed": true
+    },
+    {
+      "case": "five-historical-orders-preserved",
+      "passed": true
+    },
+    {
+      "case": "anonymous-order-access-rejected",
+      "passed": true
+    },
+    {
+      "case": "buyer-admin-statistics-rejected",
+      "passed": true
+    },
+    {
+      "case": "actual-statistics-still-available",
+      "passed": true
+    },
+    {
+      "case": "new-site-index-served",
+      "passed": true
+    }
+  ],
+  "browserObserved": [
+    "original gray-white/red home layout",
+    "12 posters",
+    "real Dec5 showtimes (3 for first movie)",
+    "returned to home"
+  ],
+  "frontendTestsPassed": 5,
+  "frontendBuild": "PASS",
+  "backendSourceUnchangedThisRound": true,
+  "fullBackendTestsRerun": false
+}

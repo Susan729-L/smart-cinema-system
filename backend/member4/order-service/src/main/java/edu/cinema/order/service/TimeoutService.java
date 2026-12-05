@@ -51,7 +51,7 @@ public class TimeoutService {
             return Outcome.DONE;
         }
         OrderRow row = order.get();
-        if (row.status() == OrderStatus.PAID) {
+        if (row.status() == OrderStatus.PAID || row.status() == OrderStatus.REFUNDED) {
             log.info("order_timeout ignore paid orderNo={}", orderNo);
             return Outcome.DONE;
         }
@@ -66,6 +66,11 @@ public class TimeoutService {
         }
         cancelService.cancelCore(row, "timeout");
         return Outcome.DONE;
+    }
+
+    /** 兼容旧调用名；重试次数不能替代数据库expire_at事实。 */
+    public Outcome handleTimeoutForced(String orderNo) {
+        return handleTimeout(orderNo);
     }
 
     /** 无 MQ 模式的兜底扫描：等价于超时消息到达。 */

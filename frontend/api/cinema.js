@@ -1,6 +1,7 @@
 import * as demo from '../mock/cinema.js'
 import { isDemo } from '../config/backend.js'
 import { request } from './request.js'
+import catalog from '../data/catalog.json'
 
 function normalizeId(value) {
   if (value == null || (typeof value === 'number' && !Number.isSafeInteger(value))) {
@@ -11,13 +12,15 @@ function normalizeId(value) {
 
 function normalizeMovie(movie) {
   const poster = movie.posterUrl || ''
+  const details = catalog.find(item => item.title === movie.title) || {}
   return {
     ...movie,
     id: normalizeId(movie.id),
     poster: /^(https?:\/\/|\/(?!\/))/.test(poster) ? poster : '/static/logo.png',
     synopsis: movie.description || '',
     category: movie.genre?.split(/[/、,，]/)[0].trim() || '其他',
-    tagline: '',
+    tagline: details.tagline || '',
+    year: details.year || '',
     price: null
   }
 }
@@ -25,7 +28,7 @@ function normalizeMovie(movie) {
 export async function getMovies() {
   if (isDemo()) return demo.movies
   const movies = await request('/api/movies')
-  if (!Array.isArray(movies)) throw new Error('电影列表格式不匹配，请联系成员3')
+  if (!Array.isArray(movies)) throw new Error('电影列表格式不匹配，请稍后重试或联系管理员')
   return movies.map(normalizeMovie)
 }
 
@@ -56,7 +59,7 @@ async function normalizeShowtimes(rows) {
 export async function getShowtimes(movieId) {
   if (isDemo()) return demo.getShowtimes(movieId)
   const rows = await request('/api/showtimes?movieId=' + encodeURIComponent(movieId))
-  if (!Array.isArray(rows)) throw new Error('场次列表格式不匹配，请联系成员3')
+  if (!Array.isArray(rows)) throw new Error('场次列表格式不匹配，请稍后重试或联系管理员')
   return normalizeShowtimes(rows)
 }
 
@@ -73,7 +76,7 @@ export async function getSeatLayout(id) {
   if (isDemo()) return demo.getSeats(id)
   const showtime = await request('/api/showtimes/' + encodeURIComponent(id))
   const layout = await request('/api/halls/' + encodeURIComponent(showtime.hallId) + '/seats')
-  if (!Array.isArray(layout)) throw new Error('影厅座位数据格式不匹配，请联系成员3')
+  if (!Array.isArray(layout)) throw new Error('影厅座位数据格式不匹配，请稍后重试或联系管理员')
   return layout.map(seat => ({ id: normalizeId(seat.seatId), row: seat.row, column: seat.number }))
 }
 
@@ -85,7 +88,7 @@ export async function getSeats(id) {
     request('/api/showtimes/' + encodeURIComponent(id) + '/seats')
   ])
   if (!Array.isArray(layout) || !Array.isArray(occupancy)) {
-    throw new Error('座位数据格式不匹配，请联系成员3、4')
+    throw new Error('座位数据格式不匹配，请稍后重试或联系管理员')
   }
   const states = new Map(occupancy.filter(seat => seat.seatId != null)
     .map(seat => [normalizeId(seat.seatId), seat.status]))

@@ -1,0 +1,63 @@
+# 仅接口修复验收：真实MySQL/Redis/RabbitMQ/JWT/Shiro/Nginx。
+# 使用本机构建JAR，独立项目/卷/端口；不启动ES、Nacos、ZooKeeper，不验证这些功能。
+# 先按文档构建，再与compose.yaml一起使用；严禁以此替代完整集成部署。
+services:
+  auth-service:
+    environment:
+      CORS_ALLOWED_ORIGINS: http://localhost:28080,http://127.0.0.1:28080
+    build: !reset null
+    image: eclipse-temurin:17.0.20.1_1-jre
+    entrypoint: ["java", "-Xmx256m", "-jar", "/app/service.jar"]
+    volumes:
+      - ../backend/member2/auth-service/target/auth-service-1.2.0.jar:/app/service.jar:ro
+    ports: ["127.0.0.1:28081:8081"]
+  schedule-service:
+    build: !reset null
+    image: eclipse-temurin:17.0.20.1_1-jre
+    entrypoint: ["java", "-Xmx256m", "-jar", "/app/service.jar"]
+    volumes:
+      - ../backend/member3/cinema-schedule-service/target/cinema-schedule-service-0.1.0-SNAPSHOT.jar:/app/service.jar:ro
+    depends_on: !override
+      mysql: {condition: service_healthy}
+    environment:
+      CORS_ALLOWED_ORIGINS: http://localhost:28080,http://127.0.0.1:28080
+      SPRING_CLOUD_NACOS_DISCOVERY_ENABLED: "false"
+      SPRING_CLOUD_SENTINEL_ENABLED: "false"
+    ports: ["127.0.0.1:28083:8083"]
+  order-service:
+    build: !reset null
+    image: eclipse-temurin:17.0.20.1_1-jre
+    entrypoint: ["java", "-Xmx256m", "-jar", "/app/service.jar"]
+    volumes:
+      - ../backend/member4/order-service/target/order-service.jar:/app/service.jar:ro
+    depends_on: !override
+      mysql: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+    environment:
+      CORS_ALLOWED_ORIGINS: http://localhost:28080,http://127.0.0.1:28080
+      SPRING_CLOUD_NACOS_DISCOVERY_ENABLED: "false"
+      SPRING_CLOUD_SENTINEL_ENABLED: "false"
+    ports: ["127.0.0.1:28084:8084"]
+  checkin-service:
+    build: !reset null
+    image: eclipse-temurin:17.0.20.1_1-jre
+    entrypoint: ["java", "-Xmx256m", "-jar", "/app/service.jar"]
+    volumes:
+      - ../backend/member5/checkin-service/target/checkin-service-1.0.0.jar:/app/service.jar:ro
+    depends_on: !override
+      mysql: {condition: service_healthy}
+      auth-service: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+    environment:
+      SPRING_RABBITMQ_LISTENER_SIMPLE_AUTO_STARTUP: "false"
+      SPRING_RABBITMQ_LISTENER_DIRECT_AUTO_STARTUP: "false"
+    ports: ["127.0.0.1:28082:8082"]
+  mysql:
+    ports: ["127.0.0.1:23316:3306"]
+  nginx:
+    ports: !override ["127.0.0.1:28080:80"]
+    build: !reset null
+    image: nginx:1.28-alpine
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro

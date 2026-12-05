@@ -23,7 +23,7 @@ class SearchCompatibilityTest {
         return new Message(("{\"eventType\":\""+type+"\",\"aggregateId\":\"O123\",\"payload\":"+payload+"}").getBytes(StandardCharsets.UTF_8),props);
     }
     @ParameterizedTest
-    @ValueSource(strings={"OrderCreated","OrderPaid","OrderCancelled","ORDER_CREATED","ORDER_PAID","ORDER_CANCELLED"})
+    @ValueSource(strings={"OrderCreated","OrderPaid","OrderCancelled","ORDER_CREATED","ORDER_PAID","ORDER_CANCELLED","OrderRefunded","ORDER_REFUNDED"})
     void actualAndLegacyOrderEventsUseStableBusinessId(String type) {
         var search=mock(SearchService.class);var listener=new CheckinIndexListener(search,new ObjectMapper());
         MDC.put("outer","original");
@@ -66,5 +66,18 @@ class SearchCompatibilityTest {
         var search=mock(SearchService.class);var listener=new CheckinIndexListener(search,new ObjectMapper());
         assertThatThrownBy(()->listener.consume(event("TICKET_CHECKED_IN","{}"))).isInstanceOf(IllegalStateException.class);
         verifyNoInteractions(search);
+    }
+
+    @Test void refundIndexUsesAnAtomicBusinessStateGuard() {
+        RestTemplate rest=new RestTemplate();var server=MockRestServiceServer.bindTo(rest).build();
+        RestTemplateBuilder builder=mock(RestTemplateBuilder.class);when(builder.build()).thenReturn(rest);
+        var search=new SearchService(builder,new ObjectMapper(),"http://es","checkin","orders");
+        server.expect(requestTo("http://es/orders/_update/order-O123?retry_on_conflict=3"))
+            .andExpect(method(HttpMethod.POST))
+            .andExpect(content().string(org.hamcrest.Matchers.containsString("ctx.op = 'none'")))
+            .andExpect(org.springframework.test.web.client.match.MockRestRequestMatchers.jsonPath("$.script.params.doc.stateVersion").value(3))
+            .andExpect(org.springframework.test.web.client.match.MockRestRequestMatchers.jsonPath("$.scripted_upsert").value(true))
+            .andRespond(withSuccess("{}",MediaType.APPLICATION_JSON));
+        search.indexOrder("order-O123","{\"orderNo\":\"O123\",\"status\":\"REFUNDED\",\"stateVersion\":3}");server.verify();
     }
 }

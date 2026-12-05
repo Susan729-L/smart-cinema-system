@@ -87,7 +87,7 @@
           </view>
         </view>
       </view>
-      <text class="demo-footer">{{ demo ? '当前为模拟演示数据' : '未知状态的座位暂不可选' }}</text>
+      <text class="demo-footer">{{ demo ? '当前为离线演示数据' : '未知状态的座位暂不可选' }}</text>
     </template>
     <view v-else class="invalid-state"><text class="invalid-title">{{ loading ? '正在加载座位…' : error || '暂时找不到这个场次' }}</text><button v-if="!loading" @click="loadSeats">重新加载</button><button @click="goHome">返回首页</button></view>
   </view>

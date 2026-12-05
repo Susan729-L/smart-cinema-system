@@ -41,7 +41,7 @@ class CheckinServiceTest {
     @BeforeEach
     void setUp() {
         service = new CheckinService(ticketRepository, checkinRecordRepository,
-                outboxEventRepository, new ObjectMapper(), metrics);
+                outboxEventRepository, new ObjectMapper(), metrics, mock(CheckinEligibilityGuard.class));
     }
 
     @Test
@@ -107,5 +107,12 @@ class CheckinServiceTest {
         lenient().when(view.getShowtimeId()).thenReturn(showtimeId);
         lenient().when(view.getOrderStatus()).thenReturn("PAID");
         return view;
+    }
+
+    @Test void refundedOrderReportsVoidedTicketWithoutWriting() {
+        var view=paidView(1L,9L);when(view.getOrderStatus()).thenReturn("REFUNDED");
+        when(ticketRepository.findViewByTicketCode("T1")).thenReturn(Optional.of(view));
+        assertEquals("TICKET_VOIDED",service.checkIn(new CheckinRequest("T1",9L,null),7L,"checker01").status());
+        verifyNoInteractions(checkinRecordRepository,outboxEventRepository);
     }
 }

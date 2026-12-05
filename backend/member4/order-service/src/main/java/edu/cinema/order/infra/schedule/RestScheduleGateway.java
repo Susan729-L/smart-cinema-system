@@ -32,23 +32,29 @@ public class RestScheduleGateway implements ScheduleGateway {
 
     public RestScheduleGateway(RestClient.Builder builder, ObjectMapper mapper,
                                InternalTokenProperties tokens, String baseUrl) {
-        var clientBuilder = builder.baseUrl(baseUrl)
-                .defaultHeader("X-Trace-Id", java.util.UUID.randomUUID().toString().substring(0, 8));
-        // token 非空才携带内部身份头：排期侧无 token 配置且开发模式时无头即 ISOLATED_DEMO
-        if (tokens.getScheduleOrderBearerToken() != null && !tokens.getScheduleOrderBearerToken().isBlank()) {
-            clientBuilder.defaultHeader("Authorization", "Bearer " + tokens.getScheduleOrderBearerToken());
-        }
-        this.rest = clientBuilder.build();
+        this.rest = builder.baseUrl(baseUrl).requestInterceptor((request,body,execution)->{
+            String trace=org.slf4j.MDC.get("traceId");
+            request.getHeaders().set("X-Trace-Id",trace==null?java.util.UUID.randomUUID().toString():trace);
+            return execution.execute(request,body);
+        }).build();
         this.mapper = mapper;
         this.tokens = tokens;
     }
 
     @Override
     public ShowtimeSnapshot getShowtime(long showtimeId) {
+        return fetch(showtimeId, false);
+    }
+
+    @Override
+    public ShowtimeSnapshot getPublicShowtime(long showtimeId) { return fetch(showtimeId, true); }
+
+    private ShowtimeSnapshot fetch(long showtimeId, boolean publicQuery) {
         JsonNode node;
         try {
             node = rest.get()
-                    .uri("/internal/showtimes/{id}", showtimeId)
+                    .uri((publicQuery ? "/api" : "/internal") + "/showtimes/{id}", showtimeId)
+                    .headers(h -> { if (!publicQuery) authorize(h); })
                     .accept(MediaType.APPLICATION_JSON)
                     .retrieve()
                     .body(JsonNode.class);
@@ -56,6 +62,15 @@ public class RestScheduleGateway implements ScheduleGateway {
             // 排期侧 404 映射为订单侧 404 业务错误（下游 404 保留 404，成员3契约）
             throw edu.cinema.order.web.BizException.notFound(
                     "SHOWTIME_NOT_FOUND", "showtime not found: " + showtimeId);
+        }
+        catch (org.springframework.web.client.RestClientResponseException e) {
+            throw new edu.cinema.order.web.BizException(
+                    e.getStatusCode().value() == 409 ? org.springframework.http.HttpStatus.CONFLICT
+                            : org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE,
+                    "SCHEDULE_UNAVAILABLE", "schedule query unavailable");
+        } catch (org.springframework.web.client.ResourceAccessException e) {
+            throw new edu.cinema.order.web.BizException(org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE,
+                    "SCHEDULE_UNAVAILABLE", "schedule query unavailable");
         }
         if (node == null) {
             throw new IllegalStateException("schedule returned empty body for showtime " + showtimeId);
@@ -83,12 +98,16 @@ public class RestScheduleGateway implements ScheduleGateway {
         try {
             seats = rest.get()
                     .uri("/internal/halls/{id}/seats", hallId)
+                    .headers(this::authorize)
                     .accept(MediaType.APPLICATION_JSON)
                     .retrieve()
                     .body(new ParameterizedTypeReference<List<Map<String, Object>>>() {
                     });
         } catch (org.springframework.web.client.HttpClientErrorException.NotFound e) {
-            throw new IllegalArgumentException("hall not found: " + hallId);
+            throw edu.cinema.order.web.BizException.notFound("HALL_NOT_FOUND", "hall not found: " + hallId);
+        } catch (org.springframework.web.client.RestClientResponseException | org.springframework.web.client.ResourceAccessException e) {
+            throw new edu.cinema.order.web.BizException(org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE,
+                    "SCHEDULE_UNAVAILABLE", "schedule seats query unavailable");
         }
         if (seats == null) {
             throw new IllegalStateException("schedule returned empty body for hall " + hallId);
@@ -100,5 +119,9 @@ public class RestScheduleGateway implements ScheduleGateway {
                         ((Number) s.get("row")).intValue(),
                         ((Number) s.get("number")).intValue()))
                 .toList();
+    }
+    private void authorize(org.springframework.http.HttpHeaders headers) {
+        String token=tokens.getScheduleOrderBearerToken();
+        if(token!=null && !token.isBlank()) headers.setBearerAuth(token);
     }
 }

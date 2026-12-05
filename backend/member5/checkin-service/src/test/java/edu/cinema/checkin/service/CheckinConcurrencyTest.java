@@ -59,7 +59,7 @@ class CheckinConcurrencyTest {
                 .thenAnswer(inv -> atomicGate.compareAndSet(0, 1) ? 1 : 0);
 
         CheckinService service = new CheckinService(ticketRepository, checkinRecordRepository,
-                outboxEventRepository, new ObjectMapper(), metrics);
+                outboxEventRepository, new ObjectMapper(), metrics, mock(CheckinEligibilityGuard.class));
 
         int threads = 20;
         ExecutorService pool = Executors.newFixedThreadPool(threads);

@@ -1,0 +1,15 @@
+.git
+**/target
+**/node_modules
+**/unpackage
+**/.local
+**/.env
+**/.env.*
+!**/.env.example
+**/__pycache__
+**/.build-cache
+**/*.log
+**/*.zip
+**/*.jar
+.idea
+.vscode

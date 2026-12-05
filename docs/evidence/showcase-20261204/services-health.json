@@ -1,0 +1,86 @@
+[
+  {
+    "name": "cinema-showcase-prometheus-1",
+    "health": "healthy",
+    "state": "running",
+    "image": "prom/prometheus:v3.5.0"
+  },
+  {
+    "name": "cinema-showcase-nginx-1",
+    "health": "healthy",
+    "state": "running",
+    "image": "cinema-showcase-nginx:local"
+  },
+  {
+    "name": "cinema-showcase-checkin-service-1",
+    "health": "healthy",
+    "state": "running",
+    "image": "cinema-showcase-checkin-service:local"
+  },
+  {
+    "name": "cinema-showcase-coordinator-1",
+    "health": "healthy",
+    "state": "running",
+    "image": "cinema-showcase-coordinator:local"
+  },
+  {
+    "name": "cinema-showcase-auth-service-1",
+    "health": "healthy",
+    "state": "running",
+    "image": "cinema-showcase-auth-service:local"
+  },
+  {
+    "name": "cinema-showcase-schedule-service-1",
+    "health": "healthy",
+    "state": "running",
+    "image": "cinema-showcase-schedule-service:local"
+  },
+  {
+    "name": "cinema-showcase-order-service-1",
+    "health": "healthy",
+    "state": "running",
+    "image": "cinema-showcase-order-service:local"
+  },
+  {
+    "name": "cinema-showcase-mysql-1",
+    "health": "healthy",
+    "state": "running",
+    "image": "mysql:8.4.13"
+  },
+  {
+    "name": "cinema-showcase-redis-1",
+    "health": "healthy",
+    "state": "running",
+    "image": "redis:7.4-alpine"
+  },
+  {
+    "name": "cinema-showcase-rabbitmq-1",
+    "health": "healthy",
+    "state": "running",
+    "image": "rabbitmq:4.2-alpine"
+  },
+  {
+    "name": "cinema-showcase-elasticsearch-1",
+    "health": "healthy",
+    "state": "running",
+    "image": "docker.elastic.co/elasticsearch/elasticsearch:8.19.26"
+  },
+  {
+    "name": "cinema-showcase-zookeeper-1",
+    "health": "healthy",
+    "state": "running",
+    "image": "zookeeper:3.9.7-jre-17"
+  },
+  {
+    "name": "cinema-showcase-sentinel-dashboard-1",
+    "health": "healthy",
+    "state": "running",
+    "image": "cinema-showcase-sentinel-dashboard:local"
+  },
+  {
+    "name": "cinema-showcase-nacos-1",
+    "health": "healthy",
+    "state": "running",
+    "image": "nacos/nacos-server:v2.4.3"
+  }
+]

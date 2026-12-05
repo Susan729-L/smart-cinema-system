@@ -1,9 +1,7 @@
 // 所有数据均用于前端演示；后续由真实接口替换。
-export const movies = [
-  { id: 1, title: '星际归途', genre: '科幻 / 冒险', category: '科幻', duration: 128, price: 39, icon: '🚀', poster: '/static/posters/space.svg', synopsis: '当故乡成为星图上的一个坐标，一场跨越银河的归途就此开始。', tagline: '穿越星海，只为归来。' },
-  { id: 2, title: '夏日来信', genre: '剧情 / 青春', category: '青春', duration: 108, price: 35, icon: '✉️', poster: '/static/posters/summer.svg', synopsis: '一封没有寄出的信，将海边小城的夏日与久别重逢的故事连接起来。', tagline: '有些相遇，值得被记住。' },
-  { id: 3, title: '森林奇遇', genre: '动画 / 奇幻', category: '动画', duration: 96, price: 29, icon: '🌳', poster: '/static/posters/forest.svg', synopsis: '跟着森林里的微光，小小探险家与新朋友一同寻找被遗忘的秘密。', tagline: '跟随微光，走进奇妙世界。' }
-]
+import catalog from '../data/catalog.json'
+export const movies = catalog.map((movie,index)=>({...movie,id:index+1,poster:movie.posterUrl,synopsis:movie.description,category:movie.genre.split(' / ')[0],price:29+(index%4)*5}))
+
 
 function formatTime(minutes) {
   return `${String(Math.floor(minutes / 60) % 24).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`

@@ -107,6 +107,7 @@ public class RabbitOrderEventPublisher implements OrderEventPublisher {
         return switch (eventType) {
             case "OrderCreated" -> "order.created";
             case "OrderPaid" -> "order.paid";
+            case "OrderRefunded" -> "order.refunded";
             case "OrderCancelled" -> "order.cancelled";
             case "OrderTimeoutCheck" -> "order.timeout.check";
             case "TicketCheckedIn", "TICKET_CHECKED_IN" -> "ticket.checked_in";

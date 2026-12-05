@@ -47,6 +47,12 @@
       "style": {
         "navigationBarTitleText": "检票管理"
       }
+    },
+    {
+      "path": "pages/manage/manage",
+      "style": {
+        "navigationBarTitleText": "排期管理"
+      }
     }
   ],
   "globalStyle": {
